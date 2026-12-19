@@ -78,6 +78,10 @@
   .slot-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 24px; }
   .slot-tier { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
   .slot.is-starter.is-filled .slot-tier { color: var(--verde); }
+  .slot-actions { display: inline-flex; align-items: center; gap: 2px; }
+  .slot-move { border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 10px; line-height: 1; width: 24px; height: 22px; border-radius: 5px; cursor: pointer; }
+  .slot-move:hover:not([disabled]) { border-color: var(--azzurro, #1f5bd6); color: var(--azzurro, #1f5bd6); }
+  .slot-move[disabled] { opacity: 0.3; cursor: default; }
   .slot-clear { border: 0; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 600; padding: 2px 6px; border-radius: 5px; }
   .slot-clear:hover { color: var(--rosso); background: var(--rosso-tint); }
   .slot select { width: 100%; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; font-family: var(--cond); font-size: 19px; font-weight: 600; }
@@ -377,6 +381,13 @@
     if (id) ROLES.forEach(function (r) { state.slots[r.key] = state.slots[r.key].map(function (x) { return x === id ? null : x; }); });
     var arr = state.slots[role].slice(); arr[idx] = id || null; state.slots[role] = arr; apply(prev);
   }
+  function moveSlot(role, idx, dir) {
+    var arr = state.slots[role].slice(), j = idx + dir;
+    if (j < 0 || j > 2 || !arr[idx] || !arr[j]) return;
+    var prev = snapshot(); var t = arr[idx]; arr[idx] = arr[j]; arr[j] = t; state.slots[role] = arr; apply(prev);
+    var btn = document.querySelector('[data-move="' + role + '"][data-idx="' + j + '"][data-dir="' + dir + '"]:not([disabled])') || document.querySelector('[data-move="' + role + '"][data-idx="' + j + '"]');
+    if (btn) btn.focus();
+  }
   function setNat(mode) {
     var prev = snapshot(); state.nat = mode;
     Object.keys(P).forEach(function (id) { if (P[id].nat && id !== mode) ROLES.forEach(function (r) { state.slots[r.key] = state.slots[r.key].map(function (x) { return x === id ? null : x; }); }); });
@@ -480,7 +491,12 @@
       state.slots[r.key].forEach(function (id, i) {
         var p = id ? P[id] : null;
         html += '<div class="slot' + (i === 0 ? ' is-starter' : '') + (p ? ' is-filled' : ' is-empty') + (state.moved[r.key + i] ? ' just-moved' : '') + '"><div class="slot-top"><span class="slot-tier">' + TIERS[i] + (state.moved[r.key + i] ? ' (sale)' : '') + '</span>';
-        if (p) html += '<button type="button" class="slot-clear" data-clear="' + r.key + '" data-idx="' + i + '" aria-label="Svuota ' + esc(r.label + ' ' + TIERS[i]) + '">Svuota</button>';
+        if (p) {
+          var canUp = i > 0, canDown = i < 2 && !!state.slots[r.key][i + 1];
+          html += '<span class="slot-actions"><button type="button" class="slot-move" data-move="' + r.key + '" data-idx="' + i + '" data-dir="-1"' + (canUp ? '' : ' disabled') + ' aria-label="Sposta ' + esc(p.name) + ' più in alto nelle gerarchie" title="Sali di un posto">&#9650;</button>' +
+            '<button type="button" class="slot-move" data-move="' + r.key + '" data-idx="' + i + '" data-dir="1"' + (canDown ? '' : ' disabled') + ' aria-label="Sposta ' + esc(p.name) + ' più in basso nelle gerarchie" title="Scendi di un posto">&#9660;</button>' +
+            '<button type="button" class="slot-clear" data-clear="' + r.key + '" data-idx="' + i + '" aria-label="Svuota ' + esc(r.label + ' ' + TIERS[i]) + '">Svuota</button></span>';
+        }
         html += '</div><select data-role="' + r.key + '" data-idx="' + i + '" aria-label="' + esc(r.label + ', ' + TIERS[i]) + '"><option value="">Slot libero</option>';
         SORTED.forEach(function (oid) { var o = P[oid]; if (o.roles.indexOf(r.key) === -1) return; if (oid !== id && used[oid]) return; html += '<option value="' + oid + '"' + (oid === id ? ' selected' : '') + '>' + esc(o.name + '  ' + o.roles.join('/')) + '</option>'; });
         html += '</select><div class="slot-meta">';
@@ -601,7 +617,10 @@
   document.getElementById('preset-controls').addEventListener('click', function (e) { var b = e.target.closest('[data-preset]'); if (b) loadPreset(b.getAttribute('data-preset')); });
   var dc = document.getElementById('depth');
   dc.addEventListener('change', function (e) { var s = e.target; if (s.matches('select')) setSlot(s.getAttribute('data-role'), +s.getAttribute('data-idx'), s.value); });
-  dc.addEventListener('click', function (e) { var b = e.target.closest('[data-clear]'); if (b) setSlot(b.getAttribute('data-clear'), +b.getAttribute('data-idx'), null); });
+  dc.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-clear]'); if (b) { setSlot(b.getAttribute('data-clear'), +b.getAttribute('data-idx'), null); return; }
+    var m = e.target.closest('[data-move]'); if (m && !m.disabled) moveSlot(m.getAttribute('data-move'), +m.getAttribute('data-idx'), +m.getAttribute('data-dir'));
+  });
   document.getElementById('export-btn').addEventListener('click', openExport);
   document.getElementById('btn-png').addEventListener('click', exportPng);
   document.getElementById('btn-pdf').addEventListener('click', function () { document.getElementById('print-root').innerHTML = sheetHTML(); setTimeout(function () { window.print(); }, 120); });
