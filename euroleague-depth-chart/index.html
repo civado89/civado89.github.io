@@ -70,6 +70,10 @@
   .slot-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; gap: 6px; }
   .tier { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
   .slot.is-starter .tier { color: var(--orange); }
+  .slot-actions { display: inline-flex; align-items: center; gap: 2px; }
+  .move { border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 10px; line-height: 1; width: 24px; height: 22px; border-radius: 5px; cursor: pointer; }
+  .move:hover:not([disabled]) { border-color: var(--orange); color: var(--orange); }
+  .move[disabled] { opacity: 0.3; cursor: default; }
   .clear { border: 0; background: none; font-size: 12.5px; font-weight: 600; color: var(--ink-3); padding: 2px 6px; border-radius: 5px; }
   .clear:hover { color: var(--red); background: var(--red-tint); }
   .slot select { width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 6px 8px; font-weight: 700; font-size: 14.5px; font-stretch: 90%; }
@@ -233,7 +237,7 @@
 <a href="../" style="display:block;padding:9px 18px;background:#120d15;color:#ffd76a;font:700 14px system-ui,-apple-system,sans-serif;text-decoration:none;letter-spacing:.01em">Torna alla stanza</a>
 <header class="top">
   <div class="top-in">
-    <h1 class="title">EuroLeague 2024-27<br>Depth chart a 15</h1>
+    <h1 class="title">EuroLeague 2024&#8209;27<br>Depth chart a 15</h1>
     <p class="subtitle" id="subtitle"></p>
     <div class="toolbar">
       <div class="field"><label for="team-load">Carica la rosa di</label><select id="team-load"></select></div>
@@ -367,6 +371,14 @@
     var out = [];
     ROLES.forEach(function (r) { roster[r.key].forEach(function (id, i) { if (id) out.push({ p: P[id], role: r.key, idx: i }); }); });
     return out;
+  }
+  function moveSlot(role, idx, dir) {
+    var arr = state.roster[role].slice(), j = idx + dir;
+    if (j < 0 || j > 2 || !arr[idx] || !arr[j]) return;
+    var prev = snapshot(); var t = arr[idx]; arr[idx] = arr[j]; arr[j] = t; state.roster[role] = arr;
+    commit(prev);
+    var btn = document.querySelector('[data-move="' + role + '"][data-idx="' + j + '"][data-dir="' + dir + '"]:not([disabled])') || document.querySelector('[data-move="' + role + '"][data-idx="' + j + '"]');
+    if (btn) btn.focus();
   }
   function setSlot(role, idx, id) {
     var prev = snapshot();
@@ -619,7 +631,12 @@
         var p = id ? P[id] : null;
         var cls = 'slot' + (i === 0 ? ' is-starter' : '') + (p ? ' is-filled' : ' is-empty') + (state.moved[r.key + i] ? ' just-moved' : '');
         html += '<div class="' + cls + '"><div class="slot-top"><span class="tier">' + TIERS[i] + (state.moved[r.key + i] ? ' (sale)' : '') + '</span>';
-        if (p) html += '<button type="button" class="clear" data-clear="' + r.key + '" data-idx="' + i + '" aria-label="Svuota ' + esc(r.label + ' ' + TIERS[i]) + '">Svuota</button>';
+        if (p) {
+          var canUp = i > 0, canDown = i < 2 && !!state.roster[r.key][i + 1];
+          html += '<span class="slot-actions"><button type="button" class="move" data-move="' + r.key + '" data-idx="' + i + '" data-dir="-1"' + (canUp ? '' : ' disabled') + ' aria-label="Sposta ' + esc(p.name) + ' più in alto nelle gerarchie" title="Sali di un posto">&#9650;</button>' +
+            '<button type="button" class="move" data-move="' + r.key + '" data-idx="' + i + '" data-dir="1"' + (canDown ? '' : ' disabled') + ' aria-label="Sposta ' + esc(p.name) + ' più in basso nelle gerarchie" title="Scendi di un posto">&#9660;</button>' +
+            '<button type="button" class="clear" data-clear="' + r.key + '" data-idx="' + i + '" aria-label="Svuota ' + esc(r.label + ' ' + TIERS[i]) + '">Svuota</button></span>';
+        }
         html += '</div><select data-role="' + r.key + '" data-idx="' + i + '" aria-label="' + esc(r.label + ', ' + TIERS[i]) + '">' + optionsFor(r.key, id) + '</select><div class="meta">';
         if (p) {
           html += teamLine(p) + '<span class="roles">' + p.roles.join('/') + '</span><span>' + esc(p.arch) + '</span>';
@@ -837,7 +854,10 @@
 
   // ---------- Eventi ----------
   document.getElementById('board').addEventListener('change', function (e) { var s = e.target; if (s.matches('select')) setSlot(s.getAttribute('data-role'), +s.getAttribute('data-idx'), s.value); });
-  document.getElementById('board').addEventListener('click', function (e) { var b = e.target.closest('[data-clear]'); if (b) setSlot(b.getAttribute('data-clear'), +b.getAttribute('data-idx'), null); });
+  document.getElementById('board').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-clear]'); if (b) { setSlot(b.getAttribute('data-clear'), +b.getAttribute('data-idx'), null); return; }
+    var m = e.target.closest('[data-move]'); if (m && !m.disabled) moveSlot(m.getAttribute('data-move'), +m.getAttribute('data-idx'), +m.getAttribute('data-dir'));
+  });
   document.getElementById('five').addEventListener('change', function (e) { var s = e.target; if (s.matches('[data-five]')) { state.five[+s.getAttribute('data-five')] = s.value || null; renderFive(); } });
   document.getElementById('btn-starters').addEventListener('click', function () { state.five = ROLES.map(function (r) { return state.roster[r.key][0]; }); renderFive(); });
   document.getElementById('team-load').addEventListener('change', function (e) { if (e.target.value) loadTeam(e.target.value); });
