@@ -378,6 +378,10 @@
   function isIn(id) { return selected().some(function (x) { return x.p.id === id; }); }
   function setSlot(role, idx, id) {
     var prev = snapshot();
+    if (id && P[id].nat) {
+      if (state.nat !== 'none' && state.nat !== id) return; // un solo naturalizzato: l'altro non è selezionabile
+      state.nat = id;
+    }
     if (id) ROLES.forEach(function (r) { state.slots[r.key] = state.slots[r.key].map(function (x) { return x === id ? null : x; }); });
     var arr = state.slots[role].slice(); arr[idx] = id || null; state.slots[role] = arr; apply(prev);
   }
@@ -498,7 +502,11 @@
             '<button type="button" class="slot-clear" data-clear="' + r.key + '" data-idx="' + i + '" aria-label="Svuota ' + esc(r.label + ' ' + TIERS[i]) + '">Svuota</button></span>';
         }
         html += '</div><select data-role="' + r.key + '" data-idx="' + i + '" aria-label="' + esc(r.label + ', ' + TIERS[i]) + '"><option value="">Slot libero</option>';
-        SORTED.forEach(function (oid) { var o = P[oid]; if (o.roles.indexOf(r.key) === -1) return; if (oid !== id && used[oid]) return; html += '<option value="' + oid + '"' + (oid === id ? ' selected' : '') + '>' + esc(o.name + '  ' + o.roles.join('/')) + '</option>'; });
+        SORTED.forEach(function (oid) {
+          var o = P[oid]; if (o.roles.indexOf(r.key) === -1) return; if (oid !== id && used[oid]) return;
+          var locked = o.nat && state.nat !== 'none' && oid !== state.nat;
+          html += '<option value="' + oid + '"' + (oid === id ? ' selected' : '') + (locked ? ' disabled' : '') + '>' + esc(o.name + '  ' + o.roles.join('/') + (locked ? '  (già scelto ' + P[state.nat].name + ')' : '')) + '</option>';
+        });
         html += '</select><div class="slot-meta">';
         if (p) {
           html += '<span>' + esc(p.team) + '</span><span class="roles">' + p.roles.join('/') + '</span>';
