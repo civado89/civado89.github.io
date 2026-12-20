@@ -1,6 +1,6 @@
 # Aggiornamento automatico degli archivi
 
-Il workflow `.github/workflows/aggiorna.yml` gira **lunedì e giovedì alle 5:30** (ora italiana d'inverno, 6:30 d'estate)
+Il workflow `.github/workflows/aggiorna.yml` gira **il lunedì alle 5:30** (ora italiana d'inverno, 6:30 d'estate)
 e si può lanciare a mano da *Actions → Aggiorna archivi → Run workflow*, scegliendo anche solo alcuni archivi.
 
 Per ogni archivio riscarica **solo la stagione in corso** (quelle segnate come `live` nella pagina più quella che,
