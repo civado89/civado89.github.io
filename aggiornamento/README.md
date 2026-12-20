@@ -1,0 +1,27 @@
+# Aggiornamento automatico degli archivi
+
+Il workflow `.github/workflows/aggiorna.yml` gira **lunedì e giovedì alle 5:30** (ora italiana d'inverno, 6:30 d'estate)
+e si può lanciare a mano da *Actions → Aggiorna archivi → Run workflow*, scegliendo anche solo alcuni archivi.
+
+Per ogni archivio riscarica **solo la stagione in corso** (quelle segnate come `live` nella pagina più quella che,
+in base alla data, dovrebbe essere iniziata), la ricalcola con gli stessi script usati per costruire l'archivio
+e la sostituisce dentro `index.html`. Le stagioni chiuse non vengono mai toccate: i loro dati sono già nella pagina.
+Una stagione smette di essere `live` da sola quando c'è il campione (finale EuroLeague, finale scudetto,
+Finals NBA, finale di Champions). Poi il workflow fa il commit e GitHub Pages ripubblica il sito.
+
+| Archivio | Cartella | Fonte | Durata indicativa |
+|---|---|---|---|
+| EuroLeague | `euroleague/` | feed ufficiale `feeds.incrowdsports.com` | 1 minuto |
+| Serie A (campionato e Coppa Italia) | `serie-a/` | API `legabasket.it` (2 s tra richieste) | 6 minuti |
+| NBA | `nba/` | `basketball-reference.com` (~4 s tra pagine) | 5 minuti |
+| Champions League | `champions/` | API UEFA, Wikidata, Wikipedia | 15-20 minuti |
+
+`comune.py` legge e riscrive i dati incorporati nelle pagine (`let DATA=`, `const CLUB=`, ...): l'interfaccia
+resta quella pubblicata, cambia solo il contenuto. In locale: `pip install -r aggiornamento/requirements.txt`
+e poi `python aggiornamento/aggiorna.py nba` (i download vanno in `~/dl`, o nella cartella indicata da `DL`).
+
+Da sistemare a mano ogni tanto:
+- **NBA Cup**: il vincitore di ogni stagione va aggiunto in `nba/cup.json`.
+- **Correzioni di ruolo**: `euroleague/overrides.json`, `serie-a/overrides.json`, `champions/pos_manual.json`.
+- Se basketball-reference blocca gli indirizzi di GitHub (errore 403 o 429 nel log), l'NBA fallisce da sola
+  e gli altri archivi si aggiornano lo stesso.
