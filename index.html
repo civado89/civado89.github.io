@@ -14,11 +14,14 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .title{position:fixed;left:clamp(14px,2.4vw,32px);top:clamp(12px,2.2vw,28px);pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .title h1{font-weight:800;font-size:clamp(18px,2.2vw,30px);letter-spacing:.02em;color:#f2f6ff}
 .title p{font-weight:600;font-size:clamp(11px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:#7fd1ff;margin-top:2px}
+#tvlink{pointer-events:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-shadow:inherit;background:none;border:0;padding:2px 0;cursor:pointer;border-bottom:1px solid rgba(127,209,255,.45)}
+#tvlink:hover,#tvlink:focus-visible{color:#e9f6ff;border-bottom-color:#e9f6ff;outline:none}
 #tvbtn{position:fixed;left:50%;bottom:clamp(14px,2.5vh,28px);transform:translateX(-50%);font:600 12px "Exo 2",sans-serif;letter-spacing:.2em;text-transform:uppercase;
  color:#cfe6ff;background:rgba(10,20,50,.55);border:1px solid rgba(127,209,255,.45);border-radius:20px;padding:7px 16px;cursor:pointer;backdrop-filter:blur(4px)}
 #tvbtn:hover,#tvbtn:focus-visible{background:rgba(30,60,140,.7);outline:none;border-color:#bfe6ff}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#1d3a8c 0%,#0b1640 45%,#03061a 100%);opacity:0;transition:opacity .22s ease}
 #menu.on{opacity:1}
+#menu[hidden]{display:none}
 #menu::before{content:"";position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(rgba(127,209,255,.06) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(127,209,255,.05) 1px,transparent 1px) 0 0/32px 100%;
  mask-image:linear-gradient(transparent 30%,#000 100%)}
@@ -46,7 +49,7 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 <body>
 <canvas id="view" role="img" aria-label="La stanza virtuale di Stefano: al centro una TV a tubo, attorno la finestra su Tortona nella nebbia, la bandiera antifascista, le sciarpe di Virtus, Celtic e Athletic, locandine di film e serie, angolo stand-up, divano, neon, un muro di vinili, foto di Belfast, Derry, Celtic Park e San Mamés, fumetti di Zerocalcare, Funko Pop."></canvas>
 <div class="vignette"></div>
-<div class="title"><h1>La stanza virtuale di Stefano</h1><p>accendi la TV</p></div>
+<div class="title"><h1>La stanza virtuale di Stefano</h1><p><button id="tvlink" type="button">accendi la TV</button></p></div>
 <button id="tvbtn" type="button">Accendi la TV</button>
 <section id="menu" hidden aria-label="Canali">
   <div class="mhead"><h2>La stanza virtuale di Stefano</h2><span id="count"></span><button id="close" type="button">Esci · Esc</button></div>
@@ -1941,6 +1944,7 @@ canvas.addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mou
 canvas.addEventListener('pointerleave',()=>{mouse.x=mouse.y=0;hoverTV=false;});
 canvas.addEventListener('click',e=>{if(!zoomTarget&&overTV(e))openMenu();});
 document.getElementById('tvbtn').addEventListener('click',openMenu);
+document.getElementById('tvlink').addEventListener('click',openMenu);
 
 // ---------- menu a tutto schermo
 const menu=document.getElementById('menu'), grid=document.getElementById('grid');
