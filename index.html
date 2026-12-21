@@ -2057,10 +2057,13 @@ function renderGrid(){
     a.querySelector('.name').textContent=c.name;a.querySelector('.note').textContent=c.note;grid.appendChild(a);});
   document.getElementById('count').textContent=ON.size?`${L.length} di ${PROJECTS.length} progetti`:`${PROJECTS.length} progetti`;
 }
-function render(){renderFilters();renderGrid();}
-render();
-function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
-function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
+// l'indirizzo ricorda menu aperto e filtri: tornando indietro da un progetto si resta nel menu della TV
+function syncURL(){const u=new URL(location.href);u.search=menu.hidden?'':'?menu'+(ON.size?'&f='+encodeURIComponent([...ON].join(',')):'');history.replaceState(null,'',u);}
+function render(sync=true){renderFilters();renderGrid();if(sync)syncURL();}
+{const f0=new URLSearchParams(location.search).get('f');if(f0)f0.split(',').forEach(v=>{if(FILTERS.some(g=>g.v.includes(v)))ON.add(v);});}
+render(false);
+function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));syncURL();(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
+function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;syncURL();document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
   if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}return;}
@@ -2091,7 +2094,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 const q=new URLSearchParams(location.search);
-if(q.has('menu')){zoom=zoomTarget=1;menu.hidden=false;menu.classList.add('on');}
+if(q.has('menu')){zoom=zoomTarget=1;menu.hidden=false;menu.classList.add('on');(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus({preventScroll:true});}
 if(q.has('zoom')){zoom=zoomTarget=1;}
 frame();window.__ready=true;
 
