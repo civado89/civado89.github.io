@@ -1633,20 +1633,38 @@ if(tortonaT){
     const m=std({map:houseT,emissive:0xffc46b,emissiveMap:houseT,emissiveIntensity:.25,roughness:.9});
     mesh(box(w,hh,w*.8),m,[x,GY+hh/2,z],[0,rnd()*.5,0],ext,{cast:false});mesh(new THREE.ConeGeometry(w*.72,.6,4),roofM,[x,GY+hh+.3,z],[0,Math.PI/4,0],ext,{cast:false});}
   // santuario: torre con la Madonna dorata
-  const brick=std({color:0x9a5a40,roughness:.85,emissive:0x3a2218});mesh(box(0.8,6,0.8),brick,[rx(-24,.45),GY+3,-24],[0,.3,0],ext);mesh(new THREE.CylinderGeometry(.3,.45,.8,8),brick,[rx(-24,.45),GY+6.4,-24],[0,0,0],ext);
-  const gold=std({color:0xf2c64a,emissive:0xf2b53a,emissiveIntensity:2.6,metalness:.6,roughness:.3});mesh(new THREE.ConeGeometry(.17,.7,10),gold,[rx(-24,.45),GY+7.15,-24],[0,0,0],ext);mesh(new THREE.SphereGeometry(.13,12,8),gold,[rx(-24,.45),GY+7.6,-24],[0,0,0],ext);
-  // castello sulla collina
-  const hill=mesh(new THREE.SphereGeometry(4.5,24,12,0,Math.PI*2,0,Math.PI/2),std({color:0x34402e,roughness:1}),[rx(-36,-.75),GY,-36],[0,0,0],ext);hill.scale.y=.9;
-  mesh(new THREE.CylinderGeometry(.55,.65,2.6,16),std({color:0x9b8f80,roughness:.9,emissive:0x2a2830}),[rx(-36,-.75),GY+5.2,-36],[0,0,0],ext);
-  // duomo
-  mesh(box(4,3.2,2.4),std({color:0xe4dccb,roughness:.8}),[rx(-28,-.15),GY+1.6,-28],[0,.1,0],ext);mesh(new THREE.CylinderGeometry(.8,.8,.6,16),std({color:0xe4dccb}),[rx(-28,-.15),GY+3.5,-28.4],[0,0,0],ext);mesh(new THREE.SphereGeometry(.8,16,8,0,Math.PI*2,0,Math.PI/2),std({color:0x7f8a8f,metalness:.3,roughness:.5}),[rx(-28,-.15),GY+3.8,-28.4],[0,0,0],ext);
-  // cartello stradale d'ingresso città, illuminato da un lampione
-  const signT=CT(640,200,(g,w,h)=>{g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);g.strokeStyle='#111';g.lineWidth=14;g.strokeRect(16,16,w-32,h-32);txt(g,'TORTONA',w/2,h/2+4,118,'#111',{weight:800,font:'"Arial Narrow", Arial, sans-serif',max:w-90});});
-  const sz=-7, sx=rx(sz,.47);
-  mesh(plane(1.05,0.33),new THREE.MeshBasicMaterial({map:signT,color:0xd9d6cc,fog:false}),[sx,1.45,sz],[0,0.12,0],ext,{cast:false,recv:false});
-  [-0.42,0.42].forEach(o=>mesh(new THREE.CylinderGeometry(.02,.02,4.95,6),std({color:0x55585e,metalness:.5}),[sx+o,GY+2.47,sz-0.02],[0,0,0],ext,{cast:false}));
-  mesh(new THREE.CylinderGeometry(.04,.05,5.6,8),std({color:0x2a2c30,metalness:.5}),[sx-1.1,GY+2.8,sz-0.6],[0,0,0],ext,{cast:false});
-  mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,1.7,0.9)}),[sx-0.85,GY+5.6,sz-0.6],[0,0,0],ext,{cast:false,recv:false});
+  const brick=std({color:0x9a5a40,roughness:.85,emissive:0x3a2218});mesh(box(0.8,6,0.8),brick,[rx(-24,.62),GY+3,-24],[0,.3,0],ext);mesh(new THREE.CylinderGeometry(.3,.45,.8,8),brick,[rx(-24,.62),GY+6.4,-24],[0,0,0],ext);
+  const gold=std({color:0xf2c64a,emissive:0xf2b53a,emissiveIntensity:2.6,metalness:.6,roughness:.3});mesh(new THREE.ConeGeometry(.17,.7,10),gold,[rx(-24,.62),GY+7.15,-24],[0,0,0],ext);mesh(new THREE.SphereGeometry(.13,12,8),gold,[rx(-24,.62),GY+7.6,-24],[0,0,0],ext);
+  // torre del castello sulla collina: torrione cilindrico in mattoni, con merli, illuminato
+  const hill=mesh(new THREE.SphereGeometry(5,24,12,0,Math.PI*2,0,Math.PI/2),std({color:0x34402e,roughness:1}),[rx(-27,-.6),GY,-27],[0,0,0],ext);hill.scale.y=.75;
+  {const tx=rx(-27,-.6),tz=-27,ty=GY+3.75+1.6;const twT=CT(256,512,(g,w,h)=>{g.fillStyle='#a8775a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=10)for(let x=(y/10)%2?0:12;x<w;x+=24){const v=150+rnd()*40|0;g.fillStyle=`rgb(${v},${v*0.66|0},${v*0.5|0})`;g.fillRect(x+1,y+1,22,8);}
+     g.fillStyle='#2a1a14';[[120,120],[120,300]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y+40);g.lineTo(x,y+8);g.arc(x+8,y+8,8,Math.PI,0);g.lineTo(x+16,y+40);g.fill();});},{repeat:[1,1]});
+   const twM=std({map:twT,roughness:.9,emissive:0xffb070,emissiveMap:twT,emissiveIntensity:.35});
+   mesh(new THREE.CylinderGeometry(.85,.95,5.2,24),twM,[tx,ty,tz],[0,0,0],ext,{cast:false});
+   mesh(new THREE.CylinderGeometry(1.0,.9,.35,24),twM,[tx,ty+2.75,tz],[0,0,0],ext,{cast:false});
+   for(let k=0;k<12;k++){const a=k/12*Math.PI*2;mesh(box(.32,.38,.22),twM,[tx+Math.cos(a)*.92,ty+3.1,tz+Math.sin(a)*.92],[0,-a,0],ext,{cast:false});}}
+  // duomo: facciata neoclassica chiara, a due ordini con timpano, illuminata
+  {const fT=CT(512,640,(g,w,h)=>{g.clearRect(0,0,w,h);const c='#e9e1cf',sh='#c8bda5',dk='#5a4a3a';
+     // ordine inferiore
+     g.fillStyle=c;g.fillRect(0,300,w,340);g.fillStyle=sh;g.fillRect(0,300,w,18);g.fillRect(0,620,w,20);
+     [20,80,160,330,410,470].forEach(x=>{g.fillStyle='#f6f1e4';g.fillRect(x,318,22,302);g.fillStyle=sh;g.fillRect(x-4,318,30,10);g.fillRect(x-4,606,30,14);});
+     g.fillStyle=dk;g.beginPath();g.moveTo(214,620);g.lineTo(214,470);g.arc(256,470,42,Math.PI,0);g.lineTo(298,620);g.fill();               // portale
+     g.fillStyle=sh;g.beginPath();g.moveTo(196,440);g.lineTo(256,400);g.lineTo(316,440);g.fill();
+     [[110,520],[400,520]].forEach(([x,y])=>{g.fillStyle=dk;g.fillRect(x-14,y-60,28,80);g.beginPath();g.arc(x,y-60,14,Math.PI,0);g.fill();});
+     // ordine superiore + volute
+     g.fillStyle=c;g.fillRect(110,110,292,190);g.fillStyle=sh;g.fillRect(100,290,312,12);
+     [130,200,290,360].forEach(x=>{g.fillStyle='#f6f1e4';g.fillRect(x,120,20,170);});
+     g.fillStyle=dk;g.beginPath();g.arc(256,200,34,0,7);g.fill();g.fillStyle='#f2c25a';g.beginPath();g.arc(256,200,26,0,7);g.fill();      // rosone illuminato
+     g.fillStyle=c;[[110,-1],[402,1]].forEach(([x,s])=>{g.beginPath();g.moveTo(x,300);g.quadraticCurveTo(x+s*-10,240,x,200);g.lineTo(x,300);g.lineTo(x+s*-90,300);g.quadraticCurveTo(x+s*-60,250,x,240);g.fill();});
+     // timpano e statue
+     g.fillStyle=c;g.beginPath();g.moveTo(96,112);g.lineTo(256,30);g.lineTo(416,112);g.fill();g.strokeStyle=sh;g.lineWidth=8;g.stroke();
+     g.fillStyle='#d9d0bc';[[256,0],[100,80],[412,80],[20,270],[492,270]].forEach(([x,y])=>{g.fillRect(x-7,y+10,14,30);g.beginPath();g.arc(x,y+6,8,0,7);g.fill();});});
+   const fx=rx(-20,.02),fz=-20,FS=0.45;
+   const fb=-1.6;mesh(box(9,fb-GY,6),std({color:0x3a3a34,roughness:1}),[fx,(GY+fb)/2,fz-2.5],[0,0.12,0],ext,{cast:false});
+   mesh(plane(7*FS,8.75*FS),new THREE.MeshStandardMaterial({map:fT,transparent:true,alphaTest:.5,emissive:0xfff0d0,emissiveMap:fT,emissiveIntensity:.3,roughness:.8}),[fx,fb+4.375*FS,fz],[0,0.12,0],ext,{cast:false});
+   mesh(box(6.6*FS,4.2*FS,6*FS),std({color:0xcfc6b2,roughness:.9}),[fx+0.2,fb+2.1*FS,fz-3.1*FS],[0,0.12,0],ext,{cast:false});
+   const sp=new THREE.PointLight(0xffd9a0,8,8,1.6);sp.position.set(fx+0.3,fb+0.5,fz+2.5);ext.add(sp);}
+  // lampioni lungo la strada
   for(let i=0;i<9;i++){const l=mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffc56a}),[rx(-12-i*1.5,-1+i*.25),GY+1.4,-12-i*1.5],[0,0,0],ext,{cast:false,recv:false});}
 }
 // strati di nebbia che scorrono
@@ -2062,24 +2080,6 @@ wallFlag((g,w,h)=>{['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787']
  mesh(new THREE.SphereGeometry(0.075,20,12,0,Math.PI*2,0,Math.PI/2),capM,[0,0,0],[0,0,0],cap);
  mesh(new THREE.CylinderGeometry(0.07,0.07,0.006,20,1,false,-Math.PI/2,Math.PI),capM,[0,0.003,0.045],[0,0,0],cap);
  mesh(plane(0.06,0.03),std({map:capT,roughness:.8}),[0,0.04,0.064],[-0.6,0,0],cap,{cast:false});}
-
-// ---------- mobile basso a sinistra: pupazzo dell'armadillo di Zerocalcare accanto ai suoi fumetti
-{const g=new THREE.Group();g.position.set(-W+0.24,0.95,-0.32);g.rotation.y=Math.PI/2-0.6;g.scale.setScalar(1.15);scene.add(g);
- const fur=std({color:0x8c7f73,roughness:1}), shell=std({color:0x6e6257,roughness:.9}), belly=std({color:0xb9ab98,roughness:1}), blk=std({color:0x0a0a0a,roughness:.2});
- const el=(r,sx,sy,sz,m,pos,rot=[0,0,0])=>{const o=mesh(new THREE.SphereGeometry(r,24,16),m,pos,rot,g);o.scale.set(sx,sy,sz);return o;};
- el(0.085,1,1.25,0.95,fur,[0,0.11,0]);                                   // corpo
- el(0.06,1,1.3,0.7,belly,[0,0.1,0.045]);                                 // pancia
- for(let i=0;i<5;i++){const y=0.05+i*0.032;const r=0.083*Math.sqrt(1-Math.pow((y-0.11)/0.11,2))+0.008;
-   mesh(new THREE.TorusGeometry(r,0.008,6,24,Math.PI*1.1),shell,[0,y,-0.004],[Math.PI/2,0,Math.PI*0.95],g);}   // fasce della corazza
- el(0.055,1,0.95,1.05,fur,[0,0.255,0.01]);                               // testa
- mesh(new THREE.ConeGeometry(0.03,0.1,16),fur,[0,0.235,0.085],[Math.PI/2+0.25,0,0],g);   // muso lungo
- el(0.012,1,1,1,blk,[0,0.222,0.135]);                                    // naso
- [-1,1].forEach(s=>{el(0.011,1,1.2,0.6,blk,[s*0.025,0.27,0.05]);         // occhietti
-   el(0.022,0.45,1.5,0.35,fur,[s*0.032,0.33,-0.005],[0,0,s*-0.25]);      // orecchie
-   el(0.013,0.4,1.2,0.25,belly,[s*0.032,0.33,0.001],[0,0,s*-0.25]);
-   el(0.02,0.8,1.6,0.8,fur,[s*0.075,0.13,0.035],[0.5,0,s*0.35]);         // braccia
-   el(0.028,1,0.6,1.4,fur,[s*0.045,0.012,0.03]);});                      // piedi
- mesh(new THREE.ConeGeometry(0.018,0.09,10),shell,[0,0.04,-0.09],[-1.9,0,0],g);}          // coda
 
 // ---------- libri di Gipi sul mobile basso
 {const GIPI=[['La terra dei figli','#141414','#f2efe6'],['Unastoria','#9fb7c4','#1d2a33'],['LMVDM','#f2efe6','#1a1a1a'],['S.','#c9b48a','#3a2414'],['Appunti per una storia di guerra','#b33a24','#f6efe0'],['Momenti straordinari con applausi finti','#e7d9b0','#2a2a2a']];
