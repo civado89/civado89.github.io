@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../nav.js" data-overlay="#panel" data-open="open" data-full="1"></script>
 <title>EuroLeague — Archivio depth chart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,7 +314,7 @@ function stepS(d){const L=allowedSeasons();const k=L.indexOf(S);const n=L[k+d];i
 function canStep(d){if(S==null)return false;const L=allowedSeasons();const k=L.indexOf(S);return L[k+d]!=null}
 function qChip(){const v=FP?PIDX[FP].n:FC;$('#chQ').style.display=v?'':'none';$('#chQl').textContent=FP?'Giocatore':'Allenatore';$('#chQv').textContent=v||'';$('#boxQ').style.display=v?'none':''}
 function render(){if(S!=null&&T&&!teamOf(S,T))S=null;renderSeasons();renderTeams();renderMain();renderResults();syncBar();
-  const h='#'+(CK?'K':'')+(S!=null?DATA[S].c:'')+(T?'/'+T:'');if(location.hash!==h)history.replaceState(null,'',h.length>1?h:location.pathname);}
+  const h='#'+(CK?'K':'')+(S!=null?DATA[S].c:'')+(T?'/'+T:'');if(location.hash!==h)NAV.sync(h.length>1?h:location.pathname);}
 function openPlayer(pid){const P=PIDX[pid];if(!P)return;let last=null;const PL=[];P.r.forEach(([i,j])=>{const p=DATA[i].t[j].p.find(x=>x[0]===pid);if(p)PL.push(p)});
   const cnt={};PL.forEach(p=>{cnt[p[15]]=(cnt[p[15]]||0)+p[7]});const mainR=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(k=>POS[k-1]);
   const hh=Math.max(0,...PL.map(p=>+p[3]||0)),by=(PL.find(p=>p[5])||[])[5]||'',nat=(PL.slice().reverse().find(p=>p[4])||[])[4]||'',off=(q=>q?(q[19]||({G:'guardia',F:'ala',C:'centro'})[q[2]]||''):'')(PL.slice().reverse().find(p=>p[19]||p[2]));

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../nav.js" data-overlay="#panel" data-open="open" data-full="1"></script>
 <title>Serie A — Archivio formazioni</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -378,7 +379,7 @@ function stepS(d){const L=allowedSeasons();const k=L.indexOf(S);const n=L[k+d];i
 function canStep(d){if(S==null)return false;const L=allowedSeasons();const k=L.indexOf(S);return L[k+d]!=null}
 function qChip(){const v=FP?PIDX[FP].n:FC;$('#chQ').style.display=v?'':'none';$('#chQl').textContent=FP?'Giocatore':'Allenatore';$('#chQv').textContent=v||'';$('#boxQ').style.display=v?'none':''}
 function render(){if(S!=null&&T&&!teamOf(S,T))S=null;renderSeasons();renderTeams();renderMain();renderResults();syncBar();
-  const h='#'+(S!=null?DATA[S].c:'')+(T?'/'+T:'');if(location.hash!==h)history.replaceState(null,'',h.length>1?h:location.pathname);}
+  const h='#'+(S!=null?DATA[S].c:'')+(T?'/'+T:'');if(location.hash!==h)NAV.sync(h.length>1?h:location.pathname);}
 // carriere: file carriere/NN.js caricati su richiesta
 window.CAR=window.CAR||{};const CARL={};
 function carChunk(pid){let h=0;for(const ch of String(pid))h=(h*31+ch.charCodeAt(0))%NCH;return h}

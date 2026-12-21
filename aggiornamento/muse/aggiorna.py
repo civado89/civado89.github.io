@@ -56,13 +56,21 @@ INDIETRO = ('<a href="../?menu" data-sito="indietro" style="display:block;paddin
             'letter-spacing:.01em">← Tutti i progetti</a>')
 
 
+# navigazione comune del sito (indietro verso il menu della TV con la cronologia, vedi nav.js)
+NAV = '<script src="../nav.js"></script>'
+
+
 def aggiungi_indietro(html):
-    if 'data-sito="indietro"' in html:
-        return html
-    m = re.search(r'<body[^>]*>', html, re.I)
-    if not m:
-        raise RuntimeError('<body> non trovato in index.html')
-    return html[:m.end()] + '\n' + INDIETRO + html[m.end():]
+    if 'data-sito="indietro"' not in html:
+        m = re.search(r'<body[^>]*>', html, re.I)
+        if not m:
+            raise RuntimeError('<body> non trovato in index.html')
+        html = html[:m.end()] + '\n' + INDIETRO + html[m.end():]
+    if 'nav.js' not in html:
+        m = re.search(r'<head[^>]*>', html, re.I)
+        if m:
+            html = html[:m.end()] + '\n' + NAV + html[m.end():]
+    return html
 
 
 def controlla(p, files):

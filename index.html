@@ -71,6 +71,19 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .none{grid-column:1/-1;text-align:center;color:#7fa3cc;font-size:12px;padding:30px;border:1px dashed rgba(127,209,255,.3);border-radius:10px}
 @media (max-width:700px){.fg{flex-wrap:nowrap;overflow-x:auto}.fg:first-child{flex-wrap:wrap}.fg>b{flex:none;width:auto;margin-right:2px}.chip{flex:none}#clear{flex:none;white-space:nowrap}.mfoot .desk{display:none}#grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#count{display:none}.mhead h2{font-size:13px}}
+/* telefono: frecce per girare la stanza */
+.look{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2;display:none;width:52px;height:52px;align-items:center;justify-content:center;font:14px "Press Start 2P",monospace;color:#ffe14a;background:rgba(8,6,20,.78);border:2px solid #ffe14a;box-shadow:3px 3px 0 #000,inset 0 0 0 2px #000;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.look:disabled{opacity:.3}
+.look:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #000,inset 0 0 0 2px #000}
+#lookL{left:max(28px,env(safe-area-inset-left))}#lookR{right:max(18px,env(safe-area-inset-right))}
+#lookDots{position:fixed;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:7px;pointer-events:none}
+#lookDots i{width:7px;height:7px;background:rgba(255,225,74,.3);box-shadow:1px 1px 0 #000}#lookDots i.on{background:#ffe14a}
+@media (max-aspect-ratio:6/5){.look{display:flex}#lookDots{display:flex}}
+html.mopen .look,html.mopen #lookDots{display:none}
+/* menu aperto: scorre la pagina, cosi il tap in cima allo schermo (iPhone) torna su */
+html.mopen,html.mopen body{overflow:auto;height:auto}
+html.mopen #menu{position:relative;min-height:100vh;min-height:100dvh}
+html.mopen #grid{flex:1 0 auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){#menu,.tile{transition:none}#hint .txt,#hint .arr{animation:none}}
 </style>
 </head>
@@ -79,6 +92,7 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 <div class="vignette"></div>
 <div class="title"><h1>La stanza virtuale di Stefano</h1><p><button id="tvlink" type="button">accendi la TV</button></p></div>
 <div id="hint" class="off" aria-hidden="true"><span class="txt">&#9654; CLICCA SULLA TV</span><span class="arr"></span></div>
+<button id="lookL" class="look" type="button" aria-label="Guarda a sinistra">&#9664;</button><button id="lookR" class="look" type="button" aria-label="Guarda a destra">&#9654;</button><div id="lookDots" aria-hidden="true"></div>
 <section id="menu" hidden aria-label="Progetti">
   <div class="mhead"><h2>La stanza virtuale di Stefano</h2><span id="count"></span><button id="close" type="button">Esci · Esc</button></div>
   <div id="filters" class="filters" role="group" aria-label="Filtri"></div>
@@ -2019,9 +2033,10 @@ const camWide=new THREE.Vector3(0,1.62,2.85), lookWide=new THREE.Vector3(0,1.3,-
 const scrW=new THREE.Vector3();screen.getWorldPosition(scrW);
 const camTV=new THREE.Vector3(scrW.x,scrW.y+0.01,scrW.z+0.62), lookTV=scrW.clone();
 let zoom=0, zoomTarget=0, mouse={x:0,y:0}, hoverTV=false;
+let pan=0, panCur=0;
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;
-  const hfov=92*Math.PI/180;camera.fov=Math.min(80,Math.max(50,2*Math.atan(Math.tan(hfov/2)/camera.aspect)*180/Math.PI));camera.updateProjectionMatrix();}
+  const hfov=92*Math.PI/180;camera.fov=Math.min(camera.aspect<1?62:80,Math.max(50,2*Math.atan(Math.tan(hfov/2)/camera.aspect)*180/Math.PI));camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 function overTV(e){const r=canvas.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObjects(tvParts,false).length>0;}
 // indicazione old school: segue un punto 3D sopra l'oggetto cliccabile (per cambiarlo basta cambiare HINT_ON e HINT_AT)
@@ -2032,7 +2047,17 @@ function placeHint(){hintP.copy(HINT_AT);HINT_ON.localToWorld(hintP).project(cam
 canvas.addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;if(zoomTarget)return;hoverTV=overTV(e);canvas.style.cursor=hoverTV?'pointer':'default';});
 canvas.addEventListener('pointerleave',()=>{mouse.x=mouse.y=0;hoverTV=false;});
 canvas.addEventListener('click',e=>{if(!zoomTarget&&overTV(e))openMenu();});
-document.getElementById('tvlink').addEventListener('click',openMenu);
+// ---------- telefono: la stanza e piu larga dello schermo, le frecce (o uno swipe sulla stanza) girano lo sguardo
+const PANS=[0.62,0.31,0,-0.31,-0.62];let panI=2;
+const lookL=document.getElementById('lookL'),lookR=document.getElementById('lookR'),lookDots=document.getElementById('lookDots');
+lookDots.innerHTML=PANS.map(()=>'<i></i>').join('');
+function setPan(i){panI=Math.max(0,Math.min(PANS.length-1,i));pan=PANS[panI];lookL.disabled=panI===0;lookR.disabled=panI===PANS.length-1;[...lookDots.children].forEach((d,k)=>d.classList.toggle('on',k===panI));}
+lookL.addEventListener('click',()=>setPan(panI-1));lookR.addEventListener('click',()=>setPan(panI+1));
+{let sx=null,sy=0;canvas.addEventListener('touchstart',e=>{const t=e.touches[0];sx=(e.touches.length===1&&t.clientX>30&&t.clientX<innerWidth-30)?t.clientX:null;sy=t.clientY;},{passive:true});
+ canvas.addEventListener('touchend',e=>{if(sx==null||zoomTarget)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))setPan(panI+(dx>0?-1:1));},{passive:true});}
+addEventListener('resize',()=>{if(!matchMedia('(max-aspect-ratio:6/5)').matches)setPan(2);});
+setPan(2);
+document.getElementById('tvlink').addEventListener('click',()=>openMenu());
 
 // ---------- menu a tutto schermo
 const menu=document.getElementById('menu'), grid=document.getElementById('grid'), filtersEl=document.getElementById('filters');
@@ -2058,15 +2083,17 @@ function renderGrid(){
   document.getElementById('count').textContent=ON.size?`${L.length} di ${PROJECTS.length} progetti`:`${PROJECTS.length} progetti`;
 }
 // l'indirizzo ricorda menu aperto e filtri: tornando indietro da un progetto si resta nel menu della TV
-function syncURL(){const u=new URL(location.href);u.search=menu.hidden?'':'?menu'+(ON.size?'&f='+encodeURIComponent([...ON].join(',')):'');history.replaceState(null,'',u);}
+function syncURL(){const u=new URL(location.href);u.search=menu.hidden?'':'?menu'+(ON.size?'&f='+encodeURIComponent([...ON].join(',')):'');history.replaceState(history.state,'',u);}
+addEventListener('popstate',()=>{const want=new URLSearchParams(location.search).has('menu');if(want&&menu.hidden)openMenu(true);else if(!want&&!menu.hidden)closeMenu(true);});
 function render(sync=true){renderFilters();renderGrid();if(sync)syncURL();}
 {const f0=new URLSearchParams(location.search).get('f');if(f0)f0.split(',').forEach(v=>{if(FILTERS.some(g=>g.v.includes(v)))ON.add(v);});}
 render(false);
-function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));syncURL();(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
-function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;syncURL();document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
+// il menu e una tappa della cronologia: indietro (anche lo swipe da sinistra sul telefono) torna nella stanza
+function openMenu(fromHistory){if(!menu.hidden)return;zoomTarget=1;hoverTV=false;canvas.style.cursor='default';if(fromHistory!==true)history.pushState({menu:1},'',location.pathname+'?menu');setTimeout(()=>{menu.hidden=false;document.documentElement.classList.add('mopen');scrollTo(0,0);requestAnimationFrame(()=>menu.classList.add('on'));syncURL();(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
+function closeMenu(fromHistory){if(fromHistory!==true&&history.state&&history.state.menu){history.back();return;}menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;document.documentElement.classList.remove('mopen');zoomTarget=0;syncURL();document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
-  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}return;}
+  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&lookL.offsetParent){e.preventDefault();setPan(panI+(e.key==='ArrowLeft'?-1:1));}return;}
   if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
   const tiles=[...grid.querySelectorAll('.tile')];const i=tiles.indexOf(document.activeElement);if(i<0||!tiles.length)return;
   const cols=Math.max(1,Math.round(grid.clientWidth/tiles[0].offsetWidth));
@@ -2080,6 +2107,7 @@ function frame(){
   zoom+=(zoomTarget-zoom)*(reduce?1:0.075);const e=zoom*zoom*(3-2*zoom);
   tp.set(camWide.x+mouse.x*0.32*m, camWide.y+mouse.y*0.14*m+Math.sin(t*.5)*0.01*m, camWide.z);
   tl.set(lookWide.x+mouse.x*0.45*m, lookWide.y+mouse.y*0.3*m, lookWide.z);
+  panCur+=(pan-panCur)*(reduce?1:0.08);if(Math.abs(panCur)>1e-4){const a=panCur*(1-e),dx=tl.x-tp.x,dz=tl.z-tp.z,c=Math.cos(a),sn=Math.sin(a);tl.x=tp.x+dx*c+dz*sn;tl.z=tp.z-dx*sn+dz*c;}
   camera.position.lerpVectors(tp,camTV,e);cl.lerpVectors(tl,lookTV,e);camera.lookAt(cl);
   // bandiera, sciarpe, nebbia, giradischi
   if(m){const p=flagGeo.attributes.position;for(let i=0;i<p.count;i++){const x=flagBase[i*3],y=flagBase[i*3+1];const a=(x+0.4)/0.8;p.setZ(i,(Math.sin(x*7-t*2.1)*0.03+Math.sin(y*6+t*1.4)*0.01)*a);}p.needsUpdate=true;flagGeo.computeVertexNormals();{const q=irlGeo.attributes.position;for(let i=0;i<q.count;i++){const x=irlBase[i*3],y=irlBase[i*3+1];const a=(x+0.45)/0.9;q.setZ(i,(Math.sin(x*8-t*2.4+1)*0.025+Math.sin(y*7+t*1.2)*0.008)*a);}q.needsUpdate=true;}
@@ -2094,7 +2122,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 const q=new URLSearchParams(location.search);
-if(q.has('menu')){zoom=zoomTarget=1;menu.hidden=false;menu.classList.add('on');(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus({preventScroll:true});}
+if(q.has('menu')){zoom=zoomTarget=1;menu.hidden=false;document.documentElement.classList.add('mopen');menu.classList.add('on');(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus({preventScroll:true});}
 if(q.has('zoom')){zoom=zoomTarget=1;}
 frame();window.__ready=true;
 
