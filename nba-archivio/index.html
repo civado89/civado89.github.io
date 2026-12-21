@@ -296,7 +296,7 @@ function hall(){return `<div class="tblwrap"><table class="tbl box"><thead><tr><
 function renderResults(){
   const r=$('#results');let h='';
   if(S!=null)h+=`<div class="head"><h2>Risultati ${ALT?(CK?ALT.alt[CK-1].n:ALT.main)+' ':''}${DATA[S].l}${DATA[S].comp?' · '+DATA[S].comp:''}</h2><span class="note">Clicca una squadra per aprirla</span></div><div class="panelbox">${seasonResults(S)}</div>`;
-  if(S!=null&&!DATA[S].nomv)h+=`<div class="head"><h2>Movimenti in corso di stagione ${DATA[S].l}</h2><span class="note">Clicca una squadra per aprirla</span></div><div class="panelbox">${mvSeason(S)}</div>`;
+  if(S!=null&&!T&&!DATA[S].nomv)h+=`<div class="head"><h2>Movimenti in corso di stagione ${DATA[S].l}</h2><span class="note">Clicca una squadra per aprirla</span></div><div class="panelbox">${mvSeason(S)}</div>`;
   if(T)h+=`<div class="head"><h2>${esc(cname(T))} · tutte le stagioni</h2><span class="note">Clicca una riga per aprire la stagione</span></div><div class="panelbox">${teamResults(T)}</div>`;
   if(S==null&&!T)h+=`<div class="head"><h2>Albo d'oro</h2><span class="note">Clicca una stagione per aprirla</span></div>${hall()}`;
   r.innerHTML=h;
