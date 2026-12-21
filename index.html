@@ -1905,6 +1905,12 @@ const irlGeo=plane(0.9,0.45,24,12);mesh(irlGeo,std({map:texIRL,side:THREE.Double
 const irlBase=irlGeo.attributes.position.array.slice();
 mesh(new THREE.CylinderGeometry(0.012,0.012,1.0,8),matFrameGold,[-W+0.05,1.51,-1.98],[Math.PI/2,0,0]);
 
+// bandiera della Palestina appesa sul davanti del mobile basso a sinistra
+{const texPAL=CT(384,192,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h/3);g.fillStyle='#f4f4f0';g.fillRect(0,h/3,w,h/3);g.fillStyle='#149954';g.fillRect(0,2*h/3,w,h/3);g.fillStyle='#e4312b';g.beginPath();g.moveTo(0,0);g.lineTo(w*.36,h/2);g.lineTo(0,h);g.fill();for(let i=0;i<4000;i++){g.fillStyle=`rgba(0,0,0,${Math.random()*.06})`;g.fillRect(Math.random()*w,Math.random()*h,1,2);}});
+ const pg=plane(0.86,0.43,20,10);const pp=pg.attributes.position;for(let i=0;i<pp.count;i++){const x=pp.getX(i),y=pp.getY(i);pp.setZ(i,Math.sin(x*9)*0.012+(0.215-y)*0.03);}pg.computeVertexNormals();
+ mesh(pg,std({map:texPAL,side:THREE.DoubleSide,roughness:.95,emissive:0xffffff,emissiveMap:texPAL,emissiveIntensity:0.12}),[-W+0.44,0.7,-0.62],[0,Math.PI/2,0]);
+ mesh(new THREE.CylinderGeometry(0.01,0.01,0.95,8),matFrameGold,[-W+0.445,0.925,-0.62],[Math.PI/2,0,0]);}
+
 // torre di Funko Pop in scatola accanto alla TV (come in salotto)
 const POPS=['FRED FLINTSTONE','TOM','SYLVESTER','FLOUNDER','VEGETA','CHARLIE BROWN','PINOCCHIO','CASPER','BUGS BUNNY','ZORRO','BATMAN','ELPHABA','DON LOCKWOOD','RAFAEL NADAL','DENZEL WASHINGTON','GET OUT','LIONEL HUTZ','BOJACK','HOMER','MARGE','BART','LISA','MR. BURNS','KRUSTY','DAWSON','DON DRAPER','HAMILTON','SCOOBY-DOO','THE BEAST','FREEZA','GENIE','OASIS LIAM','OASIS NOEL','HARRY POTTER','SHREK','TINTIN','BEAKER','BASIL','DONKEY','GROMIT'];
 const SKIN=['#f1c9a0','#e0ac7c','#a8724a','#ffe14d','#f1c9a0','#c9c9c9','#7fbf5f','#f1c9a0'];
