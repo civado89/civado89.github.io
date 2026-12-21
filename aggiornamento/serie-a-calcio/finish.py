@@ -53,6 +53,17 @@ def car_row(d):
     return {'s': d['src'], 'r': r, 'n': [[x['t'], x['y'], x['a'], x['g']] for x in (d.get('nat') or [])]}
 
 
+def penalties(y):
+    """Righe «X ha scontato N punti di penalizzazione…» sotto la classifica della voce it.wikipedia della stagione."""
+    t = careers.raw('it', f'Serie_A_{y}-{y + 1}') or ''
+    t = re.sub(r'<ref[^>]*/>|<ref.*?</ref>', '', t, flags=re.S)
+    out = []
+    for m in re.finditer(r'^:+\s*(.*penalizza.*)$', t, re.M):
+        x = coaches.link_text(re.sub(r"'''?", '', re.sub(r'\{\{Calcio ([^|}]+)[^}]*\}\}', r'\1', m.group(1))))
+        if x and x not in out: out.append(x.rstrip('.') + '.')
+    return out
+
+
 def finish(s, cl, WD, CAR, y):
     """Completa una stagione aggregata: codice, nazionalità/nascita/altezza, allenatori, movimenti. CAR = {id: carriera|None} (riempito qui)."""
     end = y + 1; s['c'] = f'C{end}'; lab = s['l']
@@ -94,6 +105,8 @@ def finish(s, cl, WD, CAR, y):
             if k < len(clubs) - 1 and l0 < last: Dp.append([p[0], p[1], l0, clubs[k + 1].replace('(loan)', '(prestito)')])
         tm['mv']['a'] = sorted(Ar, key=lambda x: x[2]); tm['mv']['d'] = sorted(Dp, key=lambda x: x[2])
     s['mvnote'] = MVNOTE
+    pen = penalties(y)
+    if pen: s['res']['pen'] = pen
     return s
 
 

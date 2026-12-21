@@ -283,6 +283,8 @@ ZONE = [('Champions League qualifying', 'Q'), ('Champions League', 'L'), ('Europ
         ('Relegat', 'R')]
 # casi che ESPN non dà: 2001-02 senza classifica (zone europee), squadre salve allo spareggio
 ZMAN = {2001: {1: 'L', 2: 'L', 3: 'Q', 4: 'Q', 5: 'E', 6: 'E', 'Parma': 'E'}}
+# penalizzazioni nelle stagioni senza classifica ESPN (id squadra: punti)
+PEN_MAN = {1998: {'2574': 2}}
 SALVE = {1996: ['Piacenza'], 2000: ['Verona'], 2002: ['Reggina'], 2004: ['Parma'], 2022: ['Verona']}
 
 
@@ -320,7 +322,12 @@ def build(y, GP):
     end = y + 1
     ms, teams, games = season(y, GP)
     code = lambda tid: 'I' + str(tid)
-    rows = standings(y) or table_from_games(ms)
+    rows = standings(y)
+    if not rows:
+        rows = table_from_games(ms)
+        for r in rows: r['pts'] -= PEN_MAN.get(y, {}).get(r['id'], 0)
+        rows.sort(key=lambda r: (-r['pts'], -(r['gf'] - r['ga']), -r['gf']))
+        for k, r in enumerate(rows): r['rank'] = k + 1
     nteams = len(teams)
     t0 = oggi_d()
     live = y >= (t0.year if t0.month >= 7 else t0.year - 1)
