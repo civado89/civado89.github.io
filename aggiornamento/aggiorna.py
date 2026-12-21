@@ -1,11 +1,11 @@
-"""Aggiorna le stagioni in corso degli archivi. Uso: python aggiornamento/aggiorna.py [euroleague serie-a nba champions serie-a-calcio]
+"""Aggiorna le stagioni in corso degli archivi. Uso: python aggiornamento/aggiorna.py [euroleague serie-a nba champions serie-a-calcio muse]
 
 Ogni archivio gira per conto suo: se uno fallisce (sito irraggiungibile, IP bloccato) gli altri
 vanno avanti e la sua pagina resta com'era. Esce con errore se almeno uno è fallito.
 """
 import sys, os, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-TUTTI = ['euroleague', 'serie-a', 'nba', 'champions', 'serie-a-calcio']
+TUTTI = ['euroleague', 'serie-a', 'nba', 'champions', 'serie-a-calcio', 'muse']
 
 def main():
     scelti = [a for a in (sys.argv[1:] or TUTTI)]

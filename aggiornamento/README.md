@@ -16,10 +16,16 @@ Finals NBA, finale di Champions; per la Serie A calcio quando la stagione finisc
 | NBA | `nba/` | `basketball-reference.com` (~4 s tra pagine) | 5 minuti |
 | Champions League | `champions/` | API UEFA, Wikidata, Wikipedia | 15-20 minuti |
 | Serie A calcio | `serie-a-calcio/` | API ESPN `site.api.espn.com`, Wikidata, Wikipedia | 10-15 minuti |
+| Cibo e Luoghi, Tifoserie di sinistra | `muse/` | copie pubbliche Muse (browser Playwright) | 1 minuto |
 
 `comune.py` legge e riscrive i dati incorporati nelle pagine (`let DATA=`, `const CLUB=`, ...): l'interfaccia
 resta quella pubblicata, cambia solo il contenuto. In locale: `pip install -r aggiornamento/requirements.txt`
 e poi `python aggiornamento/aggiorna.py nba` (i download vanno in `~/dl`, o nella cartella indicata da `DL`).
+
+**Muse** è un caso a parte: non ci sono stagioni, `muse/aggiorna.py` riscarica per intero le copie pubbliche di
+Cibo e Luoghi e Tifoserie di sinistra (`index.html` + `assets/data.js`) e le mette in `cibo-e-luoghi/` e
+`tifoserie-di-sinistra/`. Il sito mostra quindi i dati dell'ultima volta che le copie sono state ripubblicate su Muse.
+Se Muse cambia indirizzo dei link, vanno aggiornati in `PROGETTI` dentro lo script.
 
 Da sistemare a mano ogni tanto:
 - **NBA Cup**: il vincitore di ogni stagione va aggiunto in `nba/cup.json`.

@@ -8,7 +8,7 @@ on:
     inputs:
       archivi:
         description: 'Archivi da aggiornare, separati da spazi'
-        default: 'euroleague serie-a nba champions serie-a-calcio'
+        default: 'euroleague serie-a nba champions serie-a-calcio muse'
         required: false
 
 permissions:
@@ -34,17 +34,19 @@ jobs:
           cache-dependency-path: aggiornamento/requirements.txt
 
       - name: Dipendenze
-        run: pip install -r aggiornamento/requirements.txt
+        run: |
+          pip install -r aggiornamento/requirements.txt
+          python -m playwright install --with-deps chromium
 
       - name: Scarica le stagioni in corso e rigenera le pagine
-        run: python aggiornamento/aggiorna.py ${{ github.event.inputs.archivi || 'euroleague serie-a nba champions serie-a-calcio' }}
+        run: python aggiornamento/aggiorna.py ${{ github.event.inputs.archivi || 'euroleague serie-a nba champions serie-a-calcio muse' }}
 
       - name: Commit e pubblicazione
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A euroleague-archivio serie-a-archivio nba-archivio champions-archivio serie-a-calcio-archivio
+          git add -A euroleague-archivio serie-a-archivio nba-archivio champions-archivio serie-a-calcio-archivio cibo-e-luoghi tifoserie-di-sinistra
           if git diff --cached --quiet; then
             echo "Nessuna modifica"
           else

@@ -3,3 +3,4 @@ lxml
 numpy
 scipy
 wikitextparser
+playwright

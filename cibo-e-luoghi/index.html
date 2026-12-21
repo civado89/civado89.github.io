@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cibo e Luoghi — copia pubblica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ef;
+        --surface: #fffdf8;
+        --text: #1d1710;
+        --dim: #7a6a58;
+        --border: #e3d8c6;
+        --accent: #c0392b;
+        --on-accent: #fff8f0;
+        --basil: #1e7a4f;
+        --saffron: #b06f00;
+        --plum: #6d3fa0;
+        --teal: #0f766e;
+        --rose: #be3455;
+        --olive: #5f7020;
+        --indigo: #3f51b5;
+        --maps: #1a73e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171310;
+          --surface: #211a15;
+          --text: #f3ead9;
+          --dim: #b3a28a;
+          --border: #3a2f24;
+          --accent: #e0654f;
+          --on-accent: #1d100b;
+          --basil: #4cc38a;
+          --saffron: #e8a33d;
+          --plum: #b58ce0;
+          --teal: #2dd4bf;
+          --rose: #fb7185;
+          --olive: #a3b86b;
+          --indigo: #93a5fd;
+          --maps: #8ab4f8;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font: inherit; min-height: 2.25rem; }
+      .serif { font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif; }
+      .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem 4rem; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+
+      header { padding: 1.5rem 0 1rem; }
+      header h1 { font-size: 1.875rem; line-height: 1.2; margin: 0; font-weight: 400; }
+      header p { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      header p strong { color: var(--text); }
+
+      .bar {
+        position: sticky; top: 0; z-index: 10;
+        margin: 0 -1rem; padding: 0.5rem 1rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 95%, transparent);
+        backdrop-filter: blur(6px);
+      }
+      #search {
+        width: 100%; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        padding: 0.625rem 1rem; font-size: 1rem; outline: none;
+      }
+      #search:focus { border-color: var(--accent); }
+      .chips { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .chip {
+        border-radius: 999px; padding: 0.375rem 0.875rem; font-size: 0.875rem; font-weight: 500;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+      }
+      .chip[aria-selected="true"], .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      .chip.maps { border-color: var(--maps); color: var(--maps); }
+      .chip.maps[aria-pressed="true"] { background: var(--maps); color: var(--bg); }
+      .chip.surprise { border: 1px dashed var(--accent); color: var(--accent); }
+      .chip.surprise:disabled { opacity: 0.4; cursor: default; }
+
+      .filters { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      @media (min-width: 640px) { .filters { grid-template-columns: repeat(3, 1fr); } }
+      .filters label {
+        display: block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim);
+      }
+      .filters select {
+        width: 100%; border-radius: 0.5rem; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        padding: 0.5rem 0.625rem; font-size: 0.875rem; outline: none;
+      }
+      .filters select:focus { border-color: var(--accent); }
+      .filters select.set { border-color: var(--accent); font-weight: 500; }
+      .clearwrap { display: flex; align-items: flex-end; }
+      #clear {
+        width: 100%; border-radius: 0.5rem; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+      }
+      #clear:disabled { opacity: 0.4; cursor: default; }
+
+      .count { margin-top: 1rem; font-size: 0.875rem; color: var(--dim); }
+      .empty { padding: 2.5rem 0; text-align: center; color: var(--dim); }
+      .empty button { background: none; border: none; color: inherit; text-decoration: underline; cursor: pointer; padding: 0; min-height: 0; }
+
+      ul.entries { list-style: none; margin: 0; padding: 0; }
+      ul.entries li { border-bottom: 1px solid var(--border); padding: 0.875rem 0; }
+      .entry { display: flex; gap: 0.75rem; }
+      .entry .body { min-width: 0; flex: 1; }
+      .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+      .title-row h3 { font-size: 1.125rem; line-height: 1.35; margin: 0; font-weight: 400; }
+      .src {
+        font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+        background: none; border: none; padding: 0.5rem 0; margin: -0.5rem 0; cursor: pointer;
+        text-decoration: underline dotted; text-underline-offset: 4px;
+      }
+      .src.static { cursor: default; text-decoration: none; color: var(--accent); }
+      .meta { margin: 0.125rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .meta .citybtn {
+        background: none; border: none; padding: 0.5rem 0; margin: -0.5rem 0; cursor: pointer;
+        font-weight: 500; color: var(--text); text-decoration: underline dotted; text-underline-offset: 4px;
+      }
+      .meta .price { font-weight: 500; color: var(--text); }
+      .note { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--dim); }
+      .tags { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+      .tag {
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+        padding: 0.25rem 0.625rem; font-size: 0.75rem; color: var(--text); cursor: pointer; min-height: 2rem;
+      }
+      .moodtag {
+        background: none; border: none; padding: 0.25rem 0.25rem; font-size: 0.75rem; font-style: italic;
+        color: var(--dim); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; min-height: 2rem;
+      }
+      .links { margin: 0.375rem 0 0; display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+      .links a {
+        display: inline-flex; align-items: center; min-height: 2rem;
+        font-size: 0.875rem; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 4px;
+      }
+      .heart {
+        flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 999px;
+        border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent);
+        display: flex; align-items: center; justify-content: center; font-size: 1.125rem; line-height: 1;
+      }
+      #more {
+        margin-top: 1.5rem; width: 100%; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text); padding: 0.625rem 1rem; font-weight: 500; cursor: pointer;
+      }
+      .pick {
+        margin-top: 1rem; border: 2px solid var(--accent); border-radius: 0.75rem;
+        background: var(--surface); padding: 1rem;
+      }
+      .pick .kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0; }
+      .pick ul.entries li { border-bottom: none; padding-bottom: 0; }
+      .pick .again { margin-top: 0.5rem; background: none; border: none; padding: 0.5rem 0; color: var(--accent); font-size: 0.875rem; font-weight: 500; text-decoration: underline; cursor: pointer; }
+
+      footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.875rem; color: var(--dim); }
+      footer p { margin: 0.25rem 0 0; }
+      footer .small { font-size: 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1 class="serif" id="headline">Cibo e Luoghi</h1>
+        <p>
+          I consigli degli intervistati di <strong>QuiSiTaffia</strong> e solo le recensioni
+          positive e genuine — niente ADV, niente gifted — delle altre pagine Instagram,
+          comprese quelle consigliate (Milano ha fame, Gambero Rosso, Borghingordi,
+          Ma.ti.mangio…) e i creatori Sandrino al Pepe, Eric Mangia Cose e Prattquello.
+          Tra le fonti ci sono anche i <strong>Preferiti di Stefano</strong> — i luoghi
+          segnalati da lui — e i <strong>Salvati su Maps da Stefano</strong>, i posti che ha
+          salvato su Google Maps: non solo cibo, anche musei, attrazioni, botteghe, locali,
+          hotel e parchi, con il link alla scheda Google (recensioni incluse) e le recensioni
+          Instagram o il sito web dove trovati. Ogni luogo può stare in più categorie: filtra
+          per fonte, stato, regione, provincia, città, tipologia, fascia di prezzo o mood.
+        </p>
+        <p>
+          Questa è la copia pubblica dell'archivio: i dati sono quelli del
+          <strong>21 dicembre 2026</strong>.
+        </p>
+      </header>
+
+      <div class="bar">
+        <label class="sr-only" for="search">Cerca un luogo, un piatto o una città</label>
+        <input id="search" type="search" placeholder="Cerca luogo, piatto, città… (es. cotoletta, museo, Bologna)" autocomplete="off" />
+        <div class="chips" role="tablist" aria-label="Tutti i luoghi o solo i preferiti">
+          <button type="button" class="chip" id="tab-all" role="tab" aria-selected="true"></button>
+          <button type="button" class="chip" id="tab-fav" role="tab" aria-selected="false"></button>
+          <button type="button" class="chip maps" id="chip-maps" aria-pressed="false"></button>
+          <button type="button" class="chip surprise" id="chip-surprise">Sorprendimi</button>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+
+      <section class="pick" id="pick" hidden aria-label="Consiglio a sorpresa">
+        <p class="kicker">Il consiglio di oggi</p>
+        <ul class="entries"><li id="pick-slot"></li></ul>
+        <button type="button" class="again" id="pick-again">Un altro</button>
+      </section>
+
+      <p class="count" id="count" role="status"></p>
+      <p class="empty" id="empty" hidden></p>
+      <ul class="entries" id="list"></ul>
+      <button type="button" id="more" hidden></button>
+
+      <footer id="footer"></footer>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var DATA = window.CIBO_DATA || { sources: [], entries: [] };
+        var SOURCES = DATA.sources;
+        var ENTRIES = DATA.entries;
+        var BY_ID = {};
+        SOURCES.forEach(function (s) { BY_ID[s.id] = s; });
+        var POSTI = "posti_del_cuore";
+        var GMAPS = "google_maps";
+        var PAGE = 60;
+        var PRICE_LABEL = {
+          "€": "€ · sotto 15 €",
+          "€€": "€€ · 15–35 €",
+          "€€€": "€€€ · 35–60 €",
+          "€€€€": "€€€€ · sopra 60 €",
+          "Non indicata": "Prezzo non indicato"
+        };
+        var PRICE_ORDER = ["€", "€€", "€€€", "€€€€", "Non indicata"];
+
+        var state = {
+          tab: "tutti", source: "", query: "", venueType: "", country: "",
+          region: "", province: "", city: "", price: "", mood: "", category: "",
+          visible: PAGE
+        };
+
+        function norm(s) {
+          return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        }
+        function srcLabel(id) { var s = BY_ID[id]; return s ? s.label : "@" + id; }
+        function srcColor(id) { var s = BY_ID[id]; return s ? "var(" + s.color + ")" : "var(--dim)"; }
+        function fmt(n) { return n.toLocaleString("it-IT"); }
+
+        function matches(e, except) {
+          if (state.tab === "preferiti" && !e.f) return false;
+          if (except !== "source" && state.source && e.s !== state.source) return false;
+          if (except !== "venueType" && state.venueType && e.v !== state.venueType) return false;
+          if (except !== "country" && state.country && e.co !== state.country) return false;
+          if (except !== "region" && state.region && e.r !== state.region) return false;
+          if (except !== "province" && state.province && e.pr !== state.province) return false;
+          if (except !== "city" && state.city && e.c !== state.city) return false;
+          if (except !== "price" && state.price && e.p !== state.price) return false;
+          if (except !== "mood" && state.mood && e.m.indexOf(state.mood) === -1) return false;
+          if (except !== "category" && state.category && e.k.indexOf(state.category) === -1) return false;
+          var q = norm(state.query.trim());
+          if (!q) return true;
+          var s = BY_ID[e.s];
+          var hay = e.t + " " + e.n + " " + e.c + " " + e.co + " " + e.r + " " + e.pr + " " +
+            e.v + " " + e.k.join(" ") + " " + e.m.join(" ") + " " + srcLabel(e.s) + " " +
+            (s ? s.handle : "") + (e.f ? " preferito preferiti" : "");
+          return norm(hay).indexOf(q) !== -1;
+        }
+
+        function filtered() {
+          var list = ENTRIES.filter(function (e) { return matches(e); });
+          if (state.tab === "preferiti") {
+            list.sort(function (a, b) {
+              return (a.s === POSTI ? 0 : 1) - (b.s === POSTI ? 0 : 1);
+            });
+          }
+          return list;
+        }
+
+        function optionsFor(dim, values, fixedOrder) {
+          var tally = new Map();
+          ENTRIES.forEach(function (e) {
+            if (!matches(e, dim)) return;
+            values(e).forEach(function (v) { tally.set(v, (tally.get(v) || 0) + 1); });
+          });
+          var list = Array.from(tally.entries()).map(function (kv) { return { value: kv[0], n: kv[1] }; });
+          if (fixedOrder) {
+            list.sort(function (a, b) { return fixedOrder.indexOf(a.value) - fixedOrder.indexOf(b.value); });
+          } else {
+            list.sort(function (a, b) {
+              return a.value.localeCompare(b.value, "it", { sensitivity: "base" }) || b.n - a.n;
+            });
+          }
+          return list;
+        }
+
+        // ---- Filter selects -------------------------------------------------
+        var FILTERS = [
+          { id: "f-source", key: "source", label: "Fonti", all: "Tutte le fonti",
+            opts: function () {
+              return optionsFor("source", function (e) { return [e.s]; }).sort(function (a, b) {
+                var rank = function (v) { return v === POSTI ? 0 : v === GMAPS ? 1 : 2; };
+                return rank(a.value) - rank(b.value) ||
+                  srcLabel(a.value).localeCompare(srcLabel(b.value), "it", { sensitivity: "base" });
+              });
+            },
+            labelFor: function (v) { return srcLabel(v); } },
+          { id: "f-country", key: "country", label: "Stato", all: "Tutti gli stati",
+            opts: function () { return optionsFor("country", function (e) { return [e.co]; }); } },
+          { id: "f-region", key: "region", label: "Regione", all: "Tutte le regioni",
+            opts: function () { return optionsFor("region", function (e) { return [e.r]; }); } },
+          { id: "f-province", key: "province", label: "Provincia", all: "Tutte le province",
+            opts: function () { return optionsFor("province", function (e) { return [e.pr]; }); } },
+          { id: "f-city", key: "city", label: "Città", all: "Tutte le città",
+            opts: function () { return optionsFor("city", function (e) { return [e.c]; }); } },
+          { id: "f-venue", key: "venueType", label: "Tipologia di luogo", all: "Tutte le tipologie",
+            opts: function () { return optionsFor("venueType", function (e) { return [e.v]; }); } },
+          { id: "f-price", key: "price", label: "Fascia di prezzo", all: "Tutti i prezzi",
+            opts: function () { return optionsFor("price", function (e) { return [e.p]; }, PRICE_ORDER); },
+            labelFor: function (v) { return PRICE_LABEL[v] || v; } },
+          { id: "f-mood", key: "mood", label: "Mood", all: "Tutti i mood",
+            opts: function () { return optionsFor("mood", function (e) { return e.m; }); } },
+          { id: "f-category", key: "category", label: "Categoria", all: "Tutte le categorie",
+            opts: function () { return optionsFor("category", function (e) { return e.k; }); } }
+        ];
+
+        var filtersEl = document.getElementById("filters");
+        var selectEls = {};
+        FILTERS.forEach(function (f) {
+          var wrap = document.createElement("div");
+          var lab = document.createElement("label");
+          lab.setAttribute("for", f.id);
+          lab.textContent = f.label;
+          var sel = document.createElement("select");
+          sel.id = f.id;
+          sel.addEventListener("change", function () {
+            state[f.key] = sel.value;
+            if (f.key === "source" && sel.value) state.tab = "tutti";
+            resetVisible();
+            render();
+          });
+          wrap.appendChild(lab);
+          wrap.appendChild(sel);
+          filtersEl.appendChild(wrap);
+          selectEls[f.key] = sel;
+          f.el = sel;
+        });
+        var clearWrap = document.createElement("div");
+        clearWrap.className = "clearwrap";
+        var clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.id = "clear";
+        clearBtn.textContent = "Azzera filtri";
+        clearBtn.addEventListener("click", clearFilters);
+        clearWrap.appendChild(clearBtn);
+        filtersEl.appendChild(clearWrap);
+
+        function renderSelects() {
+          FILTERS.forEach(function (f) {
+            var sel = f.el;
+            var cur = state[f.key];
+            var opts = f.opts();
+            sel.innerHTML = "";
+            var o0 = document.createElement("option");
+            o0.value = "";
+            o0.textContent = f.all;
+            sel.appendChild(o0);
+            var has = !cur;
+            opts.forEach(function (o) {
+              var op = document.createElement("option");
+              op.value = o.value;
+              op.textContent = (f.labelFor ? f.labelFor(o.value) : o.value) + " · " + o.n;
+              sel.appendChild(op);
+              if (o.value === cur) has = true;
+            });
+            if (!has) {
+              var opx = document.createElement("option");
+              opx.value = cur;
+              opx.textContent = (f.labelFor ? f.labelFor(cur) : cur) + " · 0";
+              sel.appendChild(opx);
+            }
+            sel.value = cur;
+            sel.classList.toggle("set", !!cur);
+          });
+          var active = FILTERS.filter(function (f) { return state[f.key]; }).length;
+          clearBtn.textContent = "Azzera filtri" + (active > 0 ? " (" + active + ")" : "");
+          clearBtn.disabled = active === 0 && !state.query;
+          return active;
+        }
+
+        function clearFilters() {
+          state.source = ""; state.venueType = ""; state.country = ""; state.region = "";
+          state.province = ""; state.city = ""; state.price = ""; state.mood = "";
+          state.category = ""; state.query = "";
+          document.getElementById("search").value = "";
+          resetVisible();
+          render();
+        }
+
+        function resetVisible() {
+          state.visible = PAGE;
+          document.getElementById("pick").hidden = true;
+        }
+
+        // ---- Entry rendering --------------------------------------------------
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+
+        function entryNode(e) {
+          var root = el("div", "entry");
+          var body = el("div", "body");
+          var row = el("div", "title-row");
+          var h = el("h3", "serif", e.t);
+          row.appendChild(h);
+          if (e.s === POSTI) {
+            var sp = el("span", "src static", "♥ Preferiti di Stefano");
+            row.appendChild(sp);
+          } else {
+            var b = el("button", "src", srcLabel(e.s));
+            b.type = "button";
+            b.style.color = srcColor(e.s);
+            b.setAttribute("aria-label", "Filtra per fonte: " + srcLabel(e.s));
+            b.addEventListener("click", function () {
+              state.tab = "tutti"; state.source = e.s; resetVisible(); render();
+              window.scrollTo({ top: 0 });
+            });
+            row.appendChild(b);
+          }
+          body.appendChild(row);
+
+          var meta = el("p", "meta");
+          var parts = [];
+          if (e.c !== "Non indicata") {
+            var cb = el("button", "citybtn", e.c);
+            cb.type = "button";
+            cb.setAttribute("aria-label", "Filtra per città: " + e.c);
+            cb.addEventListener("click", function () {
+              state.city = e.c; resetVisible(); render(); window.scrollTo({ top: 0 });
+            });
+            meta.appendChild(cb);
+            var extra = "";
+            if (e.pr !== "Non indicata" && e.pr !== e.c) extra += " (" + e.pr + ")";
+            if (e.co !== "Non indicata" && e.co !== "Italia") extra += ", " + e.co;
+            if (extra) meta.appendChild(document.createTextNode(extra));
+            parts.push("sep");
+          } else if (e.co !== "Non indicata" && e.co !== "Italia") {
+            meta.appendChild(document.createTextNode(e.co));
+            parts.push("sep");
+          }
+          if (parts.length) meta.appendChild(document.createTextNode(" · "));
+          meta.appendChild(document.createTextNode(e.v));
+          if (e.p !== "Non indicata") {
+            meta.appendChild(document.createTextNode(" · "));
+            var ps = el("span", "price", e.p);
+            meta.appendChild(ps);
+          }
+          body.appendChild(meta);
+
+          if (e.n) body.appendChild(el("p", "note", e.n));
+
+          if (e.k.length || e.m.length) {
+            var tags = el("div", "tags");
+            e.k.forEach(function (c) {
+              var t = el("button", "tag", c);
+              t.type = "button";
+              t.setAttribute("aria-label", "Filtra per categoria: " + c);
+              t.addEventListener("click", function () {
+                state.category = c; resetVisible(); render(); window.scrollTo({ top: 0 });
+              });
+              tags.appendChild(t);
+            });
+            e.m.forEach(function (m) {
+              var t = el("button", "moodtag", m);
+              t.type = "button";
+              t.setAttribute("aria-label", "Filtra per mood: " + m);
+              t.addEventListener("click", function () {
+                state.mood = m; resetVisible(); render(); window.scrollTo({ top: 0 });
+              });
+              tags.appendChild(t);
+            });
+            body.appendChild(tags);
+          }
+
+          if (e.l.length) {
+            var links = el("p", "links");
+            var seen = {};
+            e.l.forEach(function (pair) {
+              var label = pair[0], url = pair[1];
+              seen[label] = (seen[label] || 0) + 1;
+              var total = e.l.filter(function (x) { return x[0] === label; }).length;
+              var a = document.createElement("a");
+              a.href = url;
+              a.target = "_blank";
+              a.rel = "noreferrer";
+              a.style.color = srcColor(e.s);
+              var isIg = label === "Reel" || label === "Post" || label === "Instagram";
+              a.textContent = (label === "Reel" || label === "Post" ? "▶ " : "↗ ") + label +
+                (total > 1 ? " " + seen[label] : "");
+              a.setAttribute("aria-label",
+                label === "Google Maps" ? "Scheda Google Maps con le recensioni Google: " + e.t
+                : isIg ? label + " su Instagram: " + e.t
+                : label + ": " + e.t);
+              links.appendChild(a);
+            });
+            body.appendChild(links);
+          }
+
+          root.appendChild(body);
+          if (e.f) {
+            var heart = el("span", "heart", "♥");
+            heart.setAttribute("role", "img");
+            heart.setAttribute("aria-label", "Preferito di Stefano");
+            heart.title = "Preferito di Stefano";
+            root.appendChild(heart);
+          }
+          return root;
+        }
+
+        // ---- Chrome: tabs, chips, counts --------------------------------------
+        var total = ENTRIES.length;
+        var favCount = ENTRIES.filter(function (e) { return e.f; }).length;
+        var mapsCount = ENTRIES.filter(function (e) { return e.s === GMAPS; }).length;
+        var srcCount = new Set(ENTRIES.map(function (e) { return e.s; })).size;
+
+        document.getElementById("headline").textContent =
+          fmt(total) + " luoghi da " + srcCount + " fonti";
+        var tabAll = document.getElementById("tab-all");
+        var tabFav = document.getElementById("tab-fav");
+        var chipMaps = document.getElementById("chip-maps");
+        var chipSurprise = document.getElementById("chip-surprise");
+        tabAll.textContent = "Tutte · " + fmt(total);
+        tabFav.textContent = "♥ Preferiti di Stefano · " + favCount;
+        chipMaps.textContent = "Salvati su Maps da Stefano · " + fmt(mapsCount);
+
+        tabAll.addEventListener("click", function () { state.tab = "tutti"; resetVisible(); render(); });
+        tabFav.addEventListener("click", function () { state.tab = "preferiti"; resetVisible(); render(); });
+        chipMaps.addEventListener("click", function () {
+          if (state.source === GMAPS) { state.source = ""; }
+          else { state.tab = "tutti"; state.source = GMAPS; }
+          resetVisible(); render();
+        });
+        document.getElementById("search").addEventListener("input", function (ev) {
+          state.query = ev.target.value;
+          resetVisible();
+          render();
+        });
+
+        var current = [];
+        function surprise() {
+          if (!current.length) return;
+          var pick = current[Math.floor(Math.random() * current.length)];
+          var slot = document.getElementById("pick-slot");
+          slot.innerHTML = "";
+          slot.appendChild(entryNode(pick));
+          document.getElementById("pick").hidden = false;
+        }
+        chipSurprise.addEventListener("click", surprise);
+        document.getElementById("pick-again").addEventListener("click", surprise);
+
+        var listEl = document.getElementById("list");
+        var countEl = document.getElementById("count");
+        var emptyEl = document.getElementById("empty");
+        var moreBtn = document.getElementById("more");
+        moreBtn.addEventListener("click", function () {
+          state.visible += PAGE;
+          renderList();
+        });
+
+        function renderList() {
+          var shown = current.slice(0, state.visible);
+          listEl.innerHTML = "";
+          var frag = document.createDocumentFragment();
+          shown.forEach(function (e) {
+            var li = document.createElement("li");
+            li.appendChild(entryNode(e));
+            frag.appendChild(li);
+          });
+          listEl.appendChild(frag);
+          countEl.textContent =
+            (current.length === total
+              ? fmt(current.length) + " luoghi"
+              : fmt(current.length) + " luoghi su " + fmt(total)) +
+            (state.price && state.price !== "Non indicata" ? " · fascia di prezzo per persona" : "");
+          if (current.length === 0) {
+            emptyEl.hidden = false;
+            emptyEl.innerHTML = "";
+            emptyEl.appendChild(document.createTextNode(
+              state.tab === "preferiti" && !state.query
+                ? "Nessun preferito corrisponde ai filtri scelti. "
+                : "Nessun luogo corrisponde ai filtri scelti. "));
+            var b = el("button", null, "Azzera i filtri");
+            b.type = "button";
+            b.addEventListener("click", clearFilters);
+            emptyEl.appendChild(b);
+          } else {
+            emptyEl.hidden = true;
+          }
+          if (current.length > state.visible) {
+            moreBtn.hidden = false;
+            moreBtn.textContent = "Mostra altri " + Math.min(PAGE, current.length - state.visible) +
+              " luoghi (" + fmt(current.length - state.visible) + " rimasti)";
+          } else {
+            moreBtn.hidden = true;
+          }
+          chipSurprise.disabled = current.length === 0;
+        }
+
+        function render() {
+          tabAll.setAttribute("aria-selected", state.tab === "tutti" ? "true" : "false");
+          tabFav.setAttribute("aria-selected", state.tab === "preferiti" ? "true" : "false");
+          chipMaps.setAttribute("aria-pressed", state.source === GMAPS ? "true" : "false");
+          renderSelects();
+          current = filtered();
+          renderList();
+        }
+
+        // ---- Footer: coverage per source ---------------------------------------
+        var footer = document.getElementById("footer");
+        SOURCES.forEach(function (s) {
+          var has = ENTRIES.some(function (e) { return e.s === s.id; });
+          if (!has && s.id !== "puntodifumo_podcast") return;
+          var p = document.createElement("p");
+          var strong = document.createElement("strong");
+          strong.style.color = "var(" + s.color + ")";
+          strong.textContent = s.label + (s.handle ? " " + s.handle : "");
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(" — " + s.coverage));
+          footer.appendChild(p);
+        });
+        var priceNote = el("p", "small",
+          "Fasce di prezzo per persona: € sotto 15 €, €€ 15–35 €, €€€ 35–60 €, €€€€ sopra 60 €. " +
+          "Dove il prezzo non è citato nel post resta «non indicato», senza stime.");
+        footer.appendChild(priceNote);
+        var snapNote = el("p", "small",
+          "Copia pubblica in sola lettura: i Preferiti di Stefano sono quelli del 21 dicembre 2026 " +
+          "e non si possono modificare da questa pagina.");
+        footer.appendChild(snapNote);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
