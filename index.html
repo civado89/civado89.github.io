@@ -16,9 +16,6 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .title p{font-weight:600;font-size:clamp(11px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:#7fd1ff;margin-top:2px}
 #tvlink{pointer-events:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-shadow:inherit;background:none;border:0;padding:2px 0;cursor:pointer;border-bottom:1px solid rgba(127,209,255,.45)}
 #tvlink:hover,#tvlink:focus-visible{color:#e9f6ff;border-bottom-color:#e9f6ff;outline:none}
-#tvbtn{position:fixed;left:50%;bottom:clamp(14px,2.5vh,28px);transform:translateX(-50%);font:600 12px "Exo 2",sans-serif;letter-spacing:.2em;text-transform:uppercase;
- color:#cfe6ff;background:rgba(10,20,50,.55);border:1px solid rgba(127,209,255,.45);border-radius:20px;padding:7px 16px;cursor:pointer;backdrop-filter:blur(4px)}
-#tvbtn:hover,#tvbtn:focus-visible{background:rgba(30,60,140,.7);outline:none;border-color:#bfe6ff}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#1d3a8c 0%,#0b1640 45%,#03061a 100%);opacity:0;transition:opacity .22s ease}
 #menu.on{opacity:1}
 #hint{position:fixed;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translate(-50%,-100%);transition:opacity .25s;will-change:transform}
@@ -81,7 +78,6 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 <canvas id="view" role="img" aria-label="La stanza virtuale di Stefano: al centro una TV a tubo, attorno la finestra su Tortona nella nebbia, la bandiera antifascista, le sciarpe di Virtus, Celtic e Athletic, locandine di film e serie, angolo stand-up, divano, neon, un muro di vinili, foto di Belfast, Derry, Celtic Park e San Mamés, fumetti di Zerocalcare, Funko Pop."></canvas>
 <div class="vignette"></div>
 <div class="title"><h1>La stanza virtuale di Stefano</h1><p><button id="tvlink" type="button">accendi la TV</button></p></div>
-<button id="tvbtn" type="button">Accendi la TV</button>
 <div id="hint" class="off" aria-hidden="true"><span class="txt">&#9654; CLICCA SULLA TV</span><span class="arr"></span></div>
 <section id="menu" hidden aria-label="Progetti">
   <div class="mhead"><h2>La stanza virtuale di Stefano</h2><span id="count"></span><button id="close" type="button">Esci · Esc</button></div>
@@ -1908,17 +1904,13 @@ neon('ARMADILLO','#7fd1ff',{w:0.9,h:0.16,pos:[-W+0.02,0.82,1.95],rotY:Math.PI/2,
  // anelli olimpici al neon sopra il mattone
  [[-0.16,0,0x2d7dff],[0,0,0xffffff],[0.16,0,0xff3b3b],[-0.08,-0.07,0xffc21a],[0.08,-0.07,0x2ee07a]].forEach(([x,y,c])=>{const col=new THREE.Color(c).multiplyScalar(2.2);mesh(new THREE.TorusGeometry(0.065,0.008,10,40),new THREE.MeshBasicMaterial({color:col}),[2.62+x,2.45+y,-D+0.03],[0,0,0],scene,{cast:false,recv:false});});}
 
-// armadillo (Zerocalcare) sul mobile, fiaccola olimpica, palla da calcio
+// foto di Sally sul mobile, palla da calcio
 {// foto di Sally (al posto dell'armadillo), appoggiata sul mobile con targhetta
  const st=T_('sally',['Sally','','#eee','#111']);const fr=framed(st,{w:0.22,pos:[-W+0.13,0.95+0.2+0.03,-0.08],rotY:Math.PI/2,style:'wood',mat:true});fr.g.rotation.z=0;fr.g.rotation.order='YXZ';
  mesh(box(0.03,0.05,0.24),matFrameWood,[-W+0.1,0.975,-0.08]);
  const plT=CT(256,64,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#d9b45a');gr.addColorStop(.5,'#f5dc8a');gr.addColorStop(1,'#b8913a');g.fillStyle=gr;g.fillRect(0,0,w,h);txt(g,'SALLY',w/2,h/2+2,40,'#3a2a10',{font:'Georgia, serif'});});
  mesh(box(0.012,0.035,0.13),[std({color:0xc9a24a}),std({color:0xc9a24a}),std({color:0xc9a24a}),std({color:0xc9a24a}),std({color:0xc9a24a}),std({color:0xc9a24a})],[-W+0.24,0.97,-0.08]);
  mesh(plane(0.13,0.035),std({map:plT,roughness:.3,metalness:.5}),[-W+0.247,0.97,-0.08],[0,Math.PI/2,0]);
- const t=new THREE.Group();t.position.set(-W+0.2,0.95,-0.35);scene.add(t);const gold=std({color:0xd4af37,metalness:.85,roughness:.25});
- mesh(new THREE.CylinderGeometry(0.035,0.018,0.3,16),gold,[0,0.15,0],[0,0,0],t);mesh(new THREE.CylinderGeometry(0.05,0.035,0.05,16),gold,[0,0.32,0],[0,0,0],t);
- mesh(new THREE.ConeGeometry(0.035,0.12,12),glow(3,1.4,.3),[0,0.4,0],[0,0,0],t,{cast:false});mesh(new THREE.ConeGeometry(0.02,0.08,12),glow(3,2.6,1.2),[0,0.39,0],[0,0,0],t,{cast:false});
- const fl=new THREE.PointLight(0xff9a3c,0.8,1.5,2);fl.position.set(-W+0.25,1.4,-0.35);scene.add(fl);
  const fb=CT(256,128,(c,w,h)=>{c.fillStyle='#f4f4f4';c.fillRect(0,0,w,h);c.fillStyle='#111';for(let i=0;i<8;i++){c.beginPath();const x=(i*37)%w,y=(i*53)%h;for(let k=0;k<5;k++){const an=k/5*7;c.lineTo(x+Math.cos(an)*14,y+Math.sin(an)*14);}c.fill();}});
  mesh(new THREE.SphereGeometry(0.11,28,18),std({map:fb,roughness:.5}),[1.3,0.11,0.1],[0.3,0.5,0]);}
 
@@ -1995,14 +1987,13 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);c
 addEventListener('resize',resize);resize();
 function overTV(e){const r=canvas.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObjects(tvParts,false).length>0;}
 // indicazione old school: segue un punto 3D sopra l'oggetto cliccabile (per cambiarlo basta cambiare HINT_ON e HINT_AT)
-const hintEl=document.getElementById('hint'), HINT_ON=tv, HINT_AT=new THREE.Vector3(0,0.9,0.1), hintP=new THREE.Vector3();
+const hintEl=document.getElementById('hint'), HINT_ON=tv, HINT_AT=new THREE.Vector3(0,0.6,0.3), hintP=new THREE.Vector3();
 function placeHint(){hintP.copy(HINT_AT);HINT_ON.localToWorld(hintP).project(camera);
   const vis=zoom<0.02&&!hoverTV&&hintP.z<1;hintEl.classList.toggle('off',!vis);
   if(vis)hintEl.style.transform=`translate(${(hintP.x+1)/2*innerWidth}px,${(1-hintP.y)/2*innerHeight}px) translate(-50%,-100%)`;}
 canvas.addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;if(zoomTarget)return;hoverTV=overTV(e);canvas.style.cursor=hoverTV?'pointer':'default';});
 canvas.addEventListener('pointerleave',()=>{mouse.x=mouse.y=0;hoverTV=false;});
 canvas.addEventListener('click',e=>{if(!zoomTarget&&overTV(e))openMenu();});
-document.getElementById('tvbtn').addEventListener('click',openMenu);
 document.getElementById('tvlink').addEventListener('click',openMenu);
 
 // ---------- menu a tutto schermo
@@ -2031,7 +2022,7 @@ function renderGrid(){
 function render(){renderFilters();renderGrid();}
 render();
 function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
-function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;document.getElementById('tvbtn').focus({preventScroll:true});},reduce?0:220);}
+function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
   if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}return;}
