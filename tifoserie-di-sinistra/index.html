@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Tifoserie di sinistra — copia pubblica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf8f4;
+        --surface: #ffffff;
+        --text: #141210;
+        --dim: #6e675e;
+        --border: #e7e1d8;
+        --accent: #c8102e;
+        --on-accent: #ffffff;
+        --banner: #141210;
+        --banner-text: #faf8f4;
+        --green: #1e7a46;
+        --radius: 10px;
+        --font-sans: "Barlow", system-ui, sans-serif;
+        --font-condensed: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12100e;
+          --surface: #1c1917;
+          --text: #f2ede6;
+          --dim: #a79d90;
+          --border: #322c27;
+          --accent: #e8324a;
+          --banner: #000000;
+          --green: #3fae6d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font: inherit; min-height: 2.25rem; }
+      .cond { font-family: var(--font-condensed); }
+      .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem 4rem; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+
+      header.banner { background: var(--banner); color: var(--banner-text); margin: 0 -1rem; padding: 1.5rem 1rem 1.25rem; }
+      @media (min-width: 50rem) { header.banner { margin: 0 calc(50% - 50vw); padding-left: calc(50vw - 24rem + 1rem); padding-right: calc(50vw - 24rem + 1rem); } }
+      header.banner .kicker {
+        font-family: var(--font-condensed); font-size: 1.125rem; font-weight: 600;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0;
+      }
+      header.banner h1 {
+        font-family: var(--font-condensed); font-size: 3rem; line-height: 1; font-weight: 700;
+        letter-spacing: 0.02em; text-transform: uppercase; margin: 0.25rem 0 0;
+      }
+      header.banner .stats { margin: 0.75rem 0 0; font-size: 1rem; opacity: 0.85; }
+      header.banner .sub { margin: 0.25rem 0 0; font-size: 0.875rem; opacity: 0.65; }
+      .banner-rule { height: 0.375rem; background: var(--accent); margin: 0 -1rem; }
+      @media (min-width: 50rem) { .banner-rule { margin: 0 calc(50% - 50vw); } }
+
+      .bar {
+        position: sticky; top: 0; z-index: 10;
+        margin: 0 -1rem; padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 95%, transparent);
+        backdrop-filter: blur(6px);
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+      }
+      #nation-filter {
+        width: 20rem; max-width: 100%; flex-shrink: 0;
+        border-radius: var(--radius); border: 2px solid var(--text);
+        background: var(--surface); color: var(--text);
+        padding: 0.5rem 0.75rem;
+        font-family: var(--font-condensed); font-size: 1.25rem; font-weight: 600;
+        letter-spacing: 0.02em; text-transform: uppercase; outline: none;
+      }
+      .searchwrap { position: relative; flex: 1; min-width: 10rem; }
+      .searchwrap svg { position: absolute; top: 50%; left: 0.75rem; transform: translateY(-50%); color: var(--dim); pointer-events: none; }
+      #search {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        padding: 0.5rem 0.75rem 0.5rem 2.25rem; font-size: 1rem; outline: none;
+      }
+      #search:focus { border-color: var(--accent); }
+      .bar select.filter {
+        border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        padding: 0.5rem 0.75rem; font-size: 1rem; outline: none; max-width: 100%;
+      }
+      .bar select.filter:focus { border-color: var(--accent); }
+      #valore-filter { text-transform: capitalize; }
+      .toggle {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+        color: var(--text); padding: 0.375rem 0.875rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+      }
+      .toggle[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      #clear {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        background: none; border: none; padding: 0.5rem 0.25rem; cursor: pointer;
+        font-size: 0.875rem; font-weight: 600; color: var(--accent);
+      }
+      #clear[hidden] { display: none; }
+
+      .count { padding-top: 1rem; font-size: 0.875rem; color: var(--dim); margin: 0; }
+      .empty { padding: 2.5rem 0; text-align: center; color: var(--dim); }
+
+      section.nation h2 {
+        margin: 1.75rem 0 0; display: flex; align-items: baseline; gap: 0.75rem;
+        border-bottom: 3px solid var(--text); padding-bottom: 0.25rem;
+      }
+      section.nation h2 .nname {
+        font-family: var(--font-condensed); font-size: 1.875rem; font-weight: 700;
+        letter-spacing: 0.02em; text-transform: uppercase;
+      }
+      section.nation h2 .ncount { font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+      ul.teams { list-style: none; margin: 0; padding: 0; }
+      ul.teams > li { border-bottom: 1px solid var(--border); }
+      .rowbtn {
+        display: flex; width: 100%; align-items: center; gap: 0.75rem;
+        padding: 0.75rem 0; background: none; border: none; cursor: pointer;
+        text-align: left; color: var(--text);
+      }
+      .rowbtn .main { min-width: 0; flex: 1; }
+      .rowbtn .tname {
+        display: block; font-family: var(--font-condensed); font-size: 1.5rem; line-height: 1.15;
+        font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+      }
+      .rowbtn .tmeta { display: block; font-size: 0.875rem; color: var(--dim); }
+      .badge {
+        display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.25rem;
+        border-radius: 999px; padding: 0.25rem 0.625rem; font-size: 0.875rem; font-weight: 700;
+      }
+      .badge.ig { background: var(--accent); color: var(--on-accent); }
+      .badge.web { border: 1px solid var(--border); color: var(--dim); font-weight: 600; }
+      .chev { flex-shrink: 0; color: var(--dim); transition: transform 0.15s ease; }
+      .chev.open { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+      .detail { padding: 0 0 1.25rem 0.25rem; }
+      ul.valori { list-style: none; display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; }
+      ul.valori li {
+        border-radius: 999px; border: 1px solid var(--accent); padding: 0.125rem 0.625rem;
+        font-size: 0.875rem; font-weight: 600; color: var(--accent); text-transform: capitalize;
+      }
+      .recap { margin: 0.75rem 0 0; max-width: 65ch; font-size: 1rem; font-weight: 500; }
+      .detail h3 {
+        margin: 1rem 0 0; font-family: var(--font-condensed); font-size: 1.125rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+      }
+      .detail h3.webh { color: var(--green); }
+      .desc { margin: 0.25rem 0 0; max-width: 65ch; font-size: 1rem; line-height: 1.65; }
+      .ident { margin: 0.75rem 0 0; max-width: 65ch; font-size: 1rem; color: var(--dim); }
+      ul.links { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+      ul.links a {
+        display: flex; min-height: 2.25rem; align-items: flex-start; gap: 0.5rem;
+        padding: 0.375rem 0; font-size: 1rem; color: var(--text); overflow-wrap: anywhere;
+        text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px;
+      }
+      ul.links .lic { flex-shrink: 0; margin-top: 0.2rem; }
+      ul.links .lic.ig { color: var(--accent); }
+      ul.links .lic.web { color: var(--green); }
+      ul.links .ext { flex-shrink: 0; margin-top: 0.3rem; color: var(--dim); }
+
+      footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.875rem; color: var(--dim); }
+      footer p { margin: 0.25rem 0 0; }
+    </style>
+  </head>
+  <body>
+<a href="../?menu" data-sito="indietro" style="display:block;padding:9px 18px;background:#120d15;color:#ffd76a;font:700 14px system-ui,-apple-system,sans-serif;text-decoration:none;letter-spacing:.01em">← Tutti i progetti</a>
+    <div class="wrap">
+      <header class="banner">
+        <p class="kicker">Antifasciste · Antirazziste · Indipendentiste</p>
+        <h1>Tifoserie di sinistra</h1>
+        <p class="stats" id="stats">Carico l'elenco…</p>
+        <p class="sub">
+          Grandi curve e calcio popolare minore, da @ultras.antifa, dalle pagine affini,
+          dai post salvati e dal web: valori, recap, descrizione approfondita e
+          categoria di ogni tifoseria.
+        </p>
+      </header>
+      <div class="banner-rule"></div>
+
+      <div class="bar">
+        <label class="sr-only" for="nation-filter">Filtra per nazione</label>
+        <select id="nation-filter" aria-label="Filtra per nazione"></select>
+        <div class="searchwrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" type="search" aria-label="Cerca tifoseria o città" placeholder="Cerca tifoseria o città" autocomplete="off" />
+        </div>
+        <label class="sr-only" for="page-filter">Filtra per pagina Instagram</label>
+        <select id="page-filter" class="filter" aria-label="Filtra per pagina Instagram"></select>
+        <label class="sr-only" for="valore-filter">Filtra per valore</label>
+        <select id="valore-filter" class="filter" aria-label="Filtra per valore"></select>
+        <button type="button" class="toggle" id="only-ig" aria-pressed="false">Solo con post Instagram</button>
+        <button type="button" id="clear" hidden>✕ Azzera filtri</button>
+      </div>
+
+      <main>
+        <p class="count" id="count" role="status"></p>
+        <div id="groups"></div>
+        <p class="empty" id="empty" hidden>Nessuna tifoseria con questi filtri.</p>
+      </main>
+
+      <footer>
+        <p>
+          Pagine seguite: @ultras.antifa, @pallonateinfaccia, @bukaneros1992,
+          @ultras.addict, @antifa.ultras.
+        </p>
+        <p>
+          Copia pubblica in sola lettura: i dati sono quelli del 21 dicembre 2026
+          e non si possono modificare da questa pagina.
+        </p>
+      </footer>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var TEAMS = (window.TIFO_DATA && window.TIFO_DATA.teams) || [];
+
+        var state = { nation: "", page: "", valore: "", query: "", onlyIg: false };
+        var openId = null;
+
+        var nationSel = document.getElementById("nation-filter");
+        var pageSel = document.getElementById("page-filter");
+        var valoreSel = document.getElementById("valore-filter");
+        var searchEl = document.getElementById("search");
+        var onlyIgBtn = document.getElementById("only-ig");
+        var clearBtn = document.getElementById("clear");
+        var countEl = document.getElementById("count");
+        var groupsEl = document.getElementById("groups");
+        var emptyEl = document.getElementById("empty");
+
+        function igLinks(t) { return t.l.filter(function (l) { return l.k === "instagram"; }); }
+        function webLinks(t) { return t.l.filter(function (l) { return l.k === "web"; }); }
+        function domainOf(url) {
+          try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return url; }
+        }
+        function fmt(n) { return n.toLocaleString("it-IT"); }
+
+        // ---- Stats -------------------------------------------------------------
+        var nationsSet = {};
+        TEAMS.forEach(function (t) { nationsSet[t.na] = true; });
+        var igTotal = TEAMS.reduce(function (n, t) { return n + igLinks(t).length; }, 0);
+        document.getElementById("stats").textContent =
+          TEAMS.length + " tifoserie · " + Object.keys(nationsSet).length +
+          " nazioni · " + igTotal + " post Instagram collegati";
+
+        // ---- Filter options ------------------------------------------------------
+        function fillSelect(sel, allLabel, entries, cur, labelFor) {
+          sel.innerHTML = "";
+          var o0 = document.createElement("option");
+          o0.value = "";
+          o0.textContent = allLabel;
+          sel.appendChild(o0);
+          entries.forEach(function (kv) {
+            var op = document.createElement("option");
+            op.value = kv[0];
+            op.textContent = (labelFor ? labelFor(kv[0]) : kv[0]) + " (" + kv[1] + ")";
+            sel.appendChild(op);
+          });
+          sel.value = cur;
+        }
+
+        var nationCounts = new Map();
+        TEAMS.forEach(function (t) { nationCounts.set(t.na, (nationCounts.get(t.na) || 0) + 1); });
+        var nationList = Array.from(nationCounts.entries()).sort(function (a, b) {
+          return a[0].localeCompare(b[0], "it");
+        });
+        fillSelect(nationSel, "Tutte le nazioni (" + TEAMS.length + ")", nationList, "");
+
+        var pageCounts = new Map();
+        TEAMS.forEach(function (t) {
+          igLinks(t).forEach(function (l) {
+            if (l.p) pageCounts.set(l.p, (pageCounts.get(l.p) || 0) + 1);
+          });
+        });
+        var pageList = Array.from(pageCounts.entries()).sort(function (a, b) { return b[1] - a[1]; });
+        fillSelect(pageSel, "Tutte le pagine", pageList, "", function (v) { return "@" + v; });
+
+        var valoreCounts = new Map();
+        TEAMS.forEach(function (t) {
+          t.v.forEach(function (v) { valoreCounts.set(v, (valoreCounts.get(v) || 0) + 1); });
+        });
+        var valoreList = Array.from(valoreCounts.entries()).sort(function (a, b) { return b[1] - a[1]; });
+        fillSelect(valoreSel, "Tutti i valori", valoreList, "");
+
+        // ---- Filtering -------------------------------------------------------------
+        function filtered() {
+          var q = state.query.trim().toLowerCase();
+          return TEAMS.filter(function (t) {
+            if (state.nation && t.na !== state.nation) return false;
+            if (state.onlyIg && igLinks(t).length === 0) return false;
+            if (state.page && !igLinks(t).some(function (l) { return l.p === state.page; })) return false;
+            if (state.valore && t.v.indexOf(state.valore) === -1) return false;
+            if (q) {
+              var hay = (t.n + " " + t.c + " " + t.na + " " + t.cat + " " + t.v.join(" ") +
+                " " + t.i + " " + t.r + " " + t.desc).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+        }
+
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+
+        var IG_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>';
+        var GLOBE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
+        var EXT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+        function linkItem(l, teamName) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = l.u;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          var icon = el("span", "lic " + (l.k === "instagram" ? "ig" : "web"));
+          icon.innerHTML = l.k === "instagram" ? IG_SVG : GLOBE_SVG;
+          a.appendChild(icon);
+          var label;
+          if (l.k === "instagram") {
+            label = (l.p ? "@" + l.p : "Post Instagram") + (l.d ? " — " + l.d : (!l.p ? "" : ""));
+            if (!l.p && !l.d) label = "Apri il post";
+          } else {
+            label = domainOf(l.u);
+          }
+          a.appendChild(el("span", null, label));
+          var ext = el("span", "ext");
+          ext.innerHTML = EXT_SVG;
+          a.appendChild(ext);
+          a.setAttribute("aria-label", (l.k === "instagram" ? "Post Instagram di " : "Fonte web di ") + teamName);
+          li.appendChild(a);
+          return li;
+        }
+
+        function detailNode(t) {
+          var d = el("div", "detail");
+          if (t.v.length) {
+            var ul = el("ul", "valori");
+            ul.setAttribute("aria-label", "Valori della tifoseria " + t.n);
+            t.v.forEach(function (v) { ul.appendChild(el("li", null, v)); });
+            d.appendChild(ul);
+          }
+          if (t.r) d.appendChild(el("p", "recap", t.r));
+          if (t.desc) {
+            d.appendChild(el("h3", null, "La tifoseria"));
+            d.appendChild(el("p", "desc", t.desc));
+          }
+          if (t.i && t.i !== t.r && t.i !== t.desc) d.appendChild(el("p", "ident", t.i));
+          var ig = igLinks(t);
+          if (ig.length) {
+            d.appendChild(el("h3", null, "Post Instagram (" + ig.length + ")"));
+            var ulIg = el("ul", "links");
+            ig.forEach(function (l) { ulIg.appendChild(linkItem(l, t.n)); });
+            d.appendChild(ulIg);
+          }
+          var web = webLinks(t);
+          if (web.length) {
+            d.appendChild(el("h3", "webh", "Fonti web (" + web.length + ")"));
+            var ulWeb = el("ul", "links");
+            web.forEach(function (l) { ulWeb.appendChild(linkItem(l, t.n)); });
+            d.appendChild(ulWeb);
+          }
+          return d;
+        }
+
+        function render() {
+          var list = filtered();
+          var hasFilters = !!(state.nation || state.page || state.valore || state.query || state.onlyIg);
+          clearBtn.hidden = !hasFilters;
+
+          countEl.textContent =
+            (list.length === TEAMS.length
+              ? TEAMS.length + " tifoserie"
+              : list.length + " di " + TEAMS.length + " tifoserie") +
+            (state.nation ? " · " + state.nation : "") +
+            (state.page ? " · @" + state.page : "") +
+            (state.valore ? " · " + state.valore : "");
+
+          var groups = new Map();
+          list.forEach(function (t) {
+            if (!groups.has(t.na)) groups.set(t.na, []);
+            groups.get(t.na).push(t);
+          });
+          var sorted = Array.from(groups.entries()).sort(function (a, b) {
+            return a[0].localeCompare(b[0], "it");
+          });
+
+          groupsEl.innerHTML = "";
+          sorted.forEach(function (entry) {
+            var n = entry[0], teams = entry[1];
+            var sec = el("section", "nation");
+            sec.setAttribute("aria-label", n);
+            var h2 = document.createElement("h2");
+            h2.appendChild(el("span", "nname", n));
+            h2.appendChild(el("span", "ncount", String(teams.length)));
+            sec.appendChild(h2);
+            var ul = el("ul", "teams");
+            teams.forEach(function (t) {
+              var li = document.createElement("li");
+              var btn = el("button", "rowbtn");
+              btn.type = "button";
+              var open = openId === t.id;
+              btn.setAttribute("aria-expanded", open ? "true" : "false");
+              btn.setAttribute("aria-label", t.n + (t.c ? ", " + t.c : ""));
+              var main = el("span", "main");
+              main.appendChild(el("span", "tname", t.n));
+              var meta = [t.c, t.cat].filter(Boolean).join(" · ");
+              if (meta) main.appendChild(el("span", "tmeta", meta));
+              btn.appendChild(main);
+              var ig = igLinks(t);
+              if (ig.length) {
+                var b = el("span", "badge ig");
+                b.innerHTML = IG_SVG;
+                b.appendChild(document.createTextNode(" " + ig.length));
+                btn.appendChild(b);
+              } else {
+                var bw = el("span", "badge web");
+                bw.innerHTML = GLOBE_SVG;
+                bw.appendChild(document.createTextNode(" web"));
+                btn.appendChild(bw);
+              }
+              var chev = el("span", "chev" + (open ? " open" : ""));
+              chev.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+              btn.appendChild(chev);
+              btn.addEventListener("click", function () {
+                openId = openId === t.id ? null : t.id;
+                render();
+              });
+              li.appendChild(btn);
+              if (open) li.appendChild(detailNode(t));
+              ul.appendChild(li);
+            });
+            sec.appendChild(ul);
+            groupsEl.appendChild(sec);
+          });
+
+          emptyEl.hidden = list.length !== 0;
+        }
+
+        nationSel.addEventListener("change", function () { state.nation = nationSel.value; render(); });
+        pageSel.addEventListener("change", function () { state.page = pageSel.value; render(); });
+        valoreSel.addEventListener("change", function () { state.valore = valoreSel.value; render(); });
+        searchEl.addEventListener("input", function () { state.query = searchEl.value; render(); });
+        onlyIgBtn.addEventListener("click", function () {
+          state.onlyIg = !state.onlyIg;
+          onlyIgBtn.setAttribute("aria-pressed", state.onlyIg ? "true" : "false");
+          render();
+        });
+        clearBtn.addEventListener("click", function () {
+          state = { nation: "", page: "", valore: "", query: "", onlyIg: false };
+          nationSel.value = ""; pageSel.value = ""; valoreSel.value = ""; searchEl.value = "";
+          onlyIgBtn.setAttribute("aria-pressed", "false");
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
