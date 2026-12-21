@@ -128,18 +128,18 @@ h3{font-size:15px;font-weight:700}
 .mvgrid h3{margin-bottom:6px}.mvgrid ul{list-style:none;font-size:13.5px}.mvgrid li{padding:4px 0;border-bottom:1px solid var(--line)}
 .mvgrid li .note{margin-left:6px}
 .i11{display:inline-block;min-width:17px;height:14px;padding:0 2px;border-radius:3px;background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;line-height:14px;text-align:center;vertical-align:1px;font-family:inherit;letter-spacing:0}
-.fwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
+.fwrap{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
 @media(max-width:900px){.fwrap{grid-template-columns:1fr}}
-.pitch{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:420/540;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(180deg,#2f7d45 0 8.33%,#2b7440 8.33% 16.66%)}
+.pitch{position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:600/560;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(180deg,#2f7d45 0 8.33%,#2b7440 8.33% 16.66%)}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
-.tok{position:absolute;transform:translate(-50%,-17px);display:flex;flex-direction:column;align-items:center;width:min(96px,17.5%);border:0;background:none;padding:0;color:#fff}
+.tok{position:absolute;transform:translate(-50%,-17px);display:flex;flex-direction:column;align-items:center;width:max-content;max-width:150px;border:0;background:none;padding:0;color:#fff}
 .tok .sh{width:34px;height:34px;border-radius:50%;background:var(--graphite);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
 .tok.gk .sh{background:#f2c94c;color:var(--graphite)}
 .tok.hl .sh{background:var(--orange);color:#fff}
 .tok.empty .sh{background:transparent;border-style:dashed}
-.tok .tn{margin-top:3px;font-weight:800;font-size:12.5px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.75);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tok .tn{margin-top:3px;font-weight:800;font-size:12.5px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;text-align:center}
 .tok:hover .tn{text-decoration:underline}
-@media(max-width:480px){.tok{transform:translate(-50%,-14px)}.tok .sh{width:28px;height:28px;font-size:11.5px}.tok .tn{font-size:10px}}
+@media(max-width:480px){.tok{transform:translate(-50%,-14px);max-width:21%}.tok .sh{width:28px;height:28px;font-size:11.5px}.tok .tn{font-size:10px;white-space:normal;overflow-wrap:anywhere}}
 .rot td.rl{color:var(--ink-2);font-size:12.5px;vertical-align:top;text-align:left;white-space:normal;min-width:96px}
 .rot td.nmc{white-space:normal;min-width:180px}
 .rot td.nmc button{text-align:left}
@@ -260,7 +260,7 @@ function rotGroups(t,TP){const sl=t.sl,G=[];
       G.push({lab:REPN[li+1]||'',li,st,rs,tk:Array.from({length:n},(_,i)=>[st[i]||null,1000-1000*(i+1)/(n+1),LINEY[li],REPN[li+1]])})});
   const u=TP.filter(p=>p[15]==null).sort(byStart);if(u.length)G.push({lab:'Ruolo non noto',li:9,st:[],rs:u,tk:[]});
   return G}
-function token(p,x,y,lab,gk){const l=(5+(1000-x)/1000*90).toFixed(1),tp=Math.min(90,Math.max(6,7+(y-50)/800*80)).toFixed(1);
+function token(p,x,y,lab,gk){const l=Math.min(91,Math.max(9,50+(500-x)/1000*117)).toFixed(1),tp=Math.min(90,Math.max(6,7+(y-50)/800*80)).toFixed(1);
   if(!p)return `<span class="tok empty" style="left:${l}%;top:${tp}%"><span class="sh"></span><span class="tn">${esc(lab)}</span></span>`;
   return `<button class="tok${gk?' gk':''}${p[0]===FP?' hl':''}" style="left:${l}%;top:${tp}%" data-pid="${esc(p[0])}" title="${esc(p[1])} · ${esc(lab)}"><span class="sh">${p[6]?esc(p[6]):''}</span><span class="tn">${esc(sur(p[1]))}</span></button>`}
 function rotRow(t,p,mx,ti,lab,n,first){return `<tr class="${ti?'ti':'rs'}${first?' g0':''}${p[0]===FP?' me':''}">${lab!=null?`<td class="rl"${n>1?` rowspan="${n}"`:''}>${esc(lab)}</td>`:''}<td class="l nmc">${p[6]?`<span class="num">#${esc(p[6])}</span>`:''}<button data-pid="${esc(p[0])}">${esc(p[1])}</button>${p[18]&&p[18].length?`<span class="altr">anche ${esc(p[18].join(', '))}</span>`:''}${mvTag(t,p[0])}</td><td>${p[7]}</td><td>${p[8]||''}</td><td class="l"><span class="mb"><i style="width:${(p[9]/mx*100).toFixed(0)}%"></i></span>${Math.round(p[9])}′</td><td>${p[10]||''}</td><td>${p[11]||''}</td><td>${p[12]||''}</td></tr>`}

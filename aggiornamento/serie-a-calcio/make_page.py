@@ -85,6 +85,8 @@ function grpPos''', s, count=1, flags=re.S)
     s = re.sub(r"function hall\(\)\{.*?\n", r'''function hall(){return `<div class="tblwrap"><table class="tbl box"><thead><tr><th class="l">Stagione</th><th class="l">Campione</th><th class="l">2ª</th><th class="l">3ª</th><th class="l">Retrocesse</th></tr></thead><tbody>${DATA.map((s,i)=>[s,i]).reverse().map(([s,i])=>{const by=p=>s.t.find(t=>t.pos===p);const c=by(1);const rr=s.t.filter(t=>t.r==='R').sort((a,b)=>a.pos-b.pos);return `<tr class="click" data-s="${i}"><td class="l">${s.l}</td><td class="l">${s.live?'<span class="live">in corso</span>'+(c?' · in testa '+esc(c.n):''):c?'<b>'+esc(c.n)+'</b>':'—'}</td><td class="l">${s.live?'':esc((by(2)||{}).n||'')}</td><td class="l">${s.live?'':esc((by(3)||{}).n||'')}</td><td class="l">${rr.map(t=>esc(t.n)).join(', ')}</td></tr>`}).join('')}</tbody></table></div>`}
 ''', s, count=1, flags=re.S)
     s = s.replace('@@let DATA=@@', J(data)).replace('@@const CLUB=@@', J(club)).replace('@@GEN@@', J(gen)).replace('@@GAPS@@', J(gaps))
+    import pitchfix
+    s = pitchfix.fix(s)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(s)
     leftover = [m.start() for m in re.finditer(r'Champions League vint|UEFA', s[s.find('<script>'):])]
