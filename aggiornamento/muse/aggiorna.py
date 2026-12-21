@@ -50,6 +50,21 @@ def scarica(browser, url):
         pagina.close()
 
 
+# barra di ritorno al menu della TV, come negli altri progetti del sito
+INDIETRO = ('<a href="../?menu" data-sito="indietro" style="display:block;padding:9px 18px;background:#120d15;'
+            'color:#ffd76a;font:700 14px system-ui,-apple-system,sans-serif;text-decoration:none;'
+            'letter-spacing:.01em">← Tutti i progetti</a>')
+
+
+def aggiungi_indietro(html):
+    if 'data-sito="indietro"' in html:
+        return html
+    m = re.search(r'<body[^>]*>', html, re.I)
+    if not m:
+        raise RuntimeError('<body> non trovato in index.html')
+    return html[:m.end()] + '\n' + INDIETRO + html[m.end():]
+
+
 def controlla(p, files):
     html, data = files['index.html'], files['assets/data.js']
     if 'assets/data.js' not in html or '</html>' not in html.lower():
@@ -70,6 +85,7 @@ def main():
             try:
                 files = scarica(browser, p['url'])
                 controlla(p, files)
+                files['index.html'] = aggiungi_indietro(files['index.html'])
                 for nome, testo in files.items():
                     dest = os.path.join(ROOT, p['cartella'], nome)
                     os.makedirs(os.path.dirname(dest), exist_ok=True)
