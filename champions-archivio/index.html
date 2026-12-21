@@ -127,24 +127,33 @@ h3{font-size:15px;font-weight:700}
 @media(max-width:820px){.mvgrid{grid-template-columns:1fr}}
 .mvgrid h3{margin-bottom:6px}.mvgrid ul{list-style:none;font-size:13.5px}.mvgrid li{padding:4px 0;border-bottom:1px solid var(--line)}
 .mvgrid li .note{margin-left:6px}
-.pitch{--cw:196px;background:linear-gradient(180deg,#2f7d45,#276b3b);border-radius:12px;padding:14px 12px;margin-top:8px;overflow-x:auto}
-.pin{display:flex;flex-direction:column;gap:14px;min-width:max-content;margin:0 auto}
-.pline{display:grid;gap:10px;align-items:start;justify-content:center}
-.pitch .card{width:var(--cw);height:92px;overflow:hidden;flex:none}
-.slot{display:flex;flex-direction:column;gap:5px;min-width:0}
-.slot>h4{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#e6f4ea;text-align:center;line-height:1.2}
-.pitch .card{margin-bottom:0}
-.pitch .card.rs{background:#eef3ef}
 .i11{display:inline-block;min-width:17px;height:14px;padding:0 2px;border-radius:3px;background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;line-height:14px;text-align:center;vertical-align:1px;font-family:inherit;letter-spacing:0}
-.pitch .card.rs{width:calc(var(--cw)*.8);height:62px;padding:5px 8px;align-self:center;margin-left:auto;margin-right:auto}
-.pitch .card.rs .nm{font-size:12px;padding-right:24px}
-.pitch .card.rs .ln{font-size:11px}
-.pitch .card.rs .num{font-size:11px;top:5px}
-.pitch .card.rs .alt{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pitch .card.rs .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pres{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.lineh{font-size:12px;font-weight:800;color:#e6f4ea;text-transform:uppercase;letter-spacing:.04em}
-@media(max-width:820px){.pitch{--cw:160px}}
+.fwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
+@media(max-width:900px){.fwrap{grid-template-columns:1fr}}
+.pitch{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:420/540;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(180deg,#2f7d45 0 8.33%,#2b7440 8.33% 16.66%)}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.tok{position:absolute;transform:translate(-50%,-17px);display:flex;flex-direction:column;align-items:center;width:min(96px,17.5%);border:0;background:none;padding:0;color:#fff}
+.tok .sh{width:34px;height:34px;border-radius:50%;background:var(--graphite);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.tok.gk .sh{background:#f2c94c;color:var(--graphite)}
+.tok.hl .sh{background:var(--orange);color:#fff}
+.tok.empty .sh{background:transparent;border-style:dashed}
+.tok .tn{margin-top:3px;font-weight:800;font-size:12.5px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.75);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tok:hover .tn{text-decoration:underline}
+@media(max-width:480px){.tok{transform:translate(-50%,-14px)}.tok .sh{width:28px;height:28px;font-size:11.5px}.tok .tn{font-size:10px}}
+.rot td.rl{color:var(--ink-2);font-size:12.5px;vertical-align:top;text-align:left;white-space:normal;min-width:96px}
+.rot td.nmc{white-space:normal;min-width:180px}
+.rot td.nmc button{text-align:left}
+.rot tr.ti td.nmc{box-shadow:inset 3px 0 0 var(--orange)}
+.rot tr.ti td.nmc button{font-weight:800}
+.rot tr.rs td.nmc button{font-weight:500}
+.rot tr.rs td{color:var(--ink-2)}
+.rot tr.g0 td{border-top:2px solid var(--line)}
+.rot tr.grp td{background:#f5f6f8;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);text-align:left;padding:4px 9px}
+.rot .num{color:var(--ink-3);font-size:12px;margin-right:5px;font-weight:600}
+.rot .altr{font-size:11px;font-weight:700;color:var(--teal);margin-left:6px}
+.rot .mb{display:inline-block;width:46px;height:4px;background:#eef0f3;border-radius:2px;vertical-align:middle;margin-right:6px;overflow:hidden}.rot .mb i{display:block;height:100%;background:#9aa3b2}
+.rot .ln{display:inline;margin-left:6px}
+@media(max-width:560px){.rot .mb{display:none}.rot td.rl{min-width:74px;font-size:12px}.rot td.nmc{min-width:150px}.rot .num{display:none}.rot td,.rot th{padding:5px 6px}}
 .fmbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .fm{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:6px;background:#e8ebf0;color:var(--ink-2);border:1px solid transparent;min-height:30px}.fm:hover{border-color:var(--ink-3)}.fm.on{background:var(--graphite);color:#fff}
 .car th.g{border-left:1px solid var(--line)}.car td.g{border-left:1px solid var(--line)}
@@ -234,21 +243,41 @@ function renderTeams(){
     return `<button class="tile${c===T?' on':''}" data-t="${esc(c)}" aria-pressed="${c===T}">${crest(c)}<span class="tx"><span class="t1">${esc(cname(c))}</span><span class="t2">${t?(t.f?'Modulo '+esc(t.f):''):`${n} stagion${n===1?'e':'i'}${titles?' · '+ict(titles):''}`}</span>${t?`<span class="t3"><span>${vnp(pv(t))}</span><span class="badge ${t.r}">${RESS[t.r]||''}</span></span>`:''}</span></button>`}).join('');
 }
 const SLOTL=(t,k)=>t.sl[k]?t.sl[k][0]:'';
-function card(t,p,mx,rs){return `<button class="card${p[16]?' st':''}${rs?' rs':''}${p[0]===FP?' hl':''}" data-pid="${esc(p[0])}">${p[6]?`<span class="num">#${esc(p[6])}</span>`:''}<span class="nm">${esc(p[1])}</span>${p[18]&&p[18].length?`<span class="alt">anche ${esc(p[18].join(', '))}</span>`:''}<span class="ln">📑 ${p[7]}${p[8]?' · <span class="i11">11</span> '+p[8]:''} · ⏱ ${Math.round(p[9])}′${p[10]?' · ⚽ '+p[10]:''}</span>${mvTag(t,p[0])}${rs?'':`<span class="bar"><i style="width:${(p[9]/mx*100).toFixed(0)}%"></i></span>`}</button>`}
-function UNK(t,TP,mx){const u=TP.filter(p=>p[15]==null);return u.length?`<div><div class="lineh">Ruolo non noto</div><div class="pres" style="margin-top:6px">${u.map(p=>card(t,p,mx,1)).join('')}</div></div>`:''}
+const SURP=new Set(['de','da','di','van','von','der','den','dos','das','del','della','le','la','du','ter','ten','el','al','do','dalla','degli']);
+function sur(n){const w=String(n).split(' ');if(w.length<2)return n;let i=w.length-1;while(i>1&&SURP.has(w[i-1].toLowerCase()))i--;return w.slice(i).join(' ')}
+const LINEY={'-1':50,0:250,1:500,2:800},REPN=['Portiere','Difesa','Centrocampo','Attacco'];
+const PLINES='<svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.5)" aria-hidden="true"><rect x="2.5" y="1.5" width="95" height="97" vector-effect="non-scaling-stroke"/><rect x="22" y="1.5" width="56" height="15" vector-effect="non-scaling-stroke"/><rect x="37" y="1.5" width="26" height="5.5" vector-effect="non-scaling-stroke"/><line x1="2.5" y1="64" x2="97.5" y2="64" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="64" rx="13" ry="10" vector-effect="non-scaling-stroke"/></svg>';
+const byStart=(a,b)=>b[8]-a[8]||b[13]-a[13];
+// gruppi per ruolo: {lab,li,st:[titolari],rs:[alternative],tk:[[giocatore|null,x,y,etichetta]]}
+function rotGroups(t,TP){const sl=t.sl,G=[];
+  const lines=[...new Set(sl.map(s=>s[1]))].sort((a,b)=>a-b);
+  if(t.mode==='xy'){sl.map((s,k)=>[s,k]).sort((a,b)=>a[0][1]-b[0][1]||b[0][2]-a[0][2]).forEach(([s,k])=>{
+      const st=TP.filter(p=>p[15]===k&&p[16]).sort(byStart),rs=TP.filter(p=>p[15]===k&&!p[16]).sort(byStart);
+      G.push({lab:s[0],li:s[1],st,rs,tk:[[st[0]||null,s[2],s[3],s[0]]]})});}
+  else lines.forEach(li=>{const ks=sl.map((s,k)=>[s,k]).filter(([s])=>s[1]===li).map(x=>x[1]);
+      const pl=TP.filter(p=>ks.includes(p[15])),st=pl.filter(p=>p[16]).sort((a,b)=>b[17]-a[17]),rs=pl.filter(p=>!p[16]).sort(byStart);
+      const n=Math.max(st.length,1);
+      G.push({lab:REPN[li+1]||'',li,st,rs,tk:Array.from({length:n},(_,i)=>[st[i]||null,1000-1000*(i+1)/(n+1),LINEY[li],REPN[li+1]])})});
+  const u=TP.filter(p=>p[15]==null).sort(byStart);if(u.length)G.push({lab:'Ruolo non noto',li:9,st:[],rs:u,tk:[]});
+  return G}
+function token(p,x,y,lab,gk){const l=(5+(1000-x)/1000*90).toFixed(1),tp=Math.min(90,Math.max(6,7+(y-50)/800*80)).toFixed(1);
+  if(!p)return `<span class="tok empty" style="left:${l}%;top:${tp}%"><span class="sh"></span><span class="tn">${esc(lab)}</span></span>`;
+  return `<button class="tok${gk?' gk':''}${p[0]===FP?' hl':''}" style="left:${l}%;top:${tp}%" data-pid="${esc(p[0])}" title="${esc(p[1])} · ${esc(lab)}"><span class="sh">${p[6]?esc(p[6]):''}</span><span class="tn">${esc(sur(p[1]))}</span></button>`}
+function rotRow(t,p,mx,ti,lab,n,first){return `<tr class="${ti?'ti':'rs'}${first?' g0':''}${p[0]===FP?' me':''}">${lab!=null?`<td class="rl"${n>1?` rowspan="${n}"`:''}>${esc(lab)}</td>`:''}<td class="l nmc">${p[6]?`<span class="num">#${esc(p[6])}</span>`:''}<button data-pid="${esc(p[0])}">${esc(p[1])}</button>${p[18]&&p[18].length?`<span class="altr">anche ${esc(p[18].join(', '))}</span>`:''}${mvTag(t,p[0])}</td><td>${p[7]}</td><td>${p[8]||''}</td><td class="l"><span class="mb"><i style="width:${(p[9]/mx*100).toFixed(0)}%"></i></span>${Math.round(p[9])}′</td><td>${p[10]||''}</td><td>${p[11]||''}</td><td>${p[12]||''}</td></tr>`}
 function pitch(t,TP){
   TP=TP.filter(p=>p[7]>0||p[16]);
-  const mx=Math.max(...TP.map(p=>p[9]),1);const sl=t.sl;if(!sl||!sl.length)return '<p class="note">Formazioni non disponibili.</p>';
-  const lines=[...new Set(sl.map(s=>s[1]))].sort((a,b)=>a-b);
-  const cols=n=>`grid-template-columns:repeat(${n},var(--cw))`;
-  if(t.mode==='xy'){
-    return `<div class="pitch"><div class="pin">${lines.map(li=>{const ks=sl.map((s,k)=>[s,k]).filter(([s])=>s[1]===li).sort((a,b)=>b[0][2]-a[0][2]);
-      return `<div class="pline" style="${cols(ks.length)}">${ks.map(([s,k])=>{const pl=TP.filter(p=>p[15]===k).sort((a,b)=>b[16]-a[16]||b[8]-a[8]||b[13]-a[13]);
-        return `<div class="slot"><h4>${esc(s[0])}</h4>${pl.map(p=>card(t,p,mx,!p[16])).join('')||'<span class="note" style="color:#cfe8d6;text-align:center">—</span>'}</div>`}).join('')}</div>`}).join('')}${UNK(t,TP,mx)}</div></div>`}
-  return `<div class="pitch"><div class="pin">${lines.map(li=>{const ks=sl.map((s,k)=>[s,k]).filter(([s])=>s[1]===li).map(x=>x[1]);
-    const pl=TP.filter(p=>ks.includes(p[15]));const st=pl.filter(p=>p[16]).sort((a,b)=>b[17]-a[17]);const rs=pl.filter(p=>!p[16]).sort((a,b)=>b[8]-a[8]||b[13]-a[13]);
-    const lab=li<0?'Portiere':['Difesa','Centrocampo','Attacco'][li]||'';
-    return `<div><div class="lineh">${lab}${t.incall?'':' · '+ks.length}</div><div class="pline" style="${cols(Math.max(1,st.length))};margin-top:5px">${st.map(p=>card(t,p,mx,0)).join('')}</div>${rs.length?`<div class="pres" style="margin-top:6px">${rs.map(p=>card(t,p,mx,1)).join('')}</div>`:''}</div>`}).join('')}${UNK(t,TP,mx)}</div></div>`}
+  const mx=Math.max(...TP.map(p=>p[9]),1);if(!t.sl||!t.sl.length)return '<p class="note">Formazioni non disponibili.</p>';
+  const G=rotGroups(t,TP);
+  const field=`<div class="pitch">${PLINES}${G.flatMap(g=>g.tk.map(([p,x,y,lab])=>token(p,x,y,lab,g.li<0))).join('')}</div>`;
+  const OL=[...new Set(t.sl.map(x=>x[1]))].filter(x=>x>=0).sort((a,b)=>a-b);
+  const repOf=li=>li<0?'Portiere':li===OL[0]?'Difesa':li===OL[OL.length-1]?'Attacco':'Centrocampo';
+  let body='',last=null;
+  G.forEach(g=>{const R=[...g.st.map(p=>[p,1]),...g.rs.map(p=>[p,0])];
+    if(t.mode==='xy'&&g.li<9&&repOf(g.li)!==last){last=repOf(g.li);body+=`<tr class="grp"><td colspan="8">${last}</td></tr>`;}
+    if(!R.length){body+=`<tr class="g0"><td class="rl">${esc(g.lab)}</td><td class="l nmc"><span class="note">—</span></td><td colspan="6"></td></tr>`;return}
+    R.forEach(([p,ti],i)=>body+=rotRow(t,p,mx,ti,i?null:g.lab,R.length,!i))});
+  const tbl=`<div class="tblwrap"><table class="tbl box rot"><thead><tr><th class="l">Ruolo</th><th class="l">Giocatore</th><th title="Presenze">📑</th><th title="Da titolare"><span class="i11">11</span></th><th class="l">⏱ medi</th><th title="Gol">⚽</th><th title="Ammonizioni">🟨</th><th title="Espulsioni">🟥</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="fwrap">${field}${tbl}</div>`}
 function altView(t,TP,k){const A=t.af[k-1];const by={};TP.forEach((p,ix)=>by[p[0]]=p);
   const P=A.p.map(r=>{const x=t.p[r[0]].slice();x[7]=r[3];x[8]=r[4];x[9]=r[5];x[10]=r[6];x[15]=r[1];x[16]=r[2];x[18]=r[7];return x});
   return {t:Object.assign({},t,{sl:A.sl,f:A.f}),p:P}}
@@ -265,7 +294,7 @@ function renderMain(){
   const AV=FM?altView(t,TP,FM):{t:t,p:TP};
   const fm=t.f&&!t.incall?`<div class="fmbar">${t.fc.map(([f,n],k)=>k===0||(t.af||[]).some(a=>a.f===f)?`<button class="fm${(k===0&&!FM)||(FM&&t.af[FM-1].f===f)?' on':''}" data-fm="${k===0?0:t.af.findIndex(a=>a.f===f)+1}">${esc(f)} · ${n} gar${n===1?'a':'e'}</button>`:'').join('')}</div>${FM?`<p class="note" style="margin-top:6px">Formazione e numeri delle sole gare giocate con il ${esc(t.af[FM-1].f)}.</p>`:''}<p class="note" style="margin-top:6px">${t.mode==='xy'?'Moduli e ruoli dalle posizioni in campo delle formazioni ufficiali UEFA. Clicca un modulo per vedere la formazione schierata con quello.':'Per questa stagione l\'UEFA non dà le posizioni in campo: il modulo conta difensori, centrocampisti e attaccanti schierati secondo il reparto UEFA del giocatore, e i ruoli sono per reparto (ordine da destra a sinistra stimato dal ruolo indicato su Wikipedia).'}</p>`:'';
   m.innerHTML=`<div class="teamhead">${crest(T,1)}<div><h2>${esc(t.n)}</h2><div class="meta">${s.l} · ${vnp(V)} (gol ${V.gf}-${V.ga})${PH?' in '+PHN[PH]:''} · ${t.r?`<span class="badge ${t.r}">${RES[t.r]||''}</span> · `:''}Allenator${t.co.length>1?'i':'e'}: ${t.co.map(c=>`<button class="linkc" data-coach="${esc(c)}">${esc(c)}</button>`).join(', ')||'<span class="note">non indicato nelle distinte UEFA</span>'}</div></div></div>
-  ${!t.p.length?`<div class="panelbox empty" style="margin-top:16px">Formazioni non disponibili per questa squadra.</div>`:PH&&!TP.length?`<div class="panelbox empty" style="margin-top:16px">${esc(t.n)} non ha giocato la «${PHN[PH]}» in questa stagione.</div>`:`${PH?`<p class="note" style="margin:14px 0 0">Numeri della sola «${PHN[PH]}»; ruoli e titolari restano quelli ricostruiti sull'intera stagione.</p>`:''}<div class="head"><h2>Formazione tipo${t.incall?' · modulo non ricostruibile':FM?' · '+esc(t.af[FM-1].f):t.f?' · '+esc(t.f):''}</h2><div class="legend"><span><i style="background:var(--orange)"></i>Bordo = titolare</span><span><i style="background:#9aa3b2"></i>Barra = minuti medi rispetto al più impiegato</span><span>📑 presenze · <span class="i11">11</span> da titolare · ⏱ minuti medi</span></div></div>
+  ${!t.p.length?`<div class="panelbox empty" style="margin-top:16px">Formazioni non disponibili per questa squadra.</div>`:PH&&!TP.length?`<div class="panelbox empty" style="margin-top:16px">${esc(t.n)} non ha giocato la «${PHN[PH]}» in questa stagione.</div>`:`${PH?`<p class="note" style="margin:14px 0 0">Numeri della sola «${PHN[PH]}»; ruoli e titolari restano quelli ricostruiti sull'intera stagione.</p>`:''}<div class="head"><h2>Formazione tipo${t.incall?' · modulo non ricostruibile':FM?' · '+esc(t.af[FM-1].f):t.f?' · '+esc(t.f):''}</h2><div class="legend"><span><i style="background:var(--orange)"></i>Riga in grassetto = titolare del ruolo, sotto le alternative</span><span><i style="background:#9aa3b2"></i>Barra = minuti medi rispetto al più impiegato</span><span>📑 presenze · <span class="i11">11</span> da titolare · ⏱ minuti medi</span></div></div>
   ${t.incall?`<p class="note" style="margin-top:6px">Le distinte UEFA di questa squadra sono incomplete (10 titolari) o senza ruoli: i reparti sono stimati e il modulo non è indicato.</p>`:''}${fm}${pitch(AV.t,AV.p)}
   <div class="head"><h2>Partite</h2><span class="note">Modulo schierato in ogni gara</span></div>
   <div class="tblwrap"><table class="tbl box"><thead><tr><th class="l">Data</th><th class="l">Turno</th><th class="l">Avversario</th><th>Risultato</th><th class="l">Modulo</th></tr></thead><tbody>${(t.gm||[]).map(g=>`<tr class="click" data-t="${esc(g[2])}" data-si="${S}"><td class="l">${fd(g[0])}</td><td class="l">${STN[g[1]]||esc(g[1])}</td><td class="l">${g[3]?'':'@ '}${esc(cname(g[2]))}</td><td>${g[4]==null?'':g[4]+'-'+g[5]}</td><td class="l">${esc(g[6])}</td></tr>`).join('')}</tbody></table></div>${(t.gm||[]).some(g=>g[6]==='n.d.')?'<div class="note">n.d. = per quella gara l\'UEFA non dà le posizioni in campo, quindi il modulo non è ricostruibile con certezza.</p>':''}
