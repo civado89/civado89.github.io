@@ -1948,7 +1948,7 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);c
 addEventListener('resize',resize);resize();
 function overTV(e){const r=canvas.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObjects(tvParts,false).length>0;}
 // indicazione old school: segue un punto 3D sopra l'oggetto cliccabile (per cambiarlo basta cambiare HINT_ON e HINT_AT)
-const hintEl=document.getElementById('hint'), HINT_ON=tv, HINT_AT=new THREE.Vector3(0,0.9,0.1), hintP=new THREE.Vector3();
+const hintEl=document.getElementById('hint'), HINT_ON=tv, HINT_AT=new THREE.Vector3(0,0.6,0.3), hintP=new THREE.Vector3();
 function placeHint(){hintP.copy(HINT_AT);HINT_ON.localToWorld(hintP).project(camera);
   const vis=zoom<0.02&&!hoverTV&&hintP.z<1;hintEl.classList.toggle('off',!vis);
   if(vis)hintEl.style.transform=`translate(${(hintP.x+1)/2*innerWidth}px,${(1-hintP.y)/2*innerHeight}px) translate(-50%,-100%)`;}
