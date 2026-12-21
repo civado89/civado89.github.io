@@ -1426,8 +1426,8 @@ const CHANNELS = [
   {href:'nba-archivio/', name:'NBA Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', icon:'nba'},
   {href:'champions-archivio/', name:'Champions League 1997-oggi', kind:'HTML', note:'archivio formazioni', icon:'ucl'},
   {href:'italbasket-2027/', name:'Italbasket 2027 Depth Chart', kind:'HTML', note:'interattivo', icon:'ita'},
-  {href:'pdf/bovini-pollame-maiali.pdf', name:'Bovini, pollame e maiali', kind:'PDF', note:'8 pagine', icon:'pdf', download:'Bovini-pollame-maiali.pdf'},  {href:'https://muse.ai/s/cibo-e-luoghi-copia-pubblica-dn6xa8guxgxhxsb/adFeJZO0Rim7qeaf3qgJzgRJ9HQZYzpjkGfHvKoLJgw', name:'Cibo e Luoghi', kind:'WEB', note:'luoghi salvati · si apre su Muse', icon:'food', ext:true},
-  {href:'https://muse.ai/s/tifoserie-di-sinistra-copia-pubblica-fxu6xa8hp5hxv3/V7MOLJNS6DvFVOkXvTI1JC3kyUliTARO_YADzxCg2ik', name:'Tifoserie di sinistra', kind:'WEB', note:'panoramica · si apre su Muse', icon:'ultras', ext:true},
+  {href:'pdf/bovini-pollame-maiali.pdf', name:'Bovini, pollame e maiali', kind:'PDF', note:'8 pagine', icon:'pdf', download:'Bovini-pollame-maiali.pdf'},  {href:'https://muse.ai/s/cibo-e-luoghi-copia-pubblica-dn6xa8guxgxhxsb/adFeJZO0Rim7qeaf3qgJzgRJ9HQZYzpjkGfHvKoLJgw', name:'Cibo e Luoghi', kind:'WEB', note:'5.850 luoghi · 39 fonti · si apre su Muse', icon:'food', ext:true, desc:'5.850 luoghi da 39 fonti: recensioni e consigli raccolti da pagine Instagram e dai luoghi salvati su Google Maps, con filtri per fonte, città, regione, tipologia, prezzo e mood. Include i 33 Preferiti di Stefano. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.'},
+  {href:'https://muse.ai/s/tifoserie-di-sinistra-copia-pubblica-fxu6xa8hp5hxv3/V7MOLJNS6DvFVOkXvTI1JC3kyUliTARO_YADzxCg2ik', name:'Tifoserie di sinistra', kind:'WEB', note:'126 tifoserie · 38 nazioni · si apre su Muse', icon:'ultras', ext:true, desc:'126 tifoserie calcistiche di sinistra, antirazziste, antifasciste e indipendentiste da 38 nazioni, con valori, recap e descrizione approfondita per ciascuna, e link ai post Instagram. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.'},
 ];
 const ICONS = {
   food:'<svg viewBox="0 0 48 48"><path d="M24 44s-13-12.5-13-22a13 13 0 0 1 26 0c0 9.5-13 22-13 22z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 13v8a2.5 2.5 0 0 0 5 0v-8M21.5 21v9" fill="none" stroke="#ff9a3c" stroke-width="2"/><path d="M29 13c-2.5 1.5-3 5-3 8h3v9" fill="none" stroke="#ff9a3c" stroke-width="2"/></svg>',
@@ -1947,7 +1947,7 @@ document.getElementById('tvbtn').addEventListener('click',openMenu);
 
 // ---------- menu a tutto schermo
 const menu=document.getElementById('menu'), grid=document.getElementById('grid');
-CHANNELS.forEach((c,i)=>{const a=document.createElement('a');a.className='tile';a.href=c.href;if(c.download)a.download=c.download;if(c.ext){a.target='_blank';a.rel='noopener';}
+CHANNELS.forEach((c,i)=>{const a=document.createElement('a');a.className='tile';a.href=c.href;if(c.download)a.download=c.download;if(c.ext){a.target='_blank';a.rel='noopener';}if(c.desc)a.title=c.desc;
   a.innerHTML=`<span class="ico">${ICONS[c.icon]||ICONS.pdf}</span><span class="meta"><span class="num">CH ${i+1}</span><span class="badge ${c.kind==='PDF'?'pdf':c.kind==='WEB'?'web':''}">${c.kind}</span></span><span class="name"></span><span class="note"></span>`;
   a.querySelector('.name').textContent=c.name;a.querySelector('.note').textContent=c.note;grid.appendChild(a);});
 document.getElementById('count').textContent=`${CHANNELS.length} canali`;
