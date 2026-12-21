@@ -88,6 +88,14 @@ def finish(s, cl, WD, CAR, y):
             nat, by, h = ath(p[0])
             w = WD.get(p[0]) or {}
             p[3] = w.get('h') or h; p[4] = nat; p[5] = by
+            fx = FIX.get(f"{lab}|{tm['n']}|{p[0]}") or FIX.get(p[0])
+            if fx and fx.get('it') and fx['why'].startswith('segnaposto,'):
+                fl['it:' + fx['it']] = fl[p[0]]; p[0] = 'it:' + fx['it']   # id proprio per scheda e carriera
+            if fx:   # scheda ESPN riassegnata a un altro giocatore (checknames.py)
+                p[1] = fx['n']; p[3] = None; p[4], p[5] = bio(fx.get('it'))
+                if p[0] not in CAR:
+                    c = careers.career({'it': fx['it']}) if fx.get('it') else None
+                    CAR[p[0]] = car_row(c) if c and c.get('club') else None
             if p[0] not in CAR:
                 c = ld(f'{H}/car/{p[0]}.json')
                 CAR[p[0]] = car_row(c) if c and c.get('club') else None
@@ -108,6 +116,20 @@ def finish(s, cl, WD, CAR, y):
     pen = penalties(y)
     if pen: s['res']['pen'] = pen
     return s
+
+
+FIX = ld(os.path.join(HERE, 'nomi_corretti.json'), {})
+NAZ = {'italiano': 'ITA', 'argentino': 'ARG', 'brasiliano': 'BRA', 'francese': 'FRA', 'spagnolo': 'ESP', 'ghanese': 'GHA', 'croato': 'CRO',
+       'turco': 'TUR', 'uruguaiano': 'URU', 'paraguaiano': 'PAR', 'senegalese': 'SEN', 'ivoriano': 'CIV', 'maliano': 'MLI', 'portoghese': 'POR',
+       'colombiano': 'COL', 'serbo': 'SRB', 'sloveno': 'SVN', 'ucraino': 'UKR', 'russo': 'RUS', 'svizzero': 'SUI', 'tedesco': 'GER', 'olandese': 'NED',
+       'belga': 'BEL', 'nigeriano': 'NGA', 'camerunese': 'CMR', 'cileno': 'CHI', 'greco': 'GRE', 'albanese': 'ALB', 'rumeno': 'ROU', 'romeno': 'ROU'}
+
+
+def bio(title):
+    """Nazionalità e anno di nascita dal template Bio della voce it.wikipedia."""
+    t = careers.raw('it', title) if title else ''
+    y = re.search(r'\|\s*AnnoNascita\s*=\s*(\d{4})', t or ''); n = re.search(r'\|\s*Nazionalità\s*=\s*([a-zà-ù]+)', t or '')
+    return (NAZ.get(n.group(1), '') if n else ''), (y.group(1) if y else '')
 
 
 MVNOTE = "Giocatori: arrivati o partiti a stagione in corso se la loro carriera su Wikipedia mostra due squadre nella stessa stagione e se hanno saltato almeno una gara di campionato della squadra prima di arrivare o dopo essere partiti; la data è quella della prima o dell'ultima convocazione, non quella del trasferimento. Allenatori: tabella degli allenatori per giornata della voce «Serie A» di it.wikipedia."
