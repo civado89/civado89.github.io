@@ -37,7 +37,7 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .mhead span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7fd1ff}
 #close{margin-left:auto;font:600 11px "Exo 2",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#cfe6ff;background:transparent;border:1px solid rgba(127,209,255,.4);border-radius:14px;padding:5px 12px;cursor:pointer}
 #close:hover,#close:focus-visible{background:rgba(127,209,255,.15);outline:none}
-#grid{position:relative;z-index:1;flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;padding:20px clamp(16px,3vw,40px);align-content:start}
+#grid{position:relative;z-index:1;flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:20px clamp(16px,3vw,40px);align-content:start}
 .tile{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;text-decoration:none;color:#e9f2ff;
  background:linear-gradient(180deg,rgba(127,209,255,.10),rgba(127,209,255,.03));border:1px solid rgba(127,209,255,.22);transition:transform .12s,box-shadow .12s,border-color .12s}
 .tile:hover,.tile:focus-visible{outline:none;border-color:#bfe6ff;box-shadow:0 0 0 1px #bfe6ff,0 0 22px rgba(127,209,255,.45);transform:translateY(-2px)}
@@ -47,7 +47,32 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .badge{font-size:9px;font-weight:800;letter-spacing:.08em;padding:1px 5px;border-radius:3px;background:#2ec27e;color:#062014}.badge.pdf{background:#f2c230;color:#2a1a04}.badge.web{background:#ff6fae;color:#2a0616}
 .name{font-size:12px;font-weight:600;line-height:1.25}
 .note{font-size:10px;color:#9fb8d8;letter-spacing:.03em}
-.mfoot{position:relative;z-index:1;padding:10px clamp(16px,3vw,40px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7fa3cc;border-top:1px solid rgba(127,209,255,.14)}
+.mfoot{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px clamp(16px,3vw,40px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7fa3cc;border-top:1px solid rgba(127,209,255,.14)}
+.mfoot .k{display:inline-block;padding:0 4px;margin-right:4px;border:1px solid rgba(127,209,255,.45);border-radius:3px;color:#cfe6ff;letter-spacing:.04em}
+.filters{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid rgba(127,209,255,.14);background:rgba(3,8,30,.35)}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fg>b{width:64px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#7fa3cc;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 11px "Exo 2",sans-serif;color:#cfe6ff;background:rgba(127,209,255,.06);border:1px solid rgba(127,209,255,.28);border-radius:14px;padding:3px 10px;cursor:pointer}
+.chip small{font-size:9px;color:#7fa3cc}
+.chip:hover,.chip:focus-visible{border-color:#bfe6ff;outline:none}
+.chip[aria-pressed="true"]{background:#7fd1ff;color:#03122e;border-color:#7fd1ff;box-shadow:0 0 12px rgba(127,209,255,.55)}
+.chip[aria-pressed="true"] small{color:#0b3a66}
+.chip.zero{opacity:.35}
+.chip .fl{width:16px;height:11px}
+#clear{margin-left:auto;font:700 10px "Exo 2",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f2c230;background:none;border:1px solid rgba(242,194,48,.5);border-radius:12px;padding:3px 10px;cursor:pointer}
+#clear:disabled{opacity:.3;cursor:default}
+#clear:not(:disabled):hover,#clear:focus-visible{background:rgba(242,194,48,.15);outline:none}
+.tile{position:relative}
+.lg{position:relative;width:46px;height:40px}
+.lg .ico{width:38px;height:38px}
+.lg .fl{position:absolute;right:-2px;bottom:0;width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1.5px #03122e,0 2px 4px rgba(0,0,0,.5)}
+.fl svg{width:100%;height:100%;display:block;border-radius:2px}
+.tile .badge{position:absolute;top:10px;right:10px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tags span{font-size:9px;font-weight:700;letter-spacing:.05em;padding:1px 6px;border-radius:3px;background:rgba(127,209,255,.12);color:#bfe6ff}
+.tags span.hit{background:#7fd1ff;color:#03122e}
+.none{grid-column:1/-1;text-align:center;color:#7fa3cc;font-size:12px;padding:30px;border:1px dashed rgba(127,209,255,.3);border-radius:10px}
+@media (max-width:700px){.fg{flex-wrap:nowrap;overflow-x:auto}.fg:first-child{flex-wrap:wrap}.fg>b{flex:none;width:auto;margin-right:2px}.chip{flex:none}#clear{flex:none;white-space:nowrap}.mfoot .desk{display:none}#grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#count{display:none}.mhead h2{font-size:13px}}
 @media (prefers-reduced-motion:reduce){#menu,.tile{transition:none}#hint .txt,#hint .arr{animation:none}}
 </style>
@@ -58,10 +83,11 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 <div class="title"><h1>La stanza virtuale di Stefano</h1><p><button id="tvlink" type="button">accendi la TV</button></p></div>
 <button id="tvbtn" type="button">Accendi la TV</button>
 <div id="hint" class="off" aria-hidden="true"><span class="txt">&#9654; CLICCA SULLA TV</span><span class="arr"></span></div>
-<section id="menu" hidden aria-label="Canali">
+<section id="menu" hidden aria-label="Progetti">
   <div class="mhead"><h2>La stanza virtuale di Stefano</h2><span id="count"></span><button id="close" type="button">Esci · Esc</button></div>
-  <nav id="grid"></nav>
-  <div class="mfoot">Frecce per scegliere · Invio per aprire · Esc per tornare nella stanza</div>
+  <div id="filters" class="filters" role="group" aria-label="Filtri"></div>
+  <nav id="grid" aria-label="Progetti"></nav>
+  <div class="mfoot"><span class="desk"><span class="k">Clic</span> sui filtri per combinarli</span><span class="desk"><span class="k">Tab</span><span class="k">← → ↑ ↓</span> per scegliere</span><span><span class="k">Invio</span> apre</span><span><span class="k">Esc</span> torna nella stanza</span></div>
 </section>
 
 <script id="three-src" type="text/plain">/**
@@ -1429,17 +1455,35 @@ class OutputPass extends Pass {
 P.OutputPass=OutputPass;
 }
 // ===== La stanza virtuale di Stefano — scena "PS2" =====
-const CHANNELS = [
-  {href:'euroleague-depth-chart/', name:'EuroLeague Tactical Builder', kind:'HTML', note:'interattivo', icon:'tactics'},
-  {href:'euroleague-archivio/', name:'EuroLeague Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', icon:'el'},
-  {href:'serie-a-archivio/', name:'Serie A Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', icon:'lba'},
-  {href:'nba-archivio/', name:'NBA Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', icon:'nba'},
-  {href:'champions-archivio/', name:'Champions League 1997-oggi', kind:'HTML', note:'archivio formazioni', icon:'ucl'},
-  {href:'italbasket-2027/', name:'Italbasket 2027 Depth Chart', kind:'HTML', note:'interattivo', icon:'ita'},
-  {href:'pdf/bovini-pollame-maiali.pdf', name:'Bovini, pollame e maiali', kind:'PDF', note:'8 pagine', icon:'pdf', download:'Bovini-pollame-maiali.pdf'},  {href:'https://muse.ai/s/cibo-e-luoghi-copia-pubblica-dn6xa8guxgxhxsb/adFeJZO0Rim7qeaf3qgJzgRJ9HQZYzpjkGfHvKoLJgw', name:'Cibo e Luoghi', kind:'WEB', note:'5.850 luoghi · 39 fonti · si apre su Muse', icon:'food', ext:true, desc:'5.850 luoghi da 39 fonti: recensioni e consigli raccolti da pagine Instagram e dai luoghi salvati su Google Maps, con filtri per fonte, città, regione, tipologia, prezzo e mood. Include i 33 Preferiti di Stefano. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.'},
-  {href:'https://muse.ai/s/tifoserie-di-sinistra-copia-pubblica-fxu6xa8hp5hxv3/V7MOLJNS6DvFVOkXvTI1JC3kyUliTARO_YADzxCg2ik', name:'Tifoserie di sinistra', kind:'WEB', note:'126 tifoserie · 38 nazioni · si apre su Muse', icon:'ultras', ext:true, desc:'126 tifoserie calcistiche di sinistra, antirazziste, antifasciste e indipendentiste da 38 nazioni, con valori, recap e descrizione approfondita per ciascuna, e link ai post Instagram. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.'},
+// ogni progetto è una scheda; tags = filtri in cui compare (anche più di uno), flag = bandierina accanto al pallone
+const PROJECTS = [
+  {href:'euroleague-archivio/', name:'EuroLeague Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', ball:'basket', flag:'EU', tags:['Sport','Basket','Almanacco','Club']},
+  {href:'euroleague-depth-chart/', name:'EuroLeague Tactical Builder', kind:'HTML', note:'interattivo', ball:'basket', flag:'EU', tags:['Sport','Basket','Roster builder','Club']},
+  {href:'serie-a-archivio/', name:'Serie A Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', ball:'basket', flag:'ITA', tags:['Sport','Basket','Almanacco','Club']},
+  {href:'nba-archivio/', name:'NBA Archivio 1997-oggi', kind:'HTML', note:'archivio depth chart', ball:'basket', flag:'USA', tags:['Sport','Basket','Almanacco','Club']},
+  {href:'italbasket-2027/', name:'Italbasket 2027 Depth Chart', kind:'HTML', note:'interattivo', ball:'basket', flag:'ITA', tags:['Sport','Basket','Roster builder','Nazionali']},
+  {href:'champions-archivio/', name:'Champions League 1997-oggi', kind:'HTML', note:'archivio formazioni', ball:'calcio', flag:'EU', tags:['Sport','Calcio','Almanacco','Club']},
+  {href:'https://muse.ai/s/tifoserie-di-sinistra-copia-pubblica-fxu6xa8hp5hxv3/V7MOLJNS6DvFVOkXvTI1JC3kyUliTARO_YADzxCg2ik', name:'Tifoserie di sinistra', kind:'WEB', note:'126 tifoserie · 38 nazioni · si apre su Muse', icon:'ultras', ext:true, desc:'126 tifoserie calcistiche di sinistra, antirazziste, antifasciste e indipendentiste da 38 nazioni, con valori, recap e descrizione approfondita per ciascuna, e link ai post Instagram. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.', ball:'calcio', flag:'MONDO', tags:['Sport','Calcio','Politica','Mappa']},
+  {href:'https://muse.ai/s/cibo-e-luoghi-copia-pubblica-dn6xa8guxgxhxsb/adFeJZO0Rim7qeaf3qgJzgRJ9HQZYzpjkGfHvKoLJgw', name:'Cibo e Luoghi', kind:'WEB', note:'5.850 luoghi · 39 fonti · si apre su Muse', icon:'food', ext:true, desc:'5.850 luoghi da 39 fonti: recensioni e consigli raccolti da pagine Instagram e dai luoghi salvati su Google Maps, con filtri per fonte, città, regione, tipologia, prezzo e mood. Include i 33 Preferiti di Stefano. Copia statica in sola lettura, fotografia dei dati al 21 dicembre 2026.', tags:['Cibo e luoghi','Mappa']},
+  {href:'pdf/bovini-pollame-maiali.pdf', name:'Bovini, pollame e maiali', kind:'PDF', note:'tagli di carne · 8 pagine', icon:'pdf', download:'Bovini-pollame-maiali.pdf', tags:['Cibo e luoghi','Documento']},
 ];
+// gruppi di filtri: nello stesso gruppo basta un filtro (o), tra gruppi diversi servono tutti (e)
+const FILTERS = [
+  {g:'Tema', v:['Sport','Politica','Cibo e luoghi']},
+  {g:'Sport', v:['Basket','Calcio']},
+  {g:'Tipo', v:['Almanacco','Roster builder','Mappa','Documento']},
+  {g:'Squadre', v:['Club','Nazionali']},
+  {g:'Dove', flags:true, v:['ITA','EU','USA','MONDO']},
+];
+const FLAGS = {
+  ITA:'<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#1f9a4b"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#d8323c"/></svg>',
+  EU:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#1c3f9e"/>'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(15+6*Math.cos(a)).toFixed(2)}" cy="${(10+6*Math.sin(a)).toFixed(2)}" r="1.05" fill="#ffd617"/>`}).join('')+'</svg>',
+  USA:'<svg viewBox="0 0 19 10"><rect width="19" height="10" fill="#fff"/>'+Array.from({length:7},(_,i)=>`<rect y="${(i*20/13).toFixed(3)}" width="19" height="${(10/13).toFixed(3)}" fill="#c8253a"/>`).join('')+'<rect width="7.6" height="5.4" fill="#2a3a7c"/></svg>',
+  MONDO:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#0d3b52"/><circle cx="15" cy="10" r="7" fill="none" stroke="#7fd1ff" stroke-width="1.4"/><path d="M8 10h14M15 3c-3 4-3 10 0 14M15 3c3 4 3 10 0 14" stroke="#7fd1ff" stroke-width="1.1" fill="none"/></svg>',
+};
 const ICONS = {
+  basket:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#ff9a3c" stroke-width="2.6"/><path d="M8 24h32M24 8v32M13 12.5c6 6 6 17 0 23M35 12.5c-6 6-6 17 0 23" fill="none" stroke="#ff9a3c" stroke-width="2.2"/></svg>',
+  calcio:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 17l6.5 4.7-2.5 7.6h-8l-2.5-7.6z" fill="currentColor"/><path d="M24 17V8.5M30.5 21.7l8-2.6M28 29.3l4.8 6.6M20 29.3l-4.8 6.6M17.5 21.7l-8-2.6" stroke="currentColor" stroke-width="2"/></svg>',
   food:'<svg viewBox="0 0 48 48"><path d="M24 44s-13-12.5-13-22a13 13 0 0 1 26 0c0 9.5-13 22-13 22z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 13v8a2.5 2.5 0 0 0 5 0v-8M21.5 21v9" fill="none" stroke="#ff9a3c" stroke-width="2"/><path d="M29 13c-2.5 1.5-3 5-3 8h3v9" fill="none" stroke="#ff9a3c" stroke-width="2"/></svg>',
   ultras:'<svg viewBox="0 0 48 48"><path d="M5 17l38-7v13L5 30z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 14.6v13M30 12.4v13" stroke="currentColor" stroke-width="2"/><path d="M24 15.2l1.5 3.1 3.4.4-2.5 2.3.7 3.3-3.1-1.7-3 1.8.6-3.4-2.5-2.3 3.4-.5z" fill="#e5484d"/><path d="M8 30l-2 9M13 29l-1 9M37 23l2 9M42 22l1 9" stroke="currentColor" stroke-width="2"/></svg>',
   tactics:'<svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 17l5 5M18 17l-5 5" stroke="#ff6b6b" stroke-width="2.5"/><circle cx="33" cy="28" r="3.5" fill="none" stroke="#7fd1ff" stroke-width="2.5"/><path d="M18 26c5 6 9 4 11 2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M28 25l2 3-3.5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 37l-4 6M30 37l4 6" stroke="currentColor" stroke-width="2.5"/></svg>',
@@ -1667,8 +1711,8 @@ function drawScreen(t,hover){
   g.strokeStyle='rgba(120,180,255,.12)';g.lineWidth=1;for(let i=0;i<14;i++){const y=h*.55+Math.pow(i/14,2)*h*.45;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
   for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(w/2+i*20,h*.55);g.lineTo(w/2+i*120,h);g.stroke();}
   txt(g,'LA STANZA VIRTUALE',w/2,80,38,'#e9f2ff');txt(g,'DI STEFANO',w/2,122,26,'#7fd1ff',{weight:600});
-  const n=CHANNELS.length;const cw=48;const x0=w/2-(n*cw+(n-1)*14)/2;
-  CHANNELS.forEach((c,i)=>{const x=x0+i*(cw+14),y=172;g.fillStyle='rgba(127,209,255,.14)';g.strokeStyle='rgba(180,225,255,.65)';g.lineWidth=2;g.beginPath();g.roundRect(x,y,cw,cw,8);g.fill();g.stroke();txt(g,String(i+1),x+cw/2,y+cw/2+1,22,'#e9f2ff');});
+  const n=PROJECTS.length;const cw=38;const x0=w/2-(n*cw+(n-1)*14)/2;
+  PROJECTS.forEach((c,i)=>{const x=x0+i*(cw+14),y=172;g.fillStyle='rgba(127,209,255,.14)';g.strokeStyle='rgba(180,225,255,.65)';g.lineWidth=2;g.beginPath();g.roundRect(x,y,cw,cw,8);g.fill();g.stroke();txt(g,String(i+1),x+cw/2,y+cw/2+1,18,'#e9f2ff');});
   const a=.55+.45*Math.sin(t*3);txt(g,hover?'▶  CLICCA PER ACCENDERE':'PREMI ▶',w/2,286,22,`rgba(255,215,106,${hover?1:a})`);
   g.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1);
   scrT.needsUpdate=true;
@@ -1962,18 +2006,37 @@ document.getElementById('tvbtn').addEventListener('click',openMenu);
 document.getElementById('tvlink').addEventListener('click',openMenu);
 
 // ---------- menu a tutto schermo
-const menu=document.getElementById('menu'), grid=document.getElementById('grid');
-CHANNELS.forEach((c,i)=>{const a=document.createElement('a');a.className='tile';a.href=c.href;if(c.download)a.download=c.download;if(c.ext){a.target='_blank';a.rel='noopener';}if(c.desc)a.title=c.desc;
-  a.innerHTML=`<span class="ico">${ICONS[c.icon]||ICONS.pdf}</span><span class="meta"><span class="num">CH ${i+1}</span><span class="badge ${c.kind==='PDF'?'pdf':c.kind==='WEB'?'web':''}">${c.kind}</span></span><span class="name"></span><span class="note"></span>`;
-  a.querySelector('.name').textContent=c.name;a.querySelector('.note').textContent=c.note;grid.appendChild(a);});
-document.getElementById('count').textContent=`${CHANNELS.length} canali`;
-function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));grid.querySelector('.tile').focus();},reduce?0:650);}
+const menu=document.getElementById('menu'), grid=document.getElementById('grid'), filtersEl=document.getElementById('filters');
+const ON=new Set();
+const hasTag=(p,v)=>p.tags.includes(v)||p.flag===v;
+const matches=(p,skip)=>FILTERS.every(f=>{if(f===skip)return true;const sel=f.v.filter(v=>ON.has(v));return !sel.length||sel.some(v=>hasTag(p,v));});
+const label=v=>v==='MONDO'?'Mondo':v;
+function renderFilters(){
+  filtersEl.innerHTML='';
+  FILTERS.forEach((f,gi)=>{const row=document.createElement('div');row.className='fg';row.innerHTML=`<b>${f.g}</b>`;
+    f.v.forEach(v=>{const n=PROJECTS.filter(p=>matches(p,f)&&hasTag(p,v)).length;const c=document.createElement('button');c.type='button';c.className='chip'+(n?'':' zero');c.dataset.v=v;c.setAttribute('aria-pressed',ON.has(v));
+      c.innerHTML=(f.flags?`<span class="fl">${FLAGS[v]}</span>`:'')+`${label(v)}<small>${n}</small>`;
+      c.addEventListener('click',()=>{ON.has(v)?ON.delete(v):ON.add(v);render();filtersEl.querySelector(`.chip[data-v="${v}"]`).focus();});row.appendChild(c);});
+    if(gi===0){const x=document.createElement('button');x.type='button';x.id='clear';x.textContent='Cancella tutti i filtri';x.disabled=!ON.size;x.addEventListener('click',()=>{ON.clear();render();});row.appendChild(x);}
+    filtersEl.appendChild(row);});
+}
+function renderGrid(){
+  grid.innerHTML='';const L=PROJECTS.filter(p=>matches(p));
+  if(!L.length){grid.innerHTML='<div class="none">Nessun progetto con questi filtri.</div>';}
+  L.forEach(c=>{const a=document.createElement('a');a.className='tile';a.href=c.href;if(c.download)a.download=c.download;if(c.ext){a.target='_blank';a.rel='noopener';}if(c.desc)a.title=c.desc;
+    a.innerHTML=`<span class="badge ${c.kind==='PDF'?'pdf':c.kind==='WEB'?'web':''}">${c.kind}</span><span class="lg"><span class="ico">${ICONS[c.ball||c.icon]||ICONS.pdf}</span>${c.flag?`<span class="fl">${FLAGS[c.flag]}</span>`:''}</span><span class="name"></span><span class="note"></span><span class="tags">${c.tags.filter(t=>t!=='Sport').map(t=>`<span class="${ON.has(t)?'hit':''}">${t}</span>`).join('')}</span>`;
+    a.querySelector('.name').textContent=c.name;a.querySelector('.note').textContent=c.note;grid.appendChild(a);});
+  document.getElementById('count').textContent=ON.size?`${L.length} di ${PROJECTS.length} progetti`:`${PROJECTS.length} progetti`;
+}
+function render(){renderFilters();renderGrid();}
+render();
+function openMenu(){zoomTarget=1;hoverTV=false;canvas.style.cursor='default';setTimeout(()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('on'));(grid.querySelector('.tile')||filtersEl.querySelector('.chip')).focus();},reduce?0:650);}
 function closeMenu(){menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;zoomTarget=0;document.getElementById('tvbtn').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
   if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}return;}
   if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
-  const tiles=[...grid.querySelectorAll('.tile')];const i=tiles.indexOf(document.activeElement);if(i<0)return;
+  const tiles=[...grid.querySelectorAll('.tile')];const i=tiles.indexOf(document.activeElement);if(i<0||!tiles.length)return;
   const cols=Math.max(1,Math.round(grid.clientWidth/tiles[0].offsetWidth));
   const mv={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];if(mv){e.preventDefault();const j=Math.min(tiles.length-1,Math.max(0,i+mv));tiles[j].focus();}
 });
