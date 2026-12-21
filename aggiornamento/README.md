@@ -7,7 +7,7 @@ Per ogni archivio riscarica **solo la stagione in corso** (quelle segnate come `
 in base alla data, dovrebbe essere iniziata), la ricalcola con gli stessi script usati per costruire l'archivio
 e la sostituisce dentro `index.html`. Le stagioni chiuse non vengono mai toccate: i loro dati sono già nella pagina.
 Una stagione smette di essere `live` da sola quando c'è il campione (finale EuroLeague, finale scudetto,
-Finals NBA, finale di Champions). Poi il workflow fa il commit e GitHub Pages ripubblica il sito.
+Finals NBA, finale di Champions; per la Serie A calcio quando la stagione finisce in base alla data). Poi il workflow fa il commit e GitHub Pages ripubblica il sito.
 
 | Archivio | Cartella | Fonte | Durata indicativa |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Finals NBA, finale di Champions). Poi il workflow fa il commit e GitHub Pages ri
 | Serie A (campionato e Coppa Italia) | `serie-a/` | API `legabasket.it` (2 s tra richieste) | 6 minuti |
 | NBA | `nba/` | `basketball-reference.com` (~4 s tra pagine) | 5 minuti |
 | Champions League | `champions/` | API UEFA, Wikidata, Wikipedia | 15-20 minuti |
+| Serie A calcio | `serie-a-calcio/` | API ESPN `site.api.espn.com`, Wikidata, Wikipedia | 10-15 minuti |
 
 `comune.py` legge e riscrive i dati incorporati nelle pagine (`let DATA=`, `const CLUB=`, ...): l'interfaccia
 resta quella pubblicata, cambia solo il contenuto. In locale: `pip install -r aggiornamento/requirements.txt`
@@ -22,6 +23,7 @@ e poi `python aggiornamento/aggiorna.py nba` (i download vanno in `~/dl`, o nell
 
 Da sistemare a mano ogni tanto:
 - **NBA Cup**: il vincitore di ogni stagione va aggiunto in `nba/cup.json`.
-- **Correzioni di ruolo**: `euroleague/overrides.json`, `serie-a/overrides.json`, `champions/pos_manual.json`.
+- **Correzioni di ruolo**: `euroleague/overrides.json`, `serie-a/overrides.json`, `champions/pos_manual.json`, `serie-a-calcio/ruoli_manuali.json`.
+- **Serie A calcio, casi speciali di classifica** (squadre salve allo spareggio, scudetti revocati): `SALVE` e note in `serie-a-calcio/sa_agg.py`.
 - Se basketball-reference blocca gli indirizzi di GitHub (errore 403 o 429 nel log), l'NBA fallisce da sola
   e gli altri archivi si aggiornano lo stesso.
