@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="it">
   <head>
+<script src="../nav.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script src="../nav.js"></script>
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Cibo e Luoghi — copia pubblica</title>
@@ -31,6 +31,7 @@
         --olive: #5f7020;
         --indigo: #3f51b5;
         --maps: #1a73e8;
+        --facebook: #1877f2;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -49,6 +50,7 @@
           --olive: #a3b86b;
           --indigo: #93a5fd;
           --maps: #8ab4f8;
+          --facebook: #6ea8fe;
         }
       }
       * { box-sizing: border-box; }
@@ -88,6 +90,23 @@
         padding: 0.625rem 1rem; font-size: 1rem; outline: none;
       }
       #search:focus { border-color: var(--accent); }
+      .searchwrap { position: relative; }
+      .suggest {
+        position: absolute; left: 0; right: 0; top: calc(100% + 0.375rem); z-index: 30;
+        margin: 0; padding: 0.25rem; list-style: none;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem;
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.18);
+        max-height: min(22rem, 55vh); overflow-y: auto;
+      }
+      .sug-item {
+        padding: 0.5rem 0.625rem; border-radius: 0.5rem; cursor: pointer; min-height: 2.75rem;
+      }
+      .sug-item.active, .sug-item:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+      .sug-title { display: block; font-size: 1rem; line-height: 1.3; }
+      .sug-meta { display: block; font-size: 0.8rem; color: var(--dim); }
+      .sug-more {
+        padding: 0.5rem 0.625rem; font-size: 0.8rem; color: var(--dim); font-style: italic;
+      }
       .chips { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
       .chip {
         border-radius: 999px; padding: 0.375rem 0.875rem; font-size: 0.875rem; font-weight: 500;
@@ -188,12 +207,22 @@
           I consigli degli intervistati di <strong>QuiSiTaffia</strong> e solo le recensioni
           positive e genuine — niente ADV, niente gifted — delle altre pagine Instagram,
           comprese quelle consigliate (Milano ha fame, Gambero Rosso, Borghingordi,
-          Ma.ti.mangio…) e i creatori Sandrino al Pepe, Eric Mangia Cose e Prattquello.
+          Ma.ti.mangio…) e i creatori Sandrino al Pepe, Eric Mangia Cose, Prattquello e
+          Dominique Antognoni (giornalista food, raccolto da Instagram: pubblica gli
+          stessi contenuti anche su Facebook, ma lì i suoi post non sono leggibili
+          perché Stefano lo segue senza esserne amico). Tra le fonti c'è anche Carlo
+          Righetti, seguito da Stefano su Facebook: i suoi post sono pubblici, e da
+          quelli in cui parla di cibo — le sue classifiche dei migliori torroni,
+          maritozzi, panettoni, scrocchiarelle e amatriciane — sono stati raccolti
+          29 luoghi, quasi tutti a Roma; è una ricognizione dai post esaminati,
+          non un censimento completo del suo profilo.
           Tra le fonti ci sono anche i <strong>Preferiti di Stefano</strong> — i luoghi
           segnalati da lui — e i <strong>Salvati su Maps da Stefano</strong>, i posti che ha
           salvato su Google Maps: non solo cibo, anche musei, attrazioni, botteghe, locali,
           hotel e parchi, con il link alla scheda Google (recensioni incluse) e le recensioni
-          Instagram o il sito web dove trovati. Ogni luogo può stare in più categorie: filtra
+          Instagram o il sito web dove trovati. Nelle schede dei Preferiti di Stefano
+          compaiono anche i link ai post Facebook trovati, con le etichette «Post Facebook»,
+          «Reel Facebook» e «Video Facebook». Ogni luogo può stare in più categorie: filtra
           per fonte, stato, regione, provincia, città, tipologia, fascia di prezzo o mood.
         </p>
         <p>
@@ -204,7 +233,10 @@
 
       <div class="bar">
         <label class="sr-only" for="search">Cerca un luogo, un piatto o una città</label>
-        <input id="search" type="search" placeholder="Cerca luogo, piatto, città… (es. cotoletta, museo, Bologna)" autocomplete="off" />
+        <div class="searchwrap">
+          <input id="search" type="search" placeholder="Cerca luogo, piatto, città… (es. cotoletta, museo, Bologna)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" />
+          <ul class="suggest" id="suggest" role="listbox" aria-label="Luoghi corrispondenti" hidden></ul>
+        </div>
         <div class="chips" role="tablist" aria-label="Tutti i luoghi o solo i preferiti">
           <button type="button" class="chip" id="tab-all" role="tab" aria-selected="true"></button>
           <button type="button" class="chip" id="tab-fav" role="tab" aria-selected="false"></button>
@@ -273,12 +305,14 @@
           if (except !== "price" && state.price && e.p !== state.price) return false;
           if (except !== "mood" && state.mood && e.m.indexOf(state.mood) === -1) return false;
           if (except !== "category" && state.category && e.k.indexOf(state.category) === -1) return false;
+          if (except === "query") return true;
           var q = norm(state.query.trim());
           if (!q) return true;
           var s = BY_ID[e.s];
           var hay = e.t + " " + e.n + " " + e.c + " " + e.co + " " + e.r + " " + e.pr + " " +
             e.v + " " + e.k.join(" ") + " " + e.m.join(" ") + " " + srcLabel(e.s) + " " +
-            (s ? s.handle : "") + (e.f ? " preferito preferiti" : "");
+            (s ? s.handle : "") + (e.f ? " preferito preferiti" : "") +
+            (e.l.some(function (p) { return p[0].indexOf("Facebook") !== -1; }) ? " facebook" : "");
           return norm(hay).indexOf(q) !== -1;
         }
 
@@ -511,13 +545,17 @@
               a.href = url;
               a.target = "_blank";
               a.rel = "noreferrer";
-              a.style.color = srcColor(e.s);
+              var isFb = label.indexOf("Facebook") !== -1;
+              a.style.color = isFb ? "var(--facebook)" : srcColor(e.s);
               var isIg = label === "Reel" || label === "Post" || label === "Instagram";
-              a.textContent = (label === "Reel" || label === "Post" ? "▶ " : "↗ ") + label +
+              var isPlay = isIg || label === "Reel Facebook" || label === "Video Facebook";
+              a.textContent = (isPlay ? "▶ " : "↗ ") + label +
                 (total > 1 ? " " + seen[label] : "");
               a.setAttribute("aria-label",
                 label === "Google Maps" ? "Scheda Google Maps con le recensioni Google: " + e.t
                 : isIg ? label + " su Instagram: " + e.t
+                : label === "Facebook" ? "Pagina Facebook: " + e.t
+                : isFb ? label.replace(" Facebook", "") + " su Facebook: " + e.t
                 : label + ": " + e.t);
               links.appendChild(a);
             });
@@ -558,10 +596,152 @@
           else { state.tab = "tutti"; state.source = GMAPS; }
           resetVisible(); render();
         });
-        document.getElementById("search").addEventListener("input", function (ev) {
+        // ---- Search autocomplete ---------------------------------------------
+        var searchEl = document.getElementById("search");
+        var suggestEl = document.getElementById("suggest");
+        var SUG_MAX = 30;
+        var sugGroups = [];
+        var sugActive = -1;
+
+        function titleRank(e, q) {
+          var t = norm(e.t);
+          if (t.indexOf(q) === 0) return 0;
+          if (t.indexOf(q) !== -1) return 1;
+          var tokens = q.split(/\s+/).filter(Boolean);
+          var words = t.split(/[^a-z0-9]+/).filter(Boolean);
+          var ok = tokens.every(function (tok) {
+            return words.some(function (w) { return w.indexOf(tok) === 0; });
+          });
+          return ok ? 2 : -1;
+        }
+
+        function computeSuggestions() {
+          var q = norm(state.query.trim());
+          if (q.length < 2) return [];
+          var groups = new Map();
+          ENTRIES.forEach(function (e) {
+            if (!matches(e, "query")) return;
+            var rank = titleRank(e, q);
+            if (rank < 0) return;
+            var key = norm(e.t) + "|" + norm(e.c);
+            var g = groups.get(key);
+            if (!g) { g = { e: e, n: 0, rank: rank }; groups.set(key, g); }
+            g.n++;
+            if (rank < g.rank) g.rank = rank;
+          });
+          var list = Array.from(groups.values());
+          list.sort(function (a, b) {
+            return a.rank - b.rank ||
+              a.e.t.localeCompare(b.e.t, "it", { sensitivity: "base" });
+          });
+          return list;
+        }
+
+        function closeSuggest() {
+          suggestEl.hidden = true;
+          suggestEl.innerHTML = "";
+          sugGroups = [];
+          sugActive = -1;
+          searchEl.setAttribute("aria-expanded", "false");
+          searchEl.removeAttribute("aria-activedescendant");
+        }
+
+        function setSugActive(i) {
+          sugActive = i;
+          var items = suggestEl.querySelectorAll(".sug-item");
+          items.forEach(function (li, j) {
+            var on = j === i;
+            li.classList.toggle("active", on);
+            li.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          if (i >= 0 && items[i]) {
+            searchEl.setAttribute("aria-activedescendant", items[i].id);
+            items[i].scrollIntoView({ block: "nearest" });
+          } else {
+            searchEl.removeAttribute("aria-activedescendant");
+          }
+        }
+
+        function chooseSuggestion(g) {
+          searchEl.value = g.e.t;
+          state.query = g.e.t;
+          closeSuggest();
+          resetVisible();
+          render();
+          searchEl.focus();
+        }
+
+        function renderSuggestions() {
+          var list = computeSuggestions();
+          if (!list.length) { closeSuggest(); return; }
+          sugGroups = list.slice(0, SUG_MAX);
+          sugActive = -1;
+          suggestEl.innerHTML = "";
+          sugGroups.forEach(function (g, i) {
+            var li = el("li", "sug-item");
+            li.id = "sug-" + i;
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", "false");
+            li.appendChild(el("span", "sug-title serif", g.e.t));
+            var parts = [];
+            if (g.e.c !== "Non indicata") parts.push(g.e.c);
+            parts.push(g.e.v);
+            parts.push(srcLabel(g.e.s));
+            if (g.n > 1) parts.push(g.n + " schede");
+            li.appendChild(el("span", "sug-meta", parts.join(" · ")));
+            li.addEventListener("pointerdown", function (ev) {
+              ev.preventDefault();
+              chooseSuggestion(g);
+            });
+            li.addEventListener("mouseenter", function () { setSugActive(i); });
+            suggestEl.appendChild(li);
+          });
+          if (list.length > SUG_MAX) {
+            var more = el("li", "sug-more",
+              "… e altri " + fmt(list.length - SUG_MAX) +
+              " luoghi corrispondenti: continua a scrivere per restringere");
+            more.setAttribute("aria-hidden", "true");
+            suggestEl.appendChild(more);
+          }
+          suggestEl.hidden = false;
+          searchEl.setAttribute("aria-expanded", "true");
+        }
+
+        searchEl.addEventListener("input", function (ev) {
           state.query = ev.target.value;
           resetVisible();
           render();
+          renderSuggestions();
+        });
+        searchEl.addEventListener("focus", function () {
+          if (norm(state.query.trim()).length >= 2) renderSuggestions();
+        });
+        searchEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+            if (suggestEl.hidden) {
+              if (norm(state.query.trim()).length >= 2) renderSuggestions();
+              if (suggestEl.hidden) return;
+            }
+            ev.preventDefault();
+            var n = sugGroups.length;
+            if (!n) return;
+            var next = ev.key === "ArrowDown"
+              ? (sugActive + 1) % n
+              : (sugActive <= 0 ? n - 1 : sugActive - 1);
+            setSugActive(next);
+          } else if (ev.key === "Enter") {
+            if (!suggestEl.hidden && sugActive >= 0 && sugGroups[sugActive]) {
+              ev.preventDefault();
+              chooseSuggestion(sugGroups[sugActive]);
+            } else if (!suggestEl.hidden) {
+              closeSuggest();
+            }
+          } else if (ev.key === "Escape") {
+            if (!suggestEl.hidden) { closeSuggest(); ev.preventDefault(); }
+          }
+        });
+        document.addEventListener("pointerdown", function (ev) {
+          if (!suggestEl.hidden && !searchEl.parentElement.contains(ev.target)) closeSuggest();
         });
 
         var current = [];
@@ -637,7 +817,7 @@
         var footer = document.getElementById("footer");
         SOURCES.forEach(function (s) {
           var has = ENTRIES.some(function (e) { return e.s === s.id; });
-          if (!has && s.id !== "puntodifumo_podcast") return;
+          if (!has && s.id !== "puntodifumo_podcast" && s.id !== "righetti") return;
           var p = document.createElement("p");
           var strong = document.createElement("strong");
           strong.style.color = "var(" + s.color + ")";
