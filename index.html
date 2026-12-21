@@ -78,7 +78,7 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 #lookL{left:max(28px,env(safe-area-inset-left))}#lookR{right:max(18px,env(safe-area-inset-right))}
 #lookDots{position:fixed;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:7px;pointer-events:none}
 #lookDots i{width:7px;height:7px;background:rgba(255,225,74,.3);box-shadow:1px 1px 0 #000}#lookDots i.on{background:#ffe14a}
-@media (max-aspect-ratio:6/5){.look{display:flex}#lookDots{display:flex}}
+.look{display:flex}#lookDots{display:flex}
 html.mopen .look,html.mopen #lookDots{display:none}
 /* menu aperto: scorre la pagina, cosi il tap in cima allo schermo (iPhone) torna su */
 html.mopen,html.mopen body{overflow:auto;height:auto}
@@ -2055,7 +2055,6 @@ function setPan(i){panI=Math.max(0,Math.min(PANS.length-1,i));pan=PANS[panI];loo
 lookL.addEventListener('click',()=>setPan(panI-1));lookR.addEventListener('click',()=>setPan(panI+1));
 {let sx=null,sy=0;canvas.addEventListener('touchstart',e=>{const t=e.touches[0];sx=(e.touches.length===1&&t.clientX>30&&t.clientX<innerWidth-30)?t.clientX:null;sy=t.clientY;},{passive:true});
  canvas.addEventListener('touchend',e=>{if(sx==null||zoomTarget)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))setPan(panI+(dx>0?-1:1));},{passive:true});}
-addEventListener('resize',()=>{if(!matchMedia('(max-aspect-ratio:6/5)').matches)setPan(2);});
 setPan(2);
 document.getElementById('tvlink').addEventListener('click',()=>openMenu());
 
@@ -2093,7 +2092,7 @@ function openMenu(fromHistory){if(!menu.hidden)return;zoomTarget=1;hoverTV=false
 function closeMenu(fromHistory){if(fromHistory!==true&&history.state&&history.state.menu){history.back();return;}menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;document.documentElement.classList.remove('mopen');zoomTarget=0;syncURL();document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
-  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&lookL.offsetParent){e.preventDefault();setPan(panI+(e.key==='ArrowLeft'?-1:1));}return;}
+  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();setPan(panI+(e.key==='ArrowLeft'?-1:1));}return;}
   if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
   const tiles=[...grid.querySelectorAll('.tile')];const i=tiles.indexOf(document.activeElement);if(i<0||!tiles.length)return;
   const cols=Math.max(1,Math.round(grid.clientWidth/tiles[0].offsetWidth));
