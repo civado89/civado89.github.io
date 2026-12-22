@@ -22,6 +22,20 @@ o con più o meno di undici titolari. `distinte_integrate.json` dice per ognuna 
 (fino al 2004-05) e Foot Mercato (dal 2005-06); `integra()` in `sa_agg.py` lo applica alla gara ESPN, che resta la fonte di reparti,
 posizioni, gol e cartellini per chi era già in distinta. Le presenze ottenute sono state confrontate con quelle delle carriere di Wikipedia.
 
+Global Sports Archive: dal 2001-02 al 2006-07 (e in 12 distinte del 2007-09) `gare_2001_2009.json.gz` sostituisce la distinta ESPN: `gare` ha titolari,
+panchina, numeri, cambi, gol e cartellini di ogni squadra-gara; `da_gsa()` in `sa_agg.py` li applica alla gara ESPN dopo `integra()` e `correggi()`.
+Per ogni gara è stata scelta la fonte che avvicina di più le presenze a quelle di Wikipedia (uguali per il 93-99% dei giocatori, prima 83-89% nel 2001-06).
+Tre gare tengono i gol di ESPN perché quelli di GSA non tornano con il risultato: Verona-Perugia 2001-02, Como-Udinese 2002-03, Messina-Empoli 2005-06.
+
+Moduli 2001-2009: `campo` nello stesso file ha modulo e dieci giocatori dalla difesa all'attacco, da destra a sinistra, con 1 = dichiarato e 0 = ricostruito.
+Il 2008-09 viene dallo European Soccer Database (Kaggle, licenza ODbL). Dal 2001-02 al 2007-08 i moduli dichiarati sono dei tabellini di asromaultras.org,
+asrtalenti.altervista.org, manicomioblucerchiato.it, magliarossonera.it e altri siti storici; gli altri sono stimati dall'ordine dei nomi e dalle posizioni
+abituali. Su gare note tenute fuori dal calcolo la stima accettata è giusta nell'83-93% dei casi. Una squadra entra solo se almeno metà delle gare è coperta;
+nella pagina `mf` = [gare dichiarate, gare ricostruite]. Gli script della stima sono fuori dal repo perché le stagioni sono chiuse.
+
+Stessa persona con due id: `stessa_persona.json` {id: id da tenere} unisce i giocatori a cui ESPN o Transfermarkt danno id diversi in stagioni diverse
+(Miccoli, Cozza, Muzzi, Bucci…), verificati con nome, nascita e carriera. `nomi_grafia.json` {id: nome} corregge i nomi scritti male.
+
 Reparti: `ruoli_manuali.json` corregge ESPN. La chiave è l'id del giocatore (vale sempre) oppure `AAAA-AA|Squadra|id` (vale per quella stagione);
 il valore è `GOALKEEPER`, `DEFENDER`, `MIDFIELDER` o `FORWARD` seguito dal nome. Nelle stagioni 2001-02 → 2008-09, senza posizioni in campo,
 il reparto di ogni gara è quello indicato da ESPN per quella gara e non uno solo per tutta la carriera.

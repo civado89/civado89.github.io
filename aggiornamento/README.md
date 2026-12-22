@@ -49,6 +49,9 @@ Le distinte che mancano o sono sbagliate alla fonte sono in `serie-a-calcio/dist
   (`senza_doppi` e `RADDOPPIATI` in `serie-a/lagg.py`). Controllo: gare e punti contro Basketball-Reference, dal 2000-01 in poi.
 - **ESPN, Serie A calcio**: rigori mancanti, gol ripetuti, un risultato sbagliato e una gara mai segnata come giocata sono in
   `serie-a-calcio/gare_corrette.json` (fonte: calcio-seriea.net).
+- **ESPN, distinte Serie A calcio 2001-2007**: sostituite con Global Sports Archive (`serie-a-calcio/gare_2001_2009.json.gz`), che contiene anche
+  i moduli 2001-2009 da European Soccer Database e siti storici dei club. Dettagli in `serie-a-calcio/LEGGIMI.md`.
+- **Due id per la stessa persona**: `serie-a-calcio/stessa_persona.json` (182 casi); nomi scritti male in `nomi_grafia.json`.
 - **Transfermarkt, 1995-2001**: scrive «Autorete» e nel 1996-97 ha panchine incomplete; `tm_conv.py` ne tiene conto.
 - **Carriere da it.wikipedia**: i nomi dei club passano da `club_da_template` (salta `{{Bandiera}}` e simili); le mezze stagioni
   («gen.-giu. 2004») prendono la stagione dal link. Da questi nomi dipendono i movimenti di mercato in corso di stagione.

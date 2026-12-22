@@ -4,7 +4,7 @@ Riusa il motore della Champions (core.py = agg.py della Champions): le gare ESPN
 tradotte nella stessa struttura (distinta con reparto del giocatore, posizioni in campo,
 minuti) e poi passano per team_season, che sceglie modulo tipo, ruoli e titolari.
 """
-import sys, os, json, re, collections
+import sys, os, json, re, collections, gzip
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 from comune import dl, oggi
@@ -175,6 +175,7 @@ MAN = {k: v.split()[0] for k, v in (ld(os.path.join(HERE, 'ruoli_manuali.json'))
 IDFIX = {k: v for k, v in (ld(os.path.join(HERE, 'nomi_corretti.json')) or {}).items() if v.get('id')}
 # stagioni in cui il modulo si ricava dai reparti: lì conta il reparto della singola distinta, non quello prevalente in carriera
 ANNI_REPARTI = range(2001, 2009)
+STESSO = ld(os.path.join(HERE, 'stessa_persona.json')) or {}   # {id: id da tenere}: la stessa persona con due id in stagioni diverse
 
 
 def ruoli_stagione(ms):
@@ -318,6 +319,79 @@ def correggi(m):
     return m
 
 
+# Distinte 2001-02 -> 2008-09 da Global Sports Archive (titolari, cambi, gol, cartellini) e posizioni in campo: vedi gsa_conv.py.
+# "gare" {"gara|squadra": {xi, pan, no, pos, sub [[minuto, entra, esce]], gol {id: [minuti]}, gia [id], ros {id: minuto}}}: sostituiscono ESPN;
+# "campo" {"gara|squadra": [modulo, [dieci id dalla difesa all'attacco, da destra a sinistra], 1 dichiarato / 0 ricostruito]}; "nomi" {id: nome}
+def _ld_gz(fn):
+    try: return json.load(gzip.open(os.path.join(HERE, fn), 'rt', encoding='utf-8'))
+    except OSError: return {}
+
+
+GSA = _ld_gz('gare_2001_2009.json.gz')
+
+
+def id_pagina(lab, tm, i):
+    """id ESPN -> id usato nella pagina (nomi_corretti.json)"""
+    if i in core.SEGNAPOSTO: return None
+    fx = IDFIX.get(f'{lab}|{tm}|{i}') or IDFIX.get(i); i = fx['id'] if fx else i
+    return STESSO.get(i, i)
+
+
+def da_gsa(ms, y):
+    """Sostituisce le distinte ESPN con quelle di GSA dove sono piu' affidabili. Restano di ESPN il reparto di chi era già
+    in distinta e l'id originale del giocatore, così le correzioni per id (nomi_corretti, ruoli_manuali) valgono ancora."""
+    gare = GSA.get('gare') or {}
+    if not gare or not 2001 <= y <= 2008: return ms
+    lab = f'{y}-{str(y + 1)[2:]}'; orig = {}
+    for m in ms:   # id della pagina -> id ESPN più usato in quella squadra
+        for c in m['comp']:
+            for r in m['rosters']:
+                if r['team'] != c['id']: continue
+                for p in r['roster']:
+                    g = p.get('id') and id_pagina(lab, tname(c['name']), p['id'])
+                    if g: orig.setdefault((c['id'], g), collections.Counter())[p['id']] += 1
+    orig = {k: v.most_common(1)[0][0] for k, v in orig.items()}
+    for m in ms:
+        for c in m['comp']:
+            q = gare.get(f"{m['id']}|{c['id']}"); tm = tname(c['name'])
+            r = next((r for r in m['rosters'] if r['team'] == c['id']), None)
+            if not q:
+                for p in (r or {}).get('roster', []):   # un solo id per giocatore in tutta la stagione
+                    g = p.get('id') and id_pagina(lab, tm, p['id'])
+                    if g: p['id'] = orig[c['id'], g]
+                continue
+            if not r: r = {'team': c['id'], 'ha': c['ha'], 'formation': None, 'roster': []}; m['rosters'].append(r)
+            esp = {}
+            for p in r['roster']:
+                g = p.get('id') and id_pagina(lab, tm, p['id'])
+                if g and (g not in esp or p.get('starter')): esp[g] = p
+            new = []; tutti = q['xi'] + q['pan']
+            for k, i in enumerate(tutti):
+                e = esp.get(i, {}); pos = e.get('pos')
+                if line_of(pos) is None or (line_of(pos) == 0) != (q['pos'][k] == 'G'): pos = q['pos'][k]
+                new.append({'id': orig.get((c['id'], i), i), 'n': e.get('n') or GSA['nomi'].get(i, ''), 'jersey': q['no'][k] or e.get('jersey'), 'pos': pos,
+                            'starter': k < len(q['xi']), 'subbedIn': False, 'subbedOut': False, 'plays': [], '_i': i})
+            di = {p['_i']: p for p in new}
+            for mi, dentro, fuori in q['sub']:
+                for i, su in ((dentro, 'subbedIn'), (fuori, 'subbedOut')):
+                    if i: di[i][su] = True; di[i]['plays'].append({'substitution': True, 't': str(mi), 'k': su})
+            for i, tt in q['gol'].items(): di[i]['plays'] += [{'didScore': True, 'scoringPlay': True, 't': str(t), 'k': k} for k, t in enumerate(tt)]
+            for i in q['gia']: di[i]['plays'].append({'yellowCard': True, 't': '1'})
+            for i, t in q['ros'].items(): di[i]['plays'].append({'redCard': True, 't': str(t)})
+            r['roster'] = new
+    return ms
+
+
+def formation_campo(q, pids):
+    """Modulo e posizioni da GSA['campo']; None se gli undici non coincidono con la distinta."""
+    f, ordine = q[0], q[1]
+    if f not in CRANK or set(ordine) != set(pids): return None
+    cnt = [int(x) for x in f.split('-')]; pos = {}; k = 0
+    for li, n in enumerate(cnt):
+        for j in range(n): pos[pids[ordine[k]]] = (li, 500 if n == 1 else round(1000 * (j + 1) / (n + 1)), round(280 + li * (520 / (len(cnt) - 1)))); k += 1
+    return f, pos
+
+
 def season_matches(y):
     if y < 2001:   # 1995-96 -> 2000-01: Transfermarkt (tm_conv.py)
         return [m for m in (ld(f'{R}/tm_{y}.json') or []) if m['comp'][0]['score'] not in (None, 'None')]
@@ -337,7 +411,7 @@ def season_matches(y):
     for m in sorted(out, key=lambda m: m['date']):
         if m['id'] in seen: continue
         seen.add(m['id']); res.append(m)
-    return res
+    return da_gsa(res, y)
 
 
 def season(y, GP):
@@ -356,7 +430,10 @@ def season(y, GP):
             field, bench = side(m, r, GP, RS, lab) if r else ([], [])
             pl = minutes(field, bench) if field else {}
             fx = None
-            if r and r.get('fxtm') and len(field) == 11:
+            campo = (GSA.get('campo') or {}).get(f"{m['id']}|{me['id']}")
+            if campo and len(field) == 11:
+                fx = formation_campo(campo, {id_pagina(lab, tname(me['name']), x['player']['id']) or x['player']['id']: x['player']['id'] for x in field if x['player']['fieldPosition'] != 'GOALKEEPER'})
+            elif r and r.get('fxtm') and len(field) == 11:
                 fx = formation_tm(r['fxtm'])
             elif r and r.get('formation') and len(field) == 11:
                 outf = [(x['player']['id'], x['q']['pos']) for x in field if x['player']['fieldPosition'] != 'GOALKEEPER' or line_of(x['q']['pos']) != 0]
@@ -504,11 +581,13 @@ def build(y, GP):
         r_ = ''
         if pos and not live:
             r_ = 'C' if pos == 1 else next((x[7] for x in table if x[0] == c), '') or 'M'
+        q = [GSA['campo'][k][2] for k in (f"{g['id']}|{tid}" for g in G if g['fx']) if k in (GSA.get('campo') or {})]
         T.append({'c': c, 'n': tname(teams[tid]), 'w': w, 'd': d, 'l': l, 'gf': gf, 'ga': ga, 'r': r_, 'pos': pos, 'co': [],
                   'f': ts['F'], 'fc': ts['fc'][:6], 'af': alt, 'inc': ts['inc'], 'incall': 1 if ts['incall'] else 0, 'mode': ts['mode'],
                   'sl': [[s['l'], s['li'], s['x'], s['y']] for s in ts['slots']], 'p': pp, 'ph': PH,
                   'mv': {'a': [], 'd': [], 'c': []}, '_dates': [g['d'] for g in G],
                   'fl': {p['id']: [p['first'], p['last']] for p in P},
+                  **({'mf': [q.count(1), q.count(0)]} if q and ts['mode'] == 'xy' else {}),   # moduli dichiarati e ricostruiti
                   'gm': [[g['d'], g['st'], code(g['opp']), 1 if g['home'] else 0, g['gf'], g['ga'], (g['fx'][0] if g['fx'] else ('n.d.' if ts['mode'] == 'xy' else g['fr'])) or ''] for g in G]})
     T.sort(key=lambda t: t['n'])
     return {'c': f'C{end}', 'l': f'{y}-{str(end)[2:]}', 'live': live, 't': T, 'res': res}, CL
