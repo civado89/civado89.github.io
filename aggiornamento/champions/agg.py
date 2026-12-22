@@ -180,6 +180,25 @@ GP=json.load(open(H+'/gpos.json')) if os.path.exists(H+'/gpos.json') else {}
 # reparti corretti a mano: valgono anche al posto di quello UEFA quando è sbagliato (dopo il reparto c'è il nome)
 MAN={k:v.split()[0] for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pos_manual.json'))).items() if not k.startswith('_')}
 GP.update(MAN)
+# undicesimi titolari che mancano nelle distinte UEFA (altra fonte: vedi la nota nel file)
+INTEGRA={k:v for k,v in json.load(open(SC+'/distinte_integrate.json')).items() if not k.startswith('_')}
+def integra(mid,l,ev):
+    """Aggiunge alla distinta UEFA il titolare mancante, con cambio e cartellino."""
+    d=INTEGRA.get(str(mid))
+    if not d: return ev
+    for side in ('homeTeam','awayTeam'):
+        T=l.get(side) or {}
+        if (T.get('team') or {}).get('id')!=d['team'] or len(T.get('field',[]))!=10: continue
+        T['field'].append({'player':{'id':d['id'],'internationalName':d['n'],'fieldPosition':d['pos']},'type':'PLAYER','jerseyNumber':d['no'],'fieldCoordinate':{'x':d['x'],'y':d['y']}})
+        chi={'person':{'id':d['id']},'team':{'id':d['team']}}
+        ev=ev if isinstance(ev,list) else []
+        if 'out' in d:
+            # il cambio c'e' gia' negli eventi UEFA, ma senza chi esce
+            e=next((e for e in ev if e.get('type')=='SUBSTITUTION' and ((e.get('secondaryActor') or {}).get('team') or {}).get('id')==d['team'] and not ((e.get('primaryActor') or {}).get('person') or {}).get('id')),None)
+            if e: e['primaryActor']=chi
+            else: ev.append({'type':'SUBSTITUTION','time':{'minute':d['out']},'primaryActor':chi})
+        if 'yc' in d: ev.append({'type':'YELLOW_CARD','time':{'minute':d['yc']},'primaryActor':chi})
+    return ev
 def side_of(pid):
     s=(WP.get(pid) or '').lower()
     best=None
@@ -193,6 +212,7 @@ def season(end):
     teams={}; games=collections.defaultdict(list)
     for m in ms:
         l=ld(f"{R}/m/{m['id']}_l.json") or {}; ev=ld(f"{R}/m/{m['id']}_e.json")
+        ev=integra(m['id'],l,ev)
         for side in ('homeTeam','awayTeam'):
             TT=l.get(side) or {}
             # distinta con 10 titolari: recupera il mancante da chi esce in una sostituzione senza essere in distinta

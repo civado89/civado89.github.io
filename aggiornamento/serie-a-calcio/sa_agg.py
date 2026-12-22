@@ -261,6 +261,37 @@ def minutes(field, bench, end=90):
     return res
 
 
+# Distinte ESPN vuote, segnaposto o con un numero di titolari diverso da 11: chi ha giocato, da calcio-seriea.net (fino al 2004-05)
+# e Foot Mercato (dal 2005-06). "gara|squadra": {"xi": titolari, "in": {entrato: minuto}, "out": {uscito: minuto},
+# "p": {chi manca nella distinta ESPN: [nome, maglia, gol, gialli, minuto del rosso]}}
+DISTINTE = {k: v for k, v in (ld(os.path.join(HERE, 'distinte_integrate.json')) or {}).items() if not k.startswith('_')}
+
+
+def integra(m):
+    """Corregge titolari e cambi di una gara con DISTINTE; reparti, gol e cartellini restano di ESPN per chi era già in distinta."""
+    for c in m['comp']:
+        d = DISTINTE.get(f"{m['id']}|{c['id']}")
+        if not d: continue
+        r = next((r for r in m['rosters'] if r['team'] == c['id']), None)
+        if not r: r = {'team': c['id'], 'ha': c['ha'], 'formation': None, 'roster': []}; m['rosters'].append(r)
+        nuovi = d.get('p', {}); by = {}
+        for p in r['roster']:
+            i = p.get('id')
+            if not i or i in core.SEGNAPOSTO and i not in nuovi: continue
+            q = by.setdefault(i, dict(p, plays=[]))
+            if p.get('starter') and not p.get('subbedIn') or line_of(q.get('pos')) is None: q['pos'] = p.get('pos')
+            q['plays'] += [x for x in p.get('plays') or [] if not x.get('substitution') and x not in q['plays']]
+        for i, (n, no, g, yc, rosso) in nuovi.items():
+            by[i] = {'id': i, 'n': n, 'jersey': no, 'pos': None, 'plays': [{'scoringPlay': True, 'didScore': True, 't': '1', 'k': k} for k in range(g)] + [{'yellowCard': True, 't': '1', 'k': k} for k in range(yc)]}
+            if rosso is not None: by[i]['plays'].append({'redCard': True, 't': str(rosso)})
+        for i, q in by.items():
+            q['starter'] = i in d['xi']; q['subbedIn'] = i in d['in']; q['subbedOut'] = i in d['out']
+            for k in ('in', 'out'):
+                if i in d[k] and d[k][i] is not None: q['plays'].append({'substitution': True, 't': str(d[k][i]), 'k': k})
+        r['roster'] = list(by.values())
+    return m
+
+
 def season_matches(y):
     if y < 2001:   # 1995-96 -> 2000-01: Transfermarkt (tm_conv.py)
         return [m for m in (ld(f'{R}/tm_{y}.json') or []) if m['comp'][0]['score'] not in (None, 'None')]
@@ -271,7 +302,7 @@ def season_matches(y):
         if not c['status']['type'].get('completed'): continue
         m = ld(f"{R}/m/{e['id']}.json")
         if not m or len(m.get('comp', [])) != 2: continue
-        out.append(m)
+        out.append(integra(m))
     seen = set(); res = []
     for m in sorted(out, key=lambda m: m['date']):
         if m['id'] in seen: continue

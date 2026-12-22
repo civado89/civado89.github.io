@@ -34,11 +34,14 @@ Se Muse cambia indirizzo dei link, vanno aggiornati in `PROGETTI` dentro lo scri
 `ruoli/basket.py` parte da lì e sposta il giocatore di poco (al massimo 0,35) secondo le statistiche della stagione. Chi non è in tabella viene
 cercato durante l'aggiornamento; se nessuna fonte dà un ruolo preciso resta la stima da altezza e statistiche, che da sola sbaglia
 facilmente (era l'origine di Childress ala grande e Printezis centro). L'NBA usa le stime di posizione di Basketball-Reference.
-In `slots.py` le riserve vanno nella colonna del loro ruolo, anche se le colonne risultano di lunghezza diversa.
+In `slots.py` le riserve vanno nella colonna del loro ruolo, anche se le colonne risultano di lunghezza diversa. A ruoli quasi pari conta
+l'altezza (`ordina` per i titolari, `fuori_altezza` per le riserve): il più alto va nel ruolo più vicino a canestro; tra playmaker e guardia
+conta invece chi fa più assist. Se manca il ruolo preciso, l'altezza pesa già nella stima iniziale.
 
 **Calcio.** Dove la fonte dà le posizioni in campo contano quelle. Dove non le dà (Serie A 2001-02 → 2008-09, Champions
 1995-96 → 2000-01) conta il reparto: in Serie A quello indicato da ESPN gara per gara, in Champions quello UEFA, corretti con
 `serie-a-calcio/ruoli_manuali.json` e `champions/pos_manual.json` quando Wikipedia e Wikidata li smentiscono. In porta va solo un portiere.
+Le distinte che mancano o sono sbagliate alla fonte sono in `serie-a-calcio/distinte_integrate.json` e `champions/distinte_integrate.json`.
 
 Da sistemare a mano ogni tanto:
 - **NBA Cup**: il vincitore di ogni stagione va aggiunto in `nba/cup.json`.
