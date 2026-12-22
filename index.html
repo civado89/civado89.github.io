@@ -1955,17 +1955,6 @@ neon("D'OH!",'#ffd90f',{w:0.8,h:0.3,pos:[W-0.02,0.95,1.35],rotY:-Math.PI/2,size:
  {const b=new THREE.Group();b.position.set(0.34,0.445,-0.22);g.add(b);mesh(new THREE.CylinderGeometry(0.033,0.033,0.12,20),[std({map:gT,roughness:.3,metalness:.4}),std({color:0xbdbdbd,metalness:.9,roughness:.3}),std({color:0xbdbdbd,metalness:.9,roughness:.3})],[0,0.06,0],[0,Math.PI*0.5,0],b);}
  mesh(box(0.05,0.02,0.16),std({color:0x111}),[0.55,0.455,0.2],[0,0.2,0],g);}
 
-// mini frigo con adesivi + cassa di birre
-{const g=new THREE.Group();g.position.set(2.62,0,1.45);g.rotation.y=-Math.PI/2;scene.add(g);
- const door=CT(256,384,(c,w,h)=>{c.fillStyle='#c4161c';c.fillRect(0,0,w,h);c.fillStyle='#a40f16';c.fillRect(w-26,40,12,140);
-  c.fillStyle='#111';c.beginPath();c.arc(70,90,38,0,7);c.fill();txt(c,'V',70,92,52,'#fff');
-  c.fillStyle='#4a2c1c';c.fillRect(130,60,90,70);txt(c,'☠',175,95,46,'#fff');
-  c.fillStyle='#0b7a3e';c.beginPath();c.arc(80,230,34,0,7);c.fill();txt(c,'CFC',80,232,22,'#fff');
-  c.fillStyle='#fff';c.fillRect(130,190,100,60);txt(c,'BIRRA',180,220,24,'#c4161c');c.fillStyle='#ffd90f';c.fillRect(40,300,180,46);txt(c,'D\'OH!',130,324,34,'#2f64d6');});
- mesh(box(0.55,0.85,0.55),[std({color:0xb8141b,roughness:.3}),std({color:0xb8141b,roughness:.3}),std({color:0xb8141b,roughness:.3}),std({color:0xb8141b,roughness:.3}),std({map:door,roughness:.3}),std({color:0xb8141b,roughness:.3})],[0,0.425,0],[0,0,0],g);
- const crate=new THREE.Group();crate.position.set(0.55,0,0.1);g.add(crate);mesh(box(0.4,0.28,0.3),std({color:0x7a5a2a,roughness:.8}),[0,0.14,0],[0,0,0],crate);
- for(let i=0;i<6;i++)mesh(new THREE.CylinderGeometry(0.025,0.025,0.12,10),std({color:0x5a3410,roughness:.15}),[-0.13+(i%3)*0.13,0.33,-0.07+Math.floor(i/3)*0.14],[0,0,0],crate);}
-
 // angolo stand-up: muro di mattoni, asta del microfono, sgabello, faro
 {const brick=CT(256,512,(c,w,h)=>{c.fillStyle='#6b2a1c';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=24){const off=(y/24)%2?0:32;for(let x=-64+off;x<w;x+=64){const v=90+rnd()*40|0;c.fillStyle=`rgb(${v+50},${v*0.45|0},${v*0.32|0})`;c.fillRect(x+2,y+2,60,20);}}});
  mesh(plane(0.66,2.3),std({map:brick,roughness:.95}),[2.64,1.15,-D+0.012],[0,0,0],scene,{cast:false});
