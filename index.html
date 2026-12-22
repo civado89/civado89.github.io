@@ -71,15 +71,24 @@ html,body{height:100%;background:#05060a;color:#e9f2ff;overflow:hidden;font-fami
 .none{grid-column:1/-1;text-align:center;color:#7fa3cc;font-size:12px;padding:30px;border:1px dashed rgba(127,209,255,.3);border-radius:10px}
 @media (max-width:700px){.fg{flex-wrap:nowrap;overflow-x:auto}.fg:first-child{flex-wrap:wrap}.fg>b{flex:none;width:auto;margin-right:2px}.chip{flex:none}#clear{flex:none;white-space:nowrap}.mfoot .desk{display:none}#grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#count{display:none}.mhead h2{font-size:13px}}
-/* telefono: frecce per girare la stanza */
-.look{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2;display:none;width:52px;height:52px;align-items:center;justify-content:center;font:14px "Press Start 2P",monospace;color:#ffe14a;background:rgba(8,6,20,.78);border:2px solid #ffe14a;box-shadow:3px 3px 0 #000,inset 0 0 0 2px #000;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.look:disabled{opacity:.3}
-.look:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #000,inset 0 0 0 2px #000}
-#lookL{left:max(28px,env(safe-area-inset-left))}#lookR{right:max(18px,env(safe-area-inset-right))}
-#lookDots{position:fixed;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:7px;pointer-events:none}
-#lookDots i{width:7px;height:7px;background:rgba(255,225,74,.3);box-shadow:1px 1px 0 #000}#lookDots i.on{background:#ffe14a}
-.look{display:flex}#lookDots{display:flex}
-html.mopen .look,html.mopen #lookDots{display:none}
+/* slider arcade per girarsi (orizzontale, in basso) e per lo zoom (verticale, a destra) */
+.nav{position:fixed;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(8,6,20,.78);border:2px solid #ffe14a;box-shadow:3px 3px 0 #000,inset 0 0 0 2px #000;font:11px "Press Start 2P",monospace;color:#ffe14a;user-select:none;-webkit-user-select:none}
+.nav b{font-weight:400;text-shadow:2px 2px 0 #000;letter-spacing:1px}
+#navH{left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom))}
+#navV{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);flex-direction:column;padding:12px 8px}
+.nav input{-webkit-appearance:none;appearance:none;background:transparent;margin:0;cursor:pointer;touch-action:none}
+#panS{width:min(46vw,380px);height:28px}
+#zoomS{writing-mode:vertical-lr;direction:rtl;width:28px;height:min(34vh,230px)}
+.nav input::-webkit-slider-runnable-track{background:repeating-linear-gradient(90deg,#3a3010 0 6px,#5a4a14 6px 8px);border:2px solid #000;height:10px}
+#zoomS::-webkit-slider-runnable-track{background:repeating-linear-gradient(0deg,#3a3010 0 6px,#5a4a14 6px 8px);width:10px;height:auto}
+.nav input::-moz-range-track{background:#3a3010;border:2px solid #000;height:10px}
+#zoomS::-moz-range-track{width:10px;height:100%}
+.nav input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;background:#ffe14a;border:2px solid #000;box-shadow:2px 2px 0 #000}
+#zoomS::-webkit-slider-thumb{margin-top:0;margin-left:-8px}
+.nav input::-moz-range-thumb{width:18px;height:18px;border-radius:0;background:#ffe14a;border:2px solid #000;box-shadow:2px 2px 0 #000}
+.nav input:focus-visible{outline:2px dashed #7fd1ff;outline-offset:4px}
+@media (max-width:700px){.nav{font-size:9px;gap:6px;padding:6px 8px}#panS{width:52vw}#navH .lbl{display:none}#navV{padding:8px 5px}#zoomS{height:min(22vh,150px);width:24px}#navV b:last-child{display:none}}
+html.mopen .nav{display:none}
 /* menu aperto: scorre la pagina, cosi il tap in cima allo schermo (iPhone) torna su */
 html.mopen,html.mopen body{overflow:auto;height:auto}
 html.mopen #menu{position:relative;min-height:100vh;min-height:100dvh}
@@ -92,7 +101,7 @@ html.mopen #grid{flex:1 0 auto;overflow:visible}
 <div class="vignette"></div>
 <div class="title"><h1>La stanza virtuale di Stefano</h1><p><button id="tvlink" type="button">accendi la TV</button></p></div>
 <div id="hint" class="off" aria-hidden="true"><span class="txt">&#9654; CLICCA SULLA TV</span><span class="arr"></span></div>
-<button id="lookL" class="look" type="button" aria-label="Guarda a sinistra">&#9664;</button><button id="lookR" class="look" type="button" aria-label="Guarda a destra">&#9654;</button><div id="lookDots" aria-hidden="true"></div>
+<div id="navH" class="nav"><b>&#9664;</b><input id="panS" type="range" min="-100" max="100" step="1" value="0" aria-label="Girati nella stanza"><b>&#9654;</b><b class="lbl">GIRA</b></div><div id="navV" class="nav"><b>+</b><input id="zoomS" type="range" min="0" max="100" step="1" value="0" aria-label="Avvicinati"><b>&minus;</b><b>ZOOM</b></div>
 <section id="menu" hidden aria-label="Progetti">
   <div class="mhead"><h2>La stanza virtuale di Stefano</h2><span id="count"></span><button id="close" type="button">Esci · Esc</button></div>
   <div id="filters" class="filters" role="group" aria-label="Filtri"></div>
@@ -2208,18 +2217,16 @@ const hintEl=document.getElementById('hint'), HINT_ON=tv, HINT_AT=new THREE.Vect
 function placeHint(){hintP.copy(HINT_AT);HINT_ON.localToWorld(hintP).project(camera);
   const vis=zoom<0.02&&!hoverTV&&hintP.z<1;hintEl.classList.toggle('off',!vis);
   if(vis)hintEl.style.transform=`translate(${(hintP.x+1)/2*innerWidth}px,${(1-hintP.y)/2*innerHeight}px) translate(-50%,-100%)`;}
-canvas.addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;if(zoomTarget)return;hoverTV=overTV(e);canvas.style.cursor=hoverTV?'pointer':'default';});
-canvas.addEventListener('pointerleave',()=>{mouse.x=mouse.y=0;hoverTV=false;});
+canvas.addEventListener('pointermove',e=>{if(zoomTarget)return;hoverTV=overTV(e);canvas.style.cursor=hoverTV?'pointer':'default';});
+canvas.addEventListener('pointerleave',()=>{hoverTV=false;});
 canvas.addEventListener('click',e=>{if(!zoomTarget&&overTV(e))openMenu();});
-// ---------- telefono: la stanza e piu larga dello schermo, le frecce (o uno swipe sulla stanza) girano lo sguardo
-const PANS=[0.9,0.45,0,-0.45,-0.9];let panI=2;
-const lookL=document.getElementById('lookL'),lookR=document.getElementById('lookR'),lookDots=document.getElementById('lookDots');
-lookDots.innerHTML=PANS.map(()=>'<i></i>').join('');
-function setPan(i){panI=Math.max(0,Math.min(PANS.length-1,i));pan=PANS[panI];lookL.disabled=panI===0;lookR.disabled=panI===PANS.length-1;[...lookDots.children].forEach((d,k)=>d.classList.toggle('on',k===panI));}
-lookL.addEventListener('click',()=>setPan(panI-1));lookR.addEventListener('click',()=>setPan(panI+1));
-{let sx=null,sy=0;canvas.addEventListener('touchstart',e=>{const t=e.touches[0];sx=(e.touches.length===1&&t.clientX>30&&t.clientX<innerWidth-30)?t.clientX:null;sy=t.clientY;},{passive:true});
- canvas.addEventListener('touchend',e=>{if(sx==null||zoomTarget)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))setPan(panI+(dx>0?-1:1));},{passive:true});}
-setPan(2);
+// ---------- navigazione: slider orizzontale per girarsi, slider verticale per avvicinarsi (niente effetto che segue mouse o dita)
+const PAN_MAX=0.9, ZOOM_MAX=1.6;let zoomIn=0, zoomInCur=0;
+const panS=document.getElementById('panS'),zoomS=document.getElementById('zoomS');
+function setPanV(v){v=Math.max(-100,Math.min(100,v));panS.value=v;pan=-v/100*PAN_MAX;}
+function setZoomV(v){v=Math.max(0,Math.min(100,v));zoomS.value=v;zoomIn=v/100*ZOOM_MAX;}
+panS.addEventListener('input',()=>setPanV(+panS.value));zoomS.addEventListener('input',()=>setZoomV(+zoomS.value));
+setPanV(0);setZoomV(0);
 document.getElementById('tvlink').addEventListener('click',()=>openMenu());
 
 // ---------- menu a tutto schermo
@@ -2256,7 +2263,7 @@ function openMenu(fromHistory){if(!menu.hidden)return;zoomTarget=1;hoverTV=false
 function closeMenu(fromHistory){if(fromHistory!==true&&history.state&&history.state.menu){history.back();return;}menu.classList.remove('on');setTimeout(()=>{menu.hidden=true;document.documentElement.classList.remove('mopen');zoomTarget=0;syncURL();document.getElementById('tvlink').focus({preventScroll:true});},reduce?0:220);}
 document.getElementById('close').addEventListener('click',closeMenu);
 addEventListener('keydown',e=>{
-  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();setPan(panI+(e.key==='ArrowLeft'?-1:1));}return;}
+  if(menu.hidden){if((e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();openMenu();}else if(document.activeElement!==panS&&document.activeElement!==zoomS&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')setPanV(+panS.value+(e.key==='ArrowLeft'?-10:10));else setZoomV(+zoomS.value+(e.key==='ArrowUp'?10:-10));}return;}
   if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
   const tiles=[...grid.querySelectorAll('.tile')];const i=tiles.indexOf(document.activeElement);if(i<0||!tiles.length)return;
   const cols=Math.max(1,Math.round(grid.clientWidth/tiles[0].offsetWidth));
@@ -2268,9 +2275,10 @@ const clock=new THREE.Clock();const tp=new THREE.Vector3(),tl=new THREE.Vector3(
 function frame(){
   const t=clock.getElapsedTime(), m=reduce?0:1;
   zoom+=(zoomTarget-zoom)*(reduce?1:0.075);const e=zoom*zoom*(3-2*zoom);
-  tp.set(camWide.x+mouse.x*0.32*m, camWide.y+mouse.y*0.14*m+Math.sin(t*.5)*0.01*m, camWide.z);
-  tl.set(lookWide.x+mouse.x*0.45*m, lookWide.y+mouse.y*0.3*m, lookWide.z);
-  panCur+=(pan-panCur)*(reduce?1:0.08);if(Math.abs(panCur)>1e-4){const a=panCur*(1-e),dx=tl.x-tp.x,dz=tl.z-tp.z,c=Math.cos(a),sn=Math.sin(a);tl.x=tp.x+dx*c+dz*sn;tl.z=tp.z-dx*sn+dz*c;}
+  tp.copy(camWide);tl.copy(lookWide);
+  panCur+=(pan-panCur)*(reduce?1:0.12);if(Math.abs(panCur)>1e-4){const a=panCur*(1-e),dx=tl.x-tp.x,dz=tl.z-tp.z,c=Math.cos(a),sn=Math.sin(a);tl.x=tp.x+dx*c+dz*sn;tl.z=tp.z-dx*sn+dz*c;}
+  zoomInCur+=(zoomIn-zoomInCur)*(reduce?1:0.12);if(zoomInCur>1e-4){const dx=tl.x-tp.x,dz=tl.z-tp.z,n=Math.hypot(dx,dz),k=zoomInCur*(1-e)/n;
+    let nx=tp.x+dx*k,nz=tp.z+dz*k;nx=Math.max(-W+0.6,Math.min(W-0.6,nx));nz=Math.max(-0.9,nz);tl.x+=nx-tp.x;tl.z+=nz-tp.z;tp.x=nx;tp.z=nz;}
   camera.position.lerpVectors(tp,camTV,e);cl.lerpVectors(tl,lookTV,e);camera.lookAt(cl);
   // bandiera, sciarpe, nebbia, giradischi
   if(m){const p=flagGeo.attributes.position;for(let i=0;i<p.count;i++){const x=flagBase[i*3],y=flagBase[i*3+1];const a=(x+0.4)/0.8;p.setZ(i,(Math.sin(x*7-t*2.1)*0.03+Math.sin(y*6+t*1.4)*0.01)*a);}p.needsUpdate=true;flagGeo.computeVertexNormals();{const q=irlGeo.attributes.position;for(let i=0;i<q.count;i++){const x=irlBase[i*3],y=irlBase[i*3+1];const a=(x+0.45)/0.9;q.setZ(i,(Math.sin(x*8-t*2.4+1)*0.025+Math.sin(y*7+t*1.2)*0.008)*a);}q.needsUpdate=true;}
