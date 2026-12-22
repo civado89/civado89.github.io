@@ -12,6 +12,8 @@ import datetime
 oggi_d = datetime.date.today
 import core
 from core import LINE, CANON, CRANK, team_season, formation_rep
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'ruoli'))
+import calcio
 
 H = dl('sa'); R = H + '/raw'
 LG = 'ita.1'
@@ -159,19 +161,55 @@ def build_roles(years):
     out = {pid: LINEN[c.most_common(1)[0][0]] for pid, c in C.items()}
     ex = ld(H + '/roles_extra.json') or {}   # Wikidata / Wikipedia per chi non ha mai un ruolo ESPN
     for k, v in ex.items(): out.setdefault(k, v)
-    man = ld(os.path.join(HERE, 'ruoli_manuali.json')) or {}
-    out.update({k: v for k, v in man.items() if not k.startswith('_')})
+    # la voce Wikipedia corregge i reparti ESPN chiaramente sbagliati (es. Perrotta attaccante)
+    for k, v in core.WP.items():
+        if k in out: out[k] = LINEN['PDCA'.index(calcio.correggi('PDCA'[LINEN.index(out[k])], v))]
+    out.update({k: v for k, v in MAN.items() if '|' not in k})
     json.dump(out, open(H + '/roles.json', 'w'))
     return out
 
 
+# Correzioni di reparto verificate: "id" (tutte le stagioni) o "AAAA-AA|Squadra|id" (una stagione sola); dopo il reparto c'è il nome
+MAN = {k: v.split()[0] for k, v in (ld(os.path.join(HERE, 'ruoli_manuali.json')) or {}).items() if not k.startswith('_')}
+# id ESPN che in una stagione appartengono in realtà a un giocatore già presente con un altro id (campo «id» di nomi_corretti.json)
+IDFIX = {k: v for k, v in (ld(os.path.join(HERE, 'nomi_corretti.json')) or {}).items() if v.get('id')}
+# stagioni in cui il modulo si ricava dai reparti: lì conta il reparto della singola distinta, non quello prevalente in carriera
+ANNI_REPARTI = range(2001, 2009)
+
+
+def ruoli_stagione(ms):
+    """{(id squadra, id giocatore): reparto prevalente nelle distinte ESPN di quella stagione}"""
+    C = collections.defaultdict(collections.Counter)
+    for m in ms:
+        for r in m['rosters']:
+            for p in r['roster']:
+                l = line_of(p.get('pos'))
+                if l is not None and p.get('id'): C[r['team'], p['id']][l] += 2 if p.get('starter') else 1
+    return {k: LINEN[c.most_common(1)[0][0]] for k, c in C.items()}
+
+
+def reparto(pid, pos, stagione, fisso, carriera):
+    """Reparto di un giocatore in una gara: correzione verificata, poi distinta, poi stagione, poi carriera."""
+    if fisso: return fisso
+    l = line_of(pos)
+    if l is None: return stagione or carriera
+    # un portiere resta portiere e un giocatore di movimento non lo diventa per una sola distinta sbagliata
+    if stagione and (l == 0) != (stagione == 'GOALKEEPER'): return stagione
+    return LINEN[l]
+
+
 # ---------------------------------------------------------------- una gara ESPN -> struttura tipo UEFA
-def side(m, r, GP):
+def side(m, r, GP, RS=None, lab=''):
     """Distinta di una squadra: titolari (field), panchina (bench), minuti, gol, cartellini."""
-    by = collections.OrderedDict()
+    tm = next((tname(c['name']) for c in m['comp'] if c['id'] == r['team']), '')
+    by = collections.OrderedDict(); orig = {}
+    veri = {p.get('id') for p in r['roster']}
     for p in r['roster']:
         pid = p.get('id')
         if not pid: continue
+        fx = IDFIX.get(f'{lab}|{tm}|{pid}')
+        if fx and pid in core.SEGNAPOSTO and (line_of(p.get('pos')) != 0 or not p.get('starter') or fx['id'] in veri): fx = None   # il segnaposto è lui solo da portiere titolare
+        if fx: orig[fx['id']] = pid; pid = fx['id']; p = dict(p, id=pid, n=fx['n'])
         q = by.setdefault(pid, {'id': pid, 'n': p.get('n') or '', 'st': False, 'pos': None, 'no': p.get('jersey'), 'plays': [], 'in': False, 'out': False})
         if p.get('starter') and not p.get('subbedIn'):
             q['st'] = True; q['pos'] = p.get('pos')
@@ -182,9 +220,14 @@ def side(m, r, GP):
         q['no'] = q['no'] or p.get('jersey')
     field, bench = [], []
     for pid, q in by.items():
-        role = GP.get(pid)
-        if q['st'] and line_of(q['pos']) == 0: role = 'GOALKEEPER'
-        pl = {'id': pid, 'internationalName': q['n'], 'fieldPosition': role, 'espn': q['pos']}
+        role = tipo = GP.get(pid)
+        if RS is not None:
+            fisso = MAN.get(f'{lab}|{tm}|{orig.get(pid, pid)}') or MAN.get(pid)
+            if pid in core.SEGNAPOSTO: role = tipo = fisso
+            else: tipo = fisso or RS.get((r['team'], orig.get(pid, pid))) or role
+            role = role if pid in core.SEGNAPOSTO else reparto(pid, q['pos'] if q['st'] else None, RS.get((r['team'], orig.get(pid, pid))), fisso, role)
+        elif q['st'] and line_of(q['pos']) == 0: role = tipo = 'GOALKEEPER'
+        pl = {'id': pid, 'internationalName': q['n'], 'fieldPosition': role, 'espn': q['pos'], 'reparto': tipo}
         (field if q['st'] else bench).append({'player': pl, 'jerseyNumber': q['no'], 'q': q})
     # un solo portiere tra i titolari
     gks = [x for x in field if x['player']['fieldPosition'] == 'GOALKEEPER']
@@ -240,6 +283,8 @@ def season(y, GP):
     ms = season_matches(y)
     teams = {}; games = collections.defaultdict(list)
     first = {}
+    RS = ruoli_stagione(ms) if y in ANNI_REPARTI else None
+    lab = f'{y}-{str(y + 1)[2:]}'
     for m in ms:
         H_ = next(c for c in m['comp'] if c['ha'] == 'home'); A_ = next(c for c in m['comp'] if c['ha'] == 'away')
         pair = tuple(sorted((H_['id'], A_['id'])))
@@ -247,7 +292,7 @@ def season(y, GP):
         for t in (H_, A_): teams.setdefault(t['id'], t['name'])
         for me, op in ((H_, A_), (A_, H_)):
             r = next((x for x in m['rosters'] if x['team'] == me['id']), None)
-            field, bench = side(m, r, GP) if r else ([], [])
+            field, bench = side(m, r, GP, RS, lab) if r else ([], [])
             pl = minutes(field, bench) if field else {}
             fx = None
             if r and r.get('fxtm') and len(field) == 11:
@@ -370,7 +415,8 @@ def build(y, GP):
 
         def pk(p):
             i = p['info']; gp = p['gp']
-            return [p['id'], i.get('internationalName') or '', (core.LINEC[LINE[i['fieldPosition']]] if i.get('fieldPosition') in LINE else ''), None, '', '',
+            rep = i.get('reparto') if y in ANNI_REPARTI else i.get('fieldPosition')
+            return [p['id'], i.get('internationalName') or '', (core.LINEC[LINE[rep]] if rep in LINE else ''), None, '', '',
                     (p['no'].most_common(1)[0][0] if p['no'] else '') or '', gp, p['gs'],
                     round(p['min'] / gp, 1) if gp else 0, p['g'], p['yc'], p['rc'], p['min'], p['sq'], p['slot'], p['st'], core.side_of(p['id']), p['alt'], '']
         P.sort(key=lambda p: (-p['st'], -p['gs'], -p['min']))

@@ -15,4 +15,10 @@ Nomi: ESPN a volte riassegna l'id di un vecchio giocatore a un altro (es. Cristi
 o usa un id segnaposto per i giocatori non identificati. `checknames.py` (dopo `finish.py`, con `nomi_corretti.json` tolto) li trova dall'età
 impossibile e dalle rose delle voci it.wikipedia «<Club> AAAA-AAAA» e scrive le correzioni, poi copiate in `nomi_corretti.json`.
 
+Una voce di `nomi_corretti.json` con il campo `id` sposta le presenze sull'id giusto (stesso giocatore con due id, o due giocatori con lo stesso id).
+
+Reparti: `ruoli_manuali.json` corregge ESPN. La chiave è l'id del giocatore (vale sempre) oppure `AAAA-AA|Squadra|id` (vale per quella stagione);
+il valore è `GOALKEEPER`, `DEFENDER`, `MIDFIELDER` o `FORWARD` seguito dal nome. Nelle stagioni 2001-02 → 2008-09, senza posizioni in campo,
+il reparto di ogni gara è quello indicato da ESPN per quella gara e non uno solo per tutta la carriera.
+
 Casi speciali di classifica (spareggi, Calciopoli) in `sa_agg.py`: `SALVE`, `ZMAN` e le note del 2004-05 e 2005-06.

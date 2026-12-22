@@ -212,26 +212,93 @@
 "2001-02|Atalanta|196222": {
 "n": "Massimo Taibi",
 "it": "Massimo Taibi",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11778"
 },
 "2002-03|Atalanta|196222": {
 "n": "Massimo Taibi",
 "it": "Massimo Taibi",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11778"
 },
 "2003-04|Bologna|196222": {
 "n": "Gianluca Pagliuca",
 "it": "Gianluca Pagliuca",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11794"
 },
 "2004-05|Sampdoria|196222": {
 "n": "Francesco Antonioli",
 "it": "Francesco Antonioli",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "12340"
 },
 "2005-06|Udinese|196222": {
 "n": "Morgan De Sanctis",
 "it": "Morgan De Sanctis",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "72501"
+},
+"2004-05|Chievo|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2005-06|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2006-07|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2007-08|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2008-09|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2009-10|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2010-11|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2011-12|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2001-02|Lecce|11987": {
+"n": "Alberto Savino",
+"it": "Alberto Savino",
+"id": "tm21757",
+"why": "id ESPN riusato (maglia 5, rosa it.wikipedia)"
+},
+"2003-04|Lecce|11987": {
+"n": "Mariano Stendardo",
+"it": "Mariano Stendardo",
+"id": "29202",
+"why": "id ESPN riusato (maglia 5, rosa it.wikipedia)"
+},
+"38022": {
+"n": "Mauro Esposito",
+"it": "Mauro Esposito",
+"why": "nome ESPN sbagliato"
+},
+"176757": {
+"n": "Jeison Murillo",
+"it": "Jeison Murillo",
+"why": "nome ESPN sbagliato, omonimo"
 }
 }

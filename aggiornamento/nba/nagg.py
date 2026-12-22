@@ -215,7 +215,8 @@ def season(y):
         slots.assign(t['P'])
         for p in t['P']:
             k=f"N{y}/{fr(c)}/{p['n']}"
-            if k in OV: p['slot']=OV[k]
+            if k in OV: p['slot']=OV[k]; p['ovr']=1
+        slots.sistema_corretti(t['P'],{id(p) for p in t['P'] if p.get('ovr')})
         T.append((c,t))
     # movements
     allg=[d for _,t in T for d,_ in t['games']]

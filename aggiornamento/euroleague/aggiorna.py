@@ -6,7 +6,7 @@ Le stagioni chiuse restano quelle già presenti nella pagina.
 """
 import sys, os, json, datetime, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'ruoli'))
 from comune import Pagina, dl, oggi, sostituisci_stagione
 
 def run(script, *args):
@@ -20,7 +20,7 @@ def main():
     print('EuroLeague: stagioni da aggiornare', years, flush=True)
     for y in years: run('fetch.py', y, y)
     run('fetch_std.py'); run('el_people.py'); run('agg.py'); run('el_mv.py')
-    import slots
+    import slots, basket
     from slots import assign
     from results import results
     for s in D:
@@ -32,6 +32,7 @@ def main():
         for tm in s['teams']:
             for p in tm['players']:
                 if p.get('h'): slots.HEIGHT[p['id']] = max(slots.HEIGHT.get(p['id'], 0), p['h'])
+    slots.pscore = basket.punteggi('el', slots.HEIGHT)
     OV = json.load(open(os.path.join(HERE, 'overrides.json')))
     MV = json.load(open(dl() + '/el_mv.json'))
 
@@ -59,10 +60,12 @@ def main():
             print(s['code'], 'nessuna gara giocata: salto'); continue
         T = []
         for tm in s['teams']:
+            basket.prepara(tm['players'], 'el', dl() + '/ruoli_el.json')
             assign(tm['players'])
             for p in tm['players']:
                 k = f"{s['code']}/{tm['code']}/{p['n']}"
                 if k in OV: p['slot'] = OV[k]; p['ovr'] = 1
+            slots.sistema_corretti(tm['players'], {id(p) for p in tm['players'] if p.get('ovr')})
             old = C.get(tm['code']) or {}
             C[tm['code']] = {'n': old.get('n') or tm['name'], 'cr': tm['crest'] or old.get('cr')}
             T.append({'c': tm['code'], 'n': tm['name'], 'w': tm['w'], 'l': tm['l'], 'r': tm['res'], 'co': tm['coaches'], 'p': [pack(p) for p in tm['players']],

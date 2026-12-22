@@ -177,7 +177,9 @@ def wiki_pos():
     return json.load(open(f)) if os.path.exists(f) else {}
 WP=wiki_pos()
 GP=json.load(open(H+'/gpos.json')) if os.path.exists(H+'/gpos.json') else {}
-GP.update({k:v for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pos_manual.json'))).items() if not k.startswith('_')})
+# reparti corretti a mano: valgono anche al posto di quello UEFA quando è sbagliato (dopo il reparto c'è il nome)
+MAN={k:v.split()[0] for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pos_manual.json'))).items() if not k.startswith('_')}
+GP.update(MAN)
 def side_of(pid):
     s=(WP.get(pid) or '').lower()
     best=None
@@ -209,7 +211,7 @@ def season(end):
                     if len(TT['field'])==11: break
             for q in TT.get('field',[])+TT.get('bench',[]):
                 pl=q['player']
-                if not pl.get('fieldPosition') and GP.get(pl['id']): pl['fieldPosition']=GP[pl['id']]
+                if pl['id'] in MAN or not pl.get('fieldPosition') and GP.get(pl['id']): pl['fieldPosition']=GP[pl['id']]
             # un solo portiere in campo: quello che e' portiere per ruolo; se nessuno, quello indicato come portiere nella distinta
             fl=TT.get('field',[])
             gks=[q for q in fl if q['player'].get('fieldPosition')=='GOALKEEPER']
@@ -332,6 +334,9 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
     nl=max(1,n-(n-max(1,round(n/3))))
     # scelta degli undici: massimizza partenze nel ruolo, poi minuti medi, in dubbio l'ultimo terzo
     elig=[p for p in PL if p['gp']>=0.3*n or p['gs']>=0.3*n] or PL
+    # almeno un portiere tra i candidati, anche se la porta è stata divisa fra molti
+    por=[p for p in PL if p['sst'].get(0)]
+    if S and por and not any(p['sst'].get(0) for p in elig): elig=elig+[max(por,key=lambda p:p['gs'])]
     W=np.zeros((len(elig),S))
     for i,p in enumerate(elig):
         mpg=p['min']/max(1,p['gp'])
@@ -342,7 +347,8 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
         unk=p['info'].get('fieldPosition') not in LINE
         for s in range(S):
             sl=slots[s]
-            if W[i,s]==0 and unk: W[i,s]=-10
+            if s==0 and line!=0 and not p['sst'].get(0): W[i,s]=-10   # in porta solo i portieri
+            elif W[i,s]==0 and unk: W[i,s]=-10
             elif W[i,s]==0:
                 # mai partito in quel ruolo: ammesso solo se stesso reparto UEFA, con peso minimo
                 ok=(s==0 and line==0) or (s>0 and line>0 and (mode!='rep' or sl['li']==line-1))

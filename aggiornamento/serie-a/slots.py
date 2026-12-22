@@ -39,13 +39,26 @@ def assign(players):
     # in caso di dubbio (punteggi vicini) vince chi partiva in quintetto nell'ultimo terzo di stagione
     best=max([r for r in res if r[0]>=B-DOUBT],key=lambda r:(r[1],r[0]))
     best=(best[0],best[2])
-    st=best[1]
+    distribuisci(players,best[1])
+
+def distribuisci(players,st):
+    """Titolari (già in ordine di ruolo) nelle colonne 1-5; gli altri nella colonna del proprio ruolo.
+    Chi sta davvero a metà tra due ruoli va dove c'è meno gente, ma nessuno cambia ruolo per riempire una colonna."""
     for i,p in enumerate(st): p['slot']=i+1; p['st']=1
     cnt={k:0 for k in range(1,6)}
     for p in st: cnt[p['slot']]+=1
     for p in sorted([p for p in players if 'slot' not in p],key=lambda p:-p['sec']/p['gp']):
-        b=min(range(1,6),key=lambda k:abs(p['ps']-k)+0.6*max(0,cnt[k]-1))
+        b=min(range(1,6),key=lambda k:abs(p['ps']-k)+0.12*max(0,cnt[k]-1))
         p['slot']=b; p['st']=0; cnt[b]+=1
+
+def sistema_corretti(players,fissi):
+    """Dopo una correzione manuale (overrides.json) i titolari restano uno per colonna: chi occupava il posto
+    prende quello rimasto libero. fissi = id() dei giocatori corretti a mano."""
+    st=[p for p in players if p.get('st')]
+    if len({p['slot'] for p in st})==len(st): return
+    occ={p['slot'] for p in st if id(p) in fissi}
+    liberi=[k for k in range(1,6) if k not in occ]
+    for p,k in zip(sorted([p for p in st if id(p) not in fissi],key=lambda p:p['ps']),liberi): p['slot']=k
 
 def alts(p):
     return ''.join(str(k) for k in sorted([k for k in range(1,6) if k!=p['slot'] and abs(p['ps']-k)<=0.75],key=lambda k:abs(p['ps']-k))[:2])
