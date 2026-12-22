@@ -55,6 +55,18 @@ def stage_of(name):
         if k in n: return v
     return n.upper()
 RESCODE={'FINALE':'F','SEMIFINALI':'SF','QUARTI':'QF','OTTAVI':'O','PI':'PI'}
+# Giocatori tesserati due volte per la stessa squadra: l'archivio della Lega ripete la riga o raddoppia le somme.
+# Verificati partita per partita (get-player-matches): le medie sono giuste, gare e quintetti valgono la metà.
+RADDOPPIATI={(1999,4672),(1999,4704),(1999,5965),(1999,3737),(2000,2525),(2000,3628),(2000,5950),(2000,732),(2002,911)}
+def senza_doppi(y,righe,gare):
+    out={}
+    for p in righe:
+        if p['player_id'] in out: continue
+        if (y,p['player_id']) in RADDOPPIATI or (gare and (p.get('played_matches') or 0)>gare):
+            p={k:(v/2 if isinstance(v,(int,float)) and not isinstance(v,bool) and (k.endswith('_sum') or k in('played_matches','start_formation')) else v) for k,v in p.items()}
+            for k in('played_matches','start_formation'): p[k]=int(p.get(k) or 0)
+        out[p['player_id']]=p
+    return list(out.values())
 ys=sorted({c['year'] for c in CH if c['cserie_code']=='A1' and c['year']>=1997})
 for y in ys:
     if not os.path.exists(f'{O}/{y}/teams.json'): continue
@@ -186,6 +198,7 @@ for y in ys:
     for t in teams:
         tc=tid2club[t['id']]
         st=L(f"{O}/{y}/stats_{t['id']}.json") or {}
+        st['players']=senza_doppi(y,st.get('players') or [],W[tc]+Lo[tc])
         ro=L(f"{O}/{y}/roster_{t['id']}.json") or {}
         rmap={p['id']:p for p in ro.get('players') or []}
         co=ro.get('coach')
@@ -234,7 +247,7 @@ for y in ys:
             for rp in ro.get('players') or []:
                 q=gpby.get(str(rp['id']))
                 sd=(rp.get('start_date') or '')[:10]
-                if q and ((q.get('played_matches') or 0)>=3 or (q.get('played_minutes_sum') or 0)/max(1,q.get('played_matches') or 0)>=8) and sd and sum(1 for d in tds if d<sd)>=K: A.append([str(rp['id']),pname(rp.get('name'),rp.get('surname')),sd,q['played_matches']])
+                if q and ((q.get('played_matches') or 0)>=3 or (q.get('played_minutes_sum') or 0)/max(1,q.get('played_matches') or 0)>=8) and sd and sum(1 for d in tds if d<sd)>=K and (q.get('played_matches') or 0)<=sum(1 for d in tds if d>=sd)+3: A.append([str(rp['id']),pname(rp.get('name'),rp.get('surname')),sd,q['played_matches']])
             for pid,q in gpby.items():
                 if int(pid) in rmap: continue
                 gp=q.get('played_matches') or 0

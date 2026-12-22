@@ -43,6 +43,17 @@ conta invece chi fa più assist. Se manca il ruolo preciso, l'altezza pesa già 
 `serie-a-calcio/ruoli_manuali.json` e `champions/pos_manual.json` quando Wikipedia e Wikidata li smentiscono. In porta va solo un portiere.
 Le distinte che mancano o sono sbagliate alla fonte sono in `serie-a-calcio/distinte_integrate.json` e `champions/distinte_integrate.json`.
 
+## Errori delle fonti già corretti
+
+- **Lega Basket**: chi è tesserato due volte per la stessa squadra compare con la riga ripetuta o con gare e punti raddoppiati
+  (`senza_doppi` e `RADDOPPIATI` in `serie-a/lagg.py`). Controllo: gare e punti contro Basketball-Reference, dal 2000-01 in poi.
+- **ESPN, Serie A calcio**: rigori mancanti, gol ripetuti, un risultato sbagliato e una gara mai segnata come giocata sono in
+  `serie-a-calcio/gare_corrette.json` (fonte: calcio-seriea.net).
+- **Transfermarkt, 1995-2001**: scrive «Autorete» e nel 1996-97 ha panchine incomplete; `tm_conv.py` ne tiene conto.
+- **Carriere da it.wikipedia**: i nomi dei club passano da `club_da_template` (salta `{{Bandiera}}` e simili); le mezze stagioni
+  («gen.-giu. 2004») prendono la stagione dal link. Da questi nomi dipendono i movimenti di mercato in corso di stagione.
+- **Altezze EuroLeague** assenti nel feed ufficiale: da Wikipedia, Wikidata, Lega Basket e Basketball-Reference.
+
 Da sistemare a mano ogni tanto:
 - **NBA Cup**: il vincitore di ogni stagione va aggiunto in `nba/cup.json`.
 - **Correzioni di ruolo**: `euroleague/overrides.json`, `serie-a/overrides.json`, `champions/pos_manual.json`, `serie-a-calcio/ruoli_manuali.json`.

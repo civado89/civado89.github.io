@@ -292,6 +292,32 @@ def integra(m):
     return m
 
 
+# Errori di ESPN corretti con calcio-seriea.net: "punteggio" {gara: [casa, trasferta]}; "giocate" {gara data ancora «da giocare»: data};
+# "eventi" {"gara|squadra": {"gol": {giocatore: [minuti]}, "gialli": [giocatori], "rossi": {giocatore: minuto},
+# "in"/"out": {giocatore: minuto}}}: i gol sostituiscono quelli di ESPN (mancavano soprattutto i rigori, o erano ripetuti),
+# cartellini e cambi si aggiungono dove ESPN non ne ha nessuno.
+CORRETTE = ld(os.path.join(HERE, 'gare_corrette.json')) or {}
+
+
+def correggi(m):
+    if m['id'] in CORRETTE.get('punteggio', {}):
+        for c in m['comp']: c['score'] = str(CORRETTE['punteggio'][m['id']][0 if c['ha'] == 'home' else 1])
+    for r in m['rosters']:
+        e = CORRETTE.get('eventi', {}).get(f"{m['id']}|{r['team']}")
+        if not e: continue
+        fatti = set()
+        for p in r['roster']:
+            i = p.get('id'); p['plays'] = [q for q in p.get('plays') or [] if q.get('ownGoal') or not (q.get('didScore') or q.get('scoringPlay') and not q.get('didAssist'))]
+            if i in fatti: continue
+            fatti.add(i)
+            p['plays'] += [{'didScore': True, 'scoringPlay': True, 't': t, 'k': k} for k, t in enumerate(e['gol'].get(i, []))]
+            if i in e.get('gialli', []): p['plays'].append({'yellowCard': True, 't': '1'})
+            for k, su in (('in', 'subbedIn'), ('out', 'subbedOut')):
+                if i in e.get(k, {}): p[su] = True; p['plays'].append({'substitution': True, 't': str(e[k][i]), 'k': k})
+            if i in e.get('rossi', {}): p['plays'].append({'redCard': True, 't': str(e['rossi'][i])})
+    return m
+
+
 def season_matches(y):
     if y < 2001:   # 1995-96 -> 2000-01: Transfermarkt (tm_conv.py)
         return [m for m in (ld(f'{R}/tm_{y}.json') or []) if m['comp'][0]['score'] not in (None, 'None')]
@@ -299,10 +325,14 @@ def season_matches(y):
     out = []
     for e in evs:
         c = e['competitions'][0]
-        if not c['status']['type'].get('completed'): continue
+        giocata = CORRETTE.get('giocate', {}).get(e['id'])
+        if not c['status']['type'].get('completed') and not giocata: continue
         m = ld(f"{R}/m/{e['id']}.json")
+        if giocata and not (m or {}).get('comp'):
+            m = {'id': e['id'], 'date': giocata, 'note': [], 'rosters': [],
+                 'comp': [{'id': x['team']['id'], 'ha': x['homeAway'], 'name': x['team']['displayName'], 'score': '0'} for x in c['competitors']]}
         if not m or len(m.get('comp', [])) != 2: continue
-        out.append(integra(m))
+        out.append(correggi(integra(m)))
     seen = set(); res = []
     for m in sorted(out, key=lambda m: m['date']):
         if m['id'] in seen: continue
