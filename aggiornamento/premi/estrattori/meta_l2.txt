@@ -1,0 +1,105 @@
+rita|RITA Award|Stati Uniti|1982|2019|3|2|Autrici della Romance Writers of America|Il principale premio del romanzo rosa. Chiuso dopo le accuse di razzismo rivolte all'associazione che lo assegnava.|en:RITA Award
+hugolibri|Premio Hugo (narrativa)|Internazionale|1953||1|3|Iscritti alla convention mondiale di fantascienza|Il più noto premio di fantascienza e fantasy, votato dai lettori appassionati. Gli Hugo per giochi e fumetti sono voci a parte. Gli anni prima del 1953 sono premi retroattivi.|en:Hugo Award for Best Novel;en:Hugo Award for Best Novella;en:Hugo Award for Best Novelette;en:Hugo Award for Best Short Story
+lodestar|Lodestar Award|Internazionale|2018||1|1|Iscritti alla convention mondiale di fantascienza|Per il miglior libro per ragazzi; si vota insieme agli Hugo.|en:Lodestar Award for Best Young Adult Book
+nebula|Premio Nebula|Stati Uniti|1965||3|3|Scrittori della Science Fiction and Fantasy Writers Association|Il corrispettivo degli Hugo, votato però dagli autori. L'anno è quello dei libri: la consegna è l'anno dopo.|en:Nebula Award for Best Novel;en:Nebula Award for Best Novella;en:Nebula Award for Best Novelette;en:Nebula Award for Best Short Story
+locus|Premio Locus|Stati Uniti|1971||1|2|Lettori della rivista Locus|Il voto dei lettori più informati di fantascienza e fantasy. In archivio cinque categorie: fantascienza, fantasy, horror, opera prima e ragazzi.|en:Locus Award for Best Science Fiction Novel;en:Locus Award for Best Fantasy Novel;en:Locus Award for Best First Novel;en:Locus Award for Best Horror Novel;en:Locus Award for Best Young Adult Book
+wfa|World Fantasy Award|Internazionale|1975||2|2|Giuria di autori ed esperti|Il principale premio fantasy deciso da una giuria.|en:World Fantasy Award—Novel
+clarke|Arthur C. Clarke Award|Regno Unito|1987||2|2|Giuria di esperti|Il principale premio britannico per la fantascienza: la prima edizione andò al Racconto dell'ancella.|en:Arthur C. Clarke Award
+bsfa|BSFA Award|Regno Unito|1970||1|1|Soci della British Science Fiction Association|L'anno è quello dei libri: la consegna è l'anno dopo.|en:BSFA Award for Best Novel
+pkd|Philip K. Dick Award|Stati Uniti|1983||2|1|Giuria di autori e critici|Per la fantascienza uscita direttamente in edizione economica, com'era gran parte di Dick.|en:Philip K. Dick Award
+campbell|John W. Campbell Memorial Award|Stati Uniti|1973|2019|2|1|Giuria di autori e studiosi|Per il miglior romanzo di fantascienza.|en:John W. Campbell Memorial Award for Best Science Fiction Novel
+dragonlibri|Dragon Awards (libri)|Stati Uniti|2016||1|1|Voto aperto dei fan della Dragon Con|I premi ai giochi e ai fumetti sono voci a parte.|en:Dragon Awards
+mythopoeic|Mythopoeic Awards|Stati Uniti|1971||1|1|Soci della Mythopoeic Society|Per il fantasy nello spirito degli Inklings, il gruppo di Tolkien e C. S. Lewis.|en:Mythopoeic Awards
+prometheus|Prometheus Award|Stati Uniti|1979||1|0|Soci della Libertarian Futurist Society|Per la fantascienza di ispirazione libertaria: un premio dichiaratamente politico.|en:Prometheus Award
+otherwise|Otherwise Award (ex Tiptree)|Stati Uniti|1991||2|1|Giuria|Per la fantascienza che ragiona sul genere. Ha cambiato nome nel 2019, per la morte violenta con cui James Tiptree Jr. uccise il marito malato e se stessa.|en:Otherwise Award
+imaginairelibri|Grand Prix de l'Imaginaire (narrativa)|Francia|1974||2|2|Giuria di scrittori e critici|Il principale premio francese per fantascienza, fantasy e fantastico. Il premio ai fumetti è una voce a parte.|fr:Grand prix de l'Imaginaire
+rosny|Prix Rosny aîné|Francia|1980||1|1|Pubblico della convention francese di fantascienza|Per la fantascienza francofona.|fr:Prix Rosny aîné
+kurdlasswitz|Kurd-Laßwitz-Preis|Germania|1981||3|1|Professionisti della fantascienza di lingua tedesca|In archivio c'è la categoria principale, il miglior romanzo.|de:Kurd-Laßwitz-Preis
+zajdel|Nagroda im. Janusza A. Zajdla|Polonia|1984||1|2|Pubblico della convention polacca Polcon|Il principale premio polacco del fantastico, votato dai lettori: Sapkowski lo ha vinto più volte.|pl:Nagroda im. Janusza A. Zajdla
+stokerlibri|Bram Stoker Award (romanzo)|Stati Uniti|1987||3|2|Autori della Horror Writers Association|Il principale premio horror. L'anno è quello dei libri. I fumetti sono una voce a parte.|en:Bram Stoker Award for Novel
+edgar|Edgar Award (romanzo)|Stati Uniti|1954||3|3|Scrittori della Mystery Writers of America|Il massimo premio americano per il giallo, intitolato a Edgar Allan Poe.|en:Edgar Award;en:Edgar Allan Poe Award for Best Novel
+dagger|Gold Dagger|Regno Unito|1955||2|3|Giuria nominata dalla Crime Writers' Association|Il massimo premio britannico per il giallo.|en:CWA Gold Dagger
+steel|Ian Fleming Steel Dagger|Regno Unito|2002||2|1|Giuria nominata dalla Crime Writers' Association|Per il miglior thriller, sostenuto dagli eredi di Ian Fleming.|en:Ian Fleming Steel Dagger
+theakston|Theakston Old Peculier Crime Novel of the Year|Regno Unito|2005||1|1|Voto del pubblico insieme a una giuria|Assegnato al festival di Harrogate.|en:Theakston's Old Peculier Crime Novel of the Year Award
+anthony|Anthony Awards|Stati Uniti|1986||1|1|Partecipanti alla convention Bouchercon|Votato dai lettori di gialli presenti alla convention mondiale.|en:Anthony Awards
+agatha|Agatha Awards|Stati Uniti|1988||1|1|Partecipanti alla convention Malice Domestic|Per il giallo classico alla Agatha Christie. L'anno è quello dei libri.|en:Agatha Award
+macavity|Macavity Awards|Stati Uniti|1987||1|1|Soci e lettori di Mystery Readers International|Prende il nome dal gatto misterioso di T. S. Eliot.|en:Macavity Awards
+barry|Barry Awards|Stati Uniti|1997||1|0|Lettori della rivista Deadly Pleasures|Voto dei lettori su una rosa scelta dalla redazione.|en:Barry Award (for crime novels)
+glasskey|Glasnyckeln (Chiave di vetro)|Paesi nordici|1992||2|1|Giuria della società degli scrittori nordici di gialli|Il premio del noir scandinavo: il primo vincitore fu Mankell con Assassino senza volto.|en:Glass Key award
+policiere|Grand prix de littérature policière|Francia|1948||2|2|Giuria di critici e scrittori|Il più prestigioso premio francese per il giallo: un romanzo francese e uno straniero.|fr:Grand prix de littérature policière
+orfevres|Prix du Quai des Orfèvres|Francia|1946||3|1|Poliziotti, magistrati e giornalisti presieduti dal capo della polizia giudiziaria di Parigi|Per un giallo inedito, giudicato anche sulla fedeltà alle procedure. Porta in copertina l'anno successivo alla consegna: per questo c'è già il 2027.|fr:Prix du Quai des Orfèvres
+hammett|Premio Hammett|Stati Uniti|1991||3|1|Sezione nordamericana dell'associazione internazionale degli scrittori di gialli|La fonte riporta i vincitori fino al 2023.|es:Premio Dashiell Hammett
+krimi|Deutscher Krimi Preis|Germania|1985||2|1|Giuria di critici e librai|In archivio ci sono i primi posti tra i romanzi in tedesco e tra quelli stranieri.|de:Deutscher Krimi Preis
+goncourt|Prix Goncourt|Francia|1903||2|3|I dieci dell'Accademia Goncourt|Il premio francese per eccellenza: dieci euro all'autore e centinaia di migliaia di copie. Si può vincere una volta sola, regola che Romain Gary aggirò nel 1975 firmandosi Émile Ajar.|fr:Prix Goncourt
+renaudot|Prix Renaudot|Francia|1926||3|1|Giornalisti e critici letterari|Nato da giornalisti che aspettavano il verdetto del Goncourt, si annuncia lo stesso giorno.|fr:Prix Renaudot
+femina|Prix Femina|Francia|1904||2|1|Giuria di sole donne|Nato in risposta a un Goncourt di soli uomini. Dal 1985 premia anche un romanzo straniero.|fr:Prix Femina;fr:Prix Femina étranger
+medicis|Prix Médicis|Francia|1958||2|1|Giuria di scrittori e critici|Per autori ancora non celebrati quanto il loro talento merita. Ha sezioni per lo straniero e per il saggio.|fr:Prix Médicis;fr:Prix Médicis étranger;fr:Prix Médicis essai
+interallie|Prix Interallié|Francia|1930||3|1|Giornalisti|Nato aspettando il verdetto del Femina, premia spesso romanzi scritti da giornalisti.|fr:Prix Interallié
+academie|Grand prix du roman de l'Académie française|Francia|1915||2|1|Membri dell'Accademia di Francia|Apre ogni autunno la stagione dei premi francesi.|fr:Grand prix du roman de l'Académie française
+lyceens|Prix Goncourt des lycéens|Francia|1988||1|2|Circa duemila studenti delle superiori|I ragazzi leggono la selezione del Goncourt e votano: spesso vende quanto quello degli accademici.|fr:Prix Goncourt des lycéens
+livreinter|Prix du Livre Inter|Francia|1975||1|1|24 ascoltatori di France Inter guidati da uno scrittore|Il premio dei lettori della radio pubblica francese.|fr:Prix du Livre Inter
+elle|Grand prix des lectrices de Elle|Francia|1970||1|1|Lettrici della rivista Elle|Romanzo, saggio e giallo votati da più di cento lettrici.|fr:Grand prix des lectrices de Elle
+libraireslibri|Prix des libraires|Francia|1955||3|1|Librai francesi, belgi, svizzeri e canadesi|La scelta dei librai francofoni.|fr:Prix des libraires
+maisonpresse|Prix Maison de la Presse|Francia|1970||3|0|Librai ed edicolanti della catena Maison de la Presse|Premia libri per il grande pubblico.|fr:Prix Maison de la Presse
+deuxmagots|Prix des Deux Magots|Francia|1933||2|1|Giuria di scrittori e giornalisti|Creato nel caffè omonimo il giorno del Goncourt: il primo andò a Raymond Queneau.|fr:Prix des Deux Magots
+decembre|Prix Décembre (ex Novembre)|Francia|1989||2|1|Giuria di scrittori e critici|Nel 1998 premiò Le particelle elementari di Houellebecq, e il suo mecenate se ne andò.|fr:Prix Décembre
+flore|Prix de Flore|Francia|1994||2|1|Giornalisti|Fondato da Frédéric Beigbeder al Café de Flore, per autori giovani.|fr:Prix de Flore
+meilleur|Prix du Meilleur livre étranger|Francia|1948||2|1|Critici, editori e traduttori|Per i libri tradotti in francese: narrativa e, dagli anni Novanta, saggistica.|fr:Prix du Meilleur livre étranger
+cinqcont|Prix des cinq continents de la francophonie|Internazionale|2001||2|1|Giuria di scrittori francofoni|Dell'organizzazione internazionale della francofonia.|fr:Prix des cinq continents de la francophonie
+rossel|Prix Victor-Rossel|Belgio|1938||2|1|Giuria riunita dal quotidiano Le Soir|Il principale premio del Belgio francofono.|fr:Prix Victor-Rossel
+planeta|Premio Planeta|Spagna|1952||2|1|Giuria nominata dall'editore|Un milione di euro, il premio letterario più ricco al mondo per un romanzo. Va a un inedito che Planeta pubblica: più operazione editoriale che riconoscimento critico.|es:Premio Planeta de Novela
+nadal|Premio Nadal|Spagna|1944||2|1|Giuria nominata dall'editore|Il più antico premio spagnolo ancora attivo; il primo andò a Nada di Carmen Laforet.|es:Premio Nadal
+nacionalnarrativa|Premio Nacional de Narrativa|Spagna|1977||2|2|Giuria del ministero della Cultura|Per la narrativa in tutte le lingue della Spagna.|es:Premio Nacional de Narrativa (España)
+criticaes|Premio de la Crítica|Spagna|1956||3|2|Associazione dei critici letterari spagnoli|In archivio la narrativa in castigliano.|es:Premio de la Crítica de narrativa castellana
+alfaguara|Premio Alfaguara|Spagna|1965||2|1|Giuria nominata dall'editore|Interrotto dopo il 1972 e ripreso nel 1998, è il più seguito in America Latina.|es:Premio Alfaguara de Novela
+herralde|Premio Herralde|Spagna|1983||2|1|Giuria nominata dall'editore Anagrama|Nel 1998 lo vinse Roberto Bolaño con I detective selvaggi.|es:Premio Herralde
+bibliotecabreve|Premio Biblioteca Breve|Spagna|1958||2|1|Giuria nominata dall'editore Seix Barral|Negli anni Sessanta lanciò il boom latinoamericano, a partire da La città e i cani di Vargas Llosa. Fermo dal 1973 al 1998.|es:Premio Biblioteca Breve
+cervantes|Premio Cervantes|Spagna|1976||2|3|Giuria nominata dal ministero della Cultura|Il massimo riconoscimento per chi scrive in spagnolo, alla carriera.|es:Premio Miguel de Cervantes
+asturias|Premio Princesa de Asturias per le lettere|Spagna|1981||2|2|Giuria della fondazione|Alla carriera, per autori di tutto il mondo.|es:Premio Princesa de Asturias de las Letras
+gallegos|Premio Rómulo Gallegos|Venezuela|1967||2|1|Giuria internazionale|A lungo il principale premio per il romanzo in spagnolo: prima solo per autori ispanoamericani, dagli anni Novanta per tutta la lingua.|es:Premio Internacional de Novela Rómulo Gallegos
+camoes|Prémio Camões|Portogallo e Brasile|1989||2|2|Giuria nominata dai due governi|Il massimo riconoscimento per chi scrive in portoghese, alla carriera.|pt:Prémio Camões
+saramago|Prémio José Saramago|Portogallo|1999||2|1|Giuria nominata dalla fondazione promotrice|Per giovani autori di lingua portoghese, ogni due anni circa.|pt:Prémio José Saramago
+oceanos|Prêmio Oceanos (ex Portugal Telecom)|Brasile|2003||2|1|Giuria di critici e scrittori|Per i libri in portoghese pubblicati in qualunque paese. In archivio i primi premi.|pt:Prêmio Oceanos
+saopaulo|Prêmio São Paulo de Literatura|Brasile|2008||2|0|Giuria di critici|Premia un romanzo e un esordio.|pt:Prêmio São Paulo de Literatura
+buchner|Georg-Büchner-Preis|Germania|1951||2|3|Accademia tedesca per la lingua e la poesia|Il massimo riconoscimento per chi scrive in tedesco, alla carriera.|de:Georg-Büchner-Preis
+friedenspreis|Friedenspreis des Deutschen Buchhandels|Germania|1950||3|1|Associazione dei librai e degli editori tedeschi|Il premio per la pace consegnato alla fiera di Francoforte; va a scrittori, filosofi e politici.|de:Friedenspreis des Deutschen Buchhandels
+buchpreis|Deutscher Buchpreis|Germania|2005||2|2|Giuria di critici, scrittori e librai|Il Booker tedesco, consegnato alla vigilia della fiera di Francoforte.|de:Deutscher Buchpreis
+leipzig|Preis der Leipziger Buchmesse|Germania|2005||2|2|Giuria di critici|Il premio della fiera di Lipsia: narrativa, saggistica e traduzione.|de:Preis der Leipziger Buchmesse
+bachmann|Ingeborg-Bachmann-Preis|Austria|1977||2|1|Giuria di critici, in diretta televisiva|Gli autori leggono un testo inedito a Klagenfurt e la giuria lo discute davanti a loro.|de:Ingeborg-Bachmann-Preis
+osterreich|Österreichischer Buchpreis|Austria|2016||2|1|Giuria di esperti|Il premio nazionale austriaco.|en:Austrian Book Prize
+schweizer|Schweizer Buchpreis|Svizzera|2008||2|1|Giuria di esperti|Per i libri in tedesco di autori svizzeri.|de:Schweizer Buchpreis
+hca|Premio Hans Christian Andersen|Internazionale|1956||2|3|Giuria di esperti nominata da IBBY|Il «Nobel per l'infanzia»: ogni due anni premia un autore e, dal 1966, un illustratore.|en:Hans Christian Andersen Award
+alma|Astrid Lindgren Memorial Award|Svezia|2003||2|2|Giuria di esperti nominata dal governo svedese|Il più ricco premio al mondo per la letteratura per ragazzi.|en:Astrid Lindgren Memorial Award
+nordic|Premio letterario del Consiglio nordico|Paesi nordici|1962||2|2|Giuria con membri di ogni paese|Mette a confronto le letterature dei paesi nordici, comprese quelle islandese, sami e groenlandese.|en:Nordic Council Literature Prize
+august|Augustpriset|Svezia|1989||3|1|Librai, bibliotecari e critici|Il principale premio svedese, intitolato a Strindberg.|en:August Prize
+aretsbok|Årets bok|Svezia|2016||1|0|Lettori dei club del libro svedesi|Voto popolare su dodici titoli, organizzato dal gruppo Bonnier.|sv:Årets bok
+finlandia|Premio Finlandia|Finlandia|1984||2|1|Una giuria sceglie i finalisti, una sola persona decide|Il verdetto finale spetta ogni anno a una personalità diversa, spesso estranea alla letteratura.|en:Finlandia Prize
+brage|Brageprisen|Norvegia|1992||2|1|Giuria per categoria|Il principale premio norvegese, promosso dagli editori.|no:Brageprisen
+bokhandler|Bokhandlerprisen|Norvegia|1948||3|1|Librai norvegesi|La scelta dei librai. Ha cadenza annuale solo dal 1981.|no:Bokhandlerprisen
+hooft|P.C. Hooft-prijs|Paesi Bassi|1947||2|2|Giuria nominata dalla fondazione|Il massimo riconoscimento olandese alla carriera, a turno per narrativa, saggistica e poesia.|nl:P.C. Hooft-prijs
+libris|Libris Literatuurprijs|Paesi Bassi|1994||2|2|Giuria di critici|Con il Boekenbon è il principale premio per il romanzo in olandese. La fonte riporta i vincitori fino al 2023.|en:Libris Prize
+boekenbon|Boekenbon Literatuurprijs (ex AKO)|Paesi Bassi|1987||2|2|Giuria di critici|Ha cambiato nome a ogni sponsor. Per qualche anno c'è stato anche un premio dei lettori.|nl:Boekenbon Literatuurprijs
+nspublieks|NS Publieksprijs|Paesi Bassi|1992||1|1|Lettori olandesi|Voto del pubblico sul libro dell'anno, sostenuto dalle ferrovie.|nl:NS Publieksprijs
+griffel|Gouden Griffel|Paesi Bassi|1971||2|1|Giuria di esperti|Il principale premio olandese per la letteratura per ragazzi.|nl:Gouden Griffel
+nike|Premio Nike|Polonia|1997||2|1|Una giuria di critici; un secondo premio è votato dai lettori di Gazeta Wyborcza|Il principale premio polacco. Il voto dei lettori è separato e di rado coincide con quello della giuria.|en:Nike Award
+magnesia|Magnesia Litera|Repubblica Ceca|2002||3|1|Giurie di critici, editori, librai e bibliotecari|In archivio il libro dell'anno, il premio principale.|en:Magnesia Litera
+russianbooker|Russkij Buker|Russia|1992|2017|2|2|Giuria di cinque persone|Il primo premio letterario non statale della Russia dopo la rivoluzione. Chiuso per mancanza di sponsor.|en:Russian Booker Prize
+bigbook|Bol'šaja kniga|Russia|2005||2|2|Circa cento tra scrittori, critici, editori e giornalisti|Il più ricco premio russo. In archivio i primi premi fino al 2019.|en:Big Book (award)
+giller|Giller Prize|Canada|1994||2|2|Giuria di scrittori|Il principale premio canadese per la narrativa in inglese. Dal 2005 al 2025 ha portato il nome dello sponsor Scotiabank, contestato negli ultimi anni per gli investimenti in un'azienda d'armi israeliana.|en:Giller Prize
+ggfiction|Governor General's Award|Canada|1936||2|2|Giurie di scrittori|Il premio nazionale canadese. In archivio narrativa e saggistica in inglese.|en:Governor General's Awards;en:Governor General's Award for English-language fiction;en:Governor General's Award for English-language non-fiction
+griffin|Griffin Poetry Prize|Canada|2001||2|2|Giuria di poeti|Uno dei premi di poesia più ricchi al mondo: fino al 2022 divideva canadesi e resto del mondo.|en:Griffin Poetry Prize
+franklin|Miles Franklin Award|Australia|1957||2|2|Giuria nominata dai garanti del lascito|Il principale premio australiano, per romanzi sulla vita in Australia.|en:Miles Franklin Award
+stella|Stella Prize|Australia|2013||2|1|Giuria|Per le autrici, nato contro lo squilibrio di genere del Miles Franklin. Prende il nome proprio da lei, Stella Miles Franklin.|en:Stella Prize
+pmla|Prime Minister's Literary Awards|Australia|2008||2|1|Giurie per categoria|Il premio più ricco d'Australia, del governo federale.|en:Prime Minister's Literary Awards
+commonwealth|Commonwealth Book Prize|Internazionale|1987|2013|2|1|Giurie regionali e una finale|Per i libri dei paesi del Commonwealth. Oggi resta solo il premio per il racconto.|en:Commonwealth Book Prize
+irishbook|An Post Irish Book Awards|Irlanda|2006||1|1|Votano i lettori insieme a librai, bibliotecari e scrittori|Decine di categorie, dal romanzo al libro di cucina.|en:Irish Book Awards
+caine|Caine Prize for African Writing|Internazionale|2000||2|2|Giuria internazionale|Per un racconto in inglese di un autore africano; il più noto premio letterario del continente.|en:Caine Prize
+ipaf|International Prize for Arabic Fiction|Emirati Arabi Uniti|2008||2|2|Giuria di critici e scrittori arabi|Il «Booker arabo».|en:International Prize for Arabic Fiction
+dsc|DSC Prize for South Asian Literature|Internazionale|2011|2019|2|1|Giuria internazionale|Per la narrativa sull'Asia meridionale, di autori di qualunque paese.|en:DSC Prize for South Asian Literature
+manasian|Man Asian Literary Prize|Internazionale|2007|2012|2|1|Giuria internazionale|Per romanzi di autori asiatici in inglese o tradotti in inglese.|en:Man Asian Literary Prize
+maodun|Premio Mao Dun|Cina|1982||2|2|Giuria dell'Associazione degli scrittori cinesi|Il massimo premio cinese per il romanzo, ogni quattro anni circa; è un premio ufficiale.|en:Mao Dun Literature Prize
+akutagawa|Premio Akutagawa|Giappone|1935||2|3|Giuria di scrittori|Due volte l'anno, per un testo breve di un autore emergente: il premio letterario giapponese più seguito.|en:Akutagawa Prize
+naoki|Premio Naoki|Giappone|1935||2|2|Giuria di scrittori|Il gemello popolare dell'Akutagawa, per la narrativa d'intrattenimento.|en:Naoki Prize
+hontai|Premio dei librai giapponesi (Hon'ya Taishō)|Giappone|2004||3|2|Commessi e commesse delle librerie|Votano solo le persone che i libri li vendono: chi vince finisce quasi sempre in cima alle classifiche.|en:Japan Booksellers' Award
+yomiuri|Premio Yomiuri|Giappone|1949||2|1|Giuria di scrittori|Creato dal quotidiano Yomiuri. In archivio la narrativa, fino al 2018.|en:Yomiuri Prize
+tanizaki|Premio Tanizaki|Giappone|1965||2|1|Giuria di scrittori|Per autori già affermati.|en:Tanizaki Prize
