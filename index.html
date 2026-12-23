@@ -1828,8 +1828,13 @@ const boatT=CT(320,256,(g,w,h)=>{g.fillStyle='#5fb8e8';g.fillRect(0,0,w,h);g.fil
  g.fillStyle='#fff';[[70,50],[230,60]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,18,0,7);g.arc(x+22,y-8,22,0,7);g.arc(x+46,y,18,0,7);g.fill();});
  g.fillStyle='#a8241e';g.beginPath();g.moveTo(90,170);g.lineTo(230,170);g.lineTo(212,198);g.lineTo(108,198);g.fill();g.fillRect(156,70,7,100);
  g.fillStyle='#fff';g.beginPath();g.moveTo(152,80);g.lineTo(152,160);g.lineTo(110,160);g.fill();g.beginPath();g.moveTo(167,80);g.lineTo(210,160);g.lineTo(167,160);g.fill();});boatT.userData.ar=0.8;
-const teoT=CT(256,320,(g,w,h)=>{g.fillStyle='#1d3c8f';g.fillRect(0,0,w,h);g.fillStyle='#f7f7f7';g.beginPath();g.moveTo(40,20);g.lineTo(90,8);g.quadraticCurveTo(128,40,166,8);g.lineTo(216,20);g.lineTo(250,90);g.lineTo(214,104);g.lineTo(214,316);g.lineTo(42,316);g.lineTo(42,104);g.lineTo(6,90);g.fill();
- txt(g,'VIRTUS',128,78,34,'#1d3c8f',{weight:600,font:'Georgia, serif'});txt(g,'TEODOSIC',128,124,30,'#1d3c8f');txt(g,'44',128,220,120,'#1d3c8f');g.strokeStyle='#222';g.lineWidth=2;g.beginPath();g.moveTo(90,180);g.bezierCurveTo(120,150,140,210,170,170);g.stroke();});teoT.userData.ar=1.25;
+const teoT=CT(256,320,(g,w,h)=>{g.fillStyle='#d9d6cf';g.fillRect(0,0,w,h);
+ // canotta Virtus nera con finiture bianche, V nera sullo scudetto
+ g.fillStyle='#0d0d0d';g.beginPath();g.moveTo(60,14);g.lineTo(96,14);g.quadraticCurveTo(128,62,160,14);g.lineTo(196,14);g.quadraticCurveTo(200,70,228,96);g.lineTo(228,312);g.lineTo(28,312);g.lineTo(28,96);g.quadraticCurveTo(56,70,60,14);g.fill();
+ g.strokeStyle='#f4f4f4';g.lineWidth=6;g.beginPath();g.moveTo(96,16);g.quadraticCurveTo(128,62,160,16);g.stroke();g.beginPath();g.moveTo(196,16);g.quadraticCurveTo(200,70,226,98);g.stroke();g.beginPath();g.moveTo(60,16);g.quadraticCurveTo(56,70,30,98);g.stroke();
+ g.fillStyle='#f4f4f4';g.beginPath();g.moveTo(152,74);g.lineTo(178,74);g.lineTo(178,94);g.quadraticCurveTo(165,106,152,94);g.fill();txt(g,'V',165,86,18,'#0d0d0d',{weight:900});
+ txt(g,'VIRTUS',128,128,34,'#f4f4f4',{weight:800,font:'Georgia, serif'});txt(g,'TEODOSIC',128,164,22,'#f4f4f4',{weight:800});txt(g,'44',128,238,110,'#f4f4f4',{weight:900});
+ g.strokeStyle='#c9c9c9';g.lineWidth=2;g.beginPath();g.moveTo(90,290);g.bezierCurveTo(120,270,140,300,170,282);g.stroke();});teoT.userData.ar=1.25;
 const dartT=CT(256,256,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);const c=w/2;for(let r=5;r>=0;r--){const R=[120,100,72,58,22,10][r];for(let k=0;k<20;k++){g.fillStyle=(k+r)%2?(r%2?'#c8102e':'#111'):(r%2?'#0b7a3e':'#f0e6c8');g.beginPath();g.moveTo(c,c);g.arc(c,c,R,k*Math.PI/10-Math.PI/20,(k+1)*Math.PI/10-Math.PI/20);g.fill();}}g.fillStyle='#c8102e';g.beginPath();g.arc(c,c,6,0,7);g.fill();});dartT.userData.ar=1;
 const openT=CT(256,384,(g,w,h)=>{g.fillStyle='#141414';g.fillRect(0,0,w,h);const gr=g.createRadialGradient(w/2,150,10,w/2,150,150);gr.addColorStop(0,'rgba(255,230,160,.55)');gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#eee';g.fillRect(w/2-3,120,6,130);g.beginPath();g.ellipse(w/2,110,16,22,0,0,7);g.fill();txt(g,'OPEN MIC',w/2,290,40,'#ffd76a');txt(g,'STAND-UP COMEDY NIGHT',w/2,330,17,'#eee',{weight:600});txt(g,'ogni giovedì · ingresso libero',w/2,356,14,'#aaa',{weight:400});});openT.userData.ar=1.5;
 // parete destra: foto e stampe (salon hang)
@@ -2191,6 +2196,63 @@ function drawRW(g,w,h){
    txt(g,'GIPI',w/2,h*0.12,30,'#e8e2d4',{weight:900});txt(g,'LA TERRA',w/2,h*0.26,34,'#e8e2d4',{font:'Georgia, serif',weight:700});txt(g,'DEI FIGLI',w/2,h*0.37,34,'#e8e2d4',{font:'Georgia, serif',weight:700});});
  const bg=new THREE.Group();bg.position.set(-W+0.1,0.95+0.13,-0.1);bg.rotation.set(0,Math.PI/2,-0.12);scene.add(bg);
  mesh(box(0.19,0.26,0.025),[matPaper,matPaper,matPaper,matPaper,std({map:cov,roughness:.55}),matPaper],[0,0,0],[0,0,0],bg);}
+
+// ---------- calzini Gallo sparsi per terra, Alexa (Echo Studio) qua e là, abiti british casual
+{// calzini Gallo: righe multicolori, a coppie, buttati per terra
+ const GALLO=[['#1c3f8a','#f2c230','#c4161c','#0b7a3e','#f2f2f2'],['#e8761a','#1c3f8a','#f4f4f4','#5b2a86','#2d8a3e'],['#c4161c','#111','#f2c230','#6aa0c8','#f4f4f4'],['#2d8a3e','#f2c230','#1c3f8a','#e8a6a6','#111'],['#5b2a86','#ffd23f','#c8102e','#7fd1ff','#f4f4f4']];
+ const sockT=(cols)=>CT(64,256,(g,w,h)=>{for(let y=0,i=0;y<h;y+=14,i++){g.fillStyle=cols[i%cols.length];g.fillRect(0,y,w,14);}g.fillStyle='#f4f4f4';g.fillRect(0,0,w,18);g.fillStyle='#c4161c';g.font='900 12px Arial';g.textAlign='center';g.fillText('GALLO',w/2,13);});
+ const sock=(cols,pos,ry,par=scene)=>{const t=sockT(cols);const m=std({map:t,roughness:1});const s=new THREE.Group();s.position.set(...pos);s.rotation.y=ry;par.add(s);
+   mesh(box(0.05,0.016,0.2),m,[0,0.008,0],[0,0,0],s,{cast:false});mesh(box(0.05,0.016,0.1),m,[0.035,0.008,0.12],[0,0.9,0],s,{cast:false});
+   mesh(box(0.052,0.017,0.03),std({color:cols[0],roughness:1}),[0.07,0.009,0.14],[0,0.9,0],s,{cast:false});return s;};
+ [[-1.7,0.35,0.4],[0.95,-0.95,-1.1],[1.95,0.7,2.2],[-0.45,-1.35,0.8],[-1.25,-0.55,-0.6],[0.6,1.05,1.4]].forEach(([x,z,r],i)=>{sock(GALLO[i%GALLO.length],[x,0.002,z],r);sock(GALLO[i%GALLO.length],[x+0.09,0.018,z+0.03],r+0.5);});}
+{// Echo Studio: cilindro di tessuto scuro con l'anello di luce blu in cima
+ const fab=CT(128,128,(g,w,h)=>{g.fillStyle='#2b2d31';g.fillRect(0,0,w,h);for(let i=0;i<1600;i++){g.fillStyle=`rgba(255,255,255,${rnd()*.06})`;g.fillRect(rnd()*w,rnd()*h,1,1);}},{repeat:[1,1]});
+ const ring=new THREE.MeshBasicMaterial({color:new THREE.Color(0.25,1.2,2.6)});
+ const echo=(pos)=>{const g=new THREE.Group();g.position.set(...pos);scene.add(g);
+   mesh(new THREE.CylinderGeometry(0.085,0.088,0.205,40),std({map:fab,roughness:.95}),[0,0.1025,0],[0,0,0],g);
+   mesh(new THREE.CylinderGeometry(0.08,0.085,0.008,40),std({color:0x1b1c1f,roughness:.4}),[0,0.209,0],[0,0,0],g);
+   mesh(new THREE.TorusGeometry(0.07,0.004,8,48),ring,[0,0.214,0],[Math.PI/2,0,0],g,{cast:false,recv:false});
+   [[-0.025,0],[0.025,0],[0,0.025],[0,-0.025]].forEach(([x,z])=>mesh(new THREE.CylinderGeometry(0.007,0.007,0.004,12),std({color:0x111214,roughness:.5}),[x,0.214,z],[0,0,0],g,{cast:false}));
+   const l=new THREE.PointLight(0x4fa0ff,0.25,0.6,2);l.position.set(0,0.25,0);g.add(l);return g;};
+ echo([2.12,0.68,-D+0.38]);        // sul mobile del giradischi
+ echo([2.3,0.745,-1.85]);          // sullo sgabello dello stand-up
+ echo([1.55,0,1.25]);              // per terra accanto al divano
+ echo([-W+0.26,0.95,-0.12]);}      // sul mobile basso a sinistra
+{// british casual: polo per terra, Harrington appesa, scarpe da terrace, bucket hat
+ const polo=CT(256,256,(g,w,h)=>{g.fillStyle='#1d2b4a';g.fillRect(0,0,w,h);g.fillStyle='#f2efe6';g.fillRect(0,0,w,26);g.fillStyle='#b23a2a';g.fillRect(0,8,w,4);g.fillRect(0,16,w,4);
+   g.strokeStyle='#f2efe6';g.lineWidth=3;g.beginPath();g.arc(70,80,16,Math.PI*0.6,Math.PI*2.4);g.stroke();for(let k=0;k<6;k++){const a=Math.PI*0.7+k*0.32;g.beginPath();g.ellipse(70+Math.cos(a)*16,80+Math.sin(a)*16,5,2.5,a,0,7);g.fillStyle='#f2efe6';g.fill();}
+   g.fillStyle='#f2efe6';[[128,46],[128,70]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,3,0,7);g.fill();});});
+ const pm=std({map:polo,roughness:.95}),pd=std({color:0x1d2b4a,roughness:.95});
+ // polo piegata buttata per terra vicino al tappeto
+ const pg=new THREE.Group();pg.position.set(-1.05,0,0.75);pg.rotation.y=0.5;scene.add(pg);
+ mesh(box(0.34,0.03,0.3),[pd,pd,pm,pd,pd,pd],[0,0.015,0],[0,0,0],pg,{cast:false});
+ // Harrington beige con fodera tartan, appesa al muro sinistro accanto alla giacca WO
+ const hT=CT(256,320,(g,w,h)=>{g.fillStyle='#c9b48a';g.fillRect(0,0,w,h);
+   for(let i=0;i<2000;i++){g.fillStyle=`rgba(80,60,30,${rnd()*.06})`;g.fillRect(rnd()*w,rnd()*h,2,1);}
+   g.fillStyle='#b3121b';g.beginPath();g.moveTo(w/2-46,0);g.lineTo(w/2,70);g.lineTo(w/2+46,0);g.fill();
+   g.fillStyle='rgba(10,60,30,.6)';g.fillRect(w/2-30,0,10,40);g.fillRect(w/2+20,0,10,40);
+   g.fillStyle='#b9a47a';g.fillRect(w/2-2,60,4,h);g.fillStyle='#a8946a';g.fillRect(0,h-30,w,30);
+   [[34,170],[w-104,170]].forEach(([x,y])=>{g.strokeStyle='#8e7b55';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+70,y-14);g.stroke();});});
+ const hk=new THREE.Group();hk.position.set(-W+0.06,0.82,1.42);hk.rotation.y=Math.PI/2;scene.add(hk);
+ const beige=std({color:0xc9b48a,roughness:.9});
+ mesh(new THREE.CylinderGeometry(0.008,0.008,0.06,8),matFrameGold,[-W+0.03,1.13,1.42],[0,0,Math.PI/2]);
+ mesh(box(0.34,0.48,0.06),[beige,beige,beige,beige,std({map:hT,roughness:.9}),beige],[0,0,0],[0,0,0],hk);
+ [-1,1].forEach(s=>{mesh(box(0.09,0.44,0.05),beige,[s*0.215,-0.01,0.012],[0,0,s*0.12],hk);mesh(box(0.09,0.04,0.052),std({color:0xa8946a}),[s*0.24,-0.225,0.012],[0,0,s*0.12],hk);});
+ mesh(box(0.2,0.05,0.07),std({color:0xb9a47a,roughness:.9}),[0,0.26,0],[0,0,0],hk);
+ [-1,1].forEach(s=>mesh(box(0.2,0.014,0.014),std({color:0x6b4a2a,roughness:.5}),[s*0.085,0.275,0.035],[0,0,s*-0.4],hk));
+ mesh(new THREE.TorusGeometry(0.025,0.004,6,12,Math.PI*1.4),std({color:0x999,metalness:.8,roughness:.3}),[0,0.33,0.035],[0,0,0.3],hk);
+ // scarpe da terrace (tomaia chiara, tre strisce, suola gum)
+ const shoe=(pos,ry,c)=>{const s=new THREE.Group();s.position.set(...pos);s.rotation.y=ry;scene.add(s);
+   mesh(box(0.11,0.025,0.28),std({color:0xb07a3a,roughness:.8}),[0,0.0125,0],[0,0,0],s);
+   mesh(box(0.1,0.07,0.25),std({color:0xe9e4d6,roughness:.85}),[0,0.06,-0.01],[0,0,0],s);
+   [-1,1].forEach(sd=>[-0.03,0,0.03].forEach(o=>mesh(box(0.003,0.055,0.012),std({color:c,roughness:.6}),[sd*0.0515,0.06,o],[0.5,0,0],s,{cast:false})));
+   mesh(box(0.11,0.012,0.05),std({color:c,roughness:.6}),[0,0.06,-0.13],[0,0,0],s,{cast:false});};
+ shoe([-1.35,0,0.15],0.4,0x1c3f8a);shoe([-1.18,0,0.25],0.9,0x1c3f8a);
+ shoe([1.45,0,-0.35],-0.7,0x0b7a3e);shoe([1.62,0,-0.2],-1.2,0x0b7a3e);
+ // bucket hat per terra accanto alle scarpe
+ const bh=new THREE.Group();bh.position.set(-1.45,0,0.45);scene.add(bh);const bm=std({color:0x3a4a2a,roughness:1});
+ mesh(new THREE.CylinderGeometry(0.075,0.085,0.07,24),bm,[0,0.05,0],[0,0,0],bh);mesh(new THREE.CylinderGeometry(0.075,0.075,0.006,24),bm,[0,0.086,0],[0,0,0],bh);
+ mesh(new THREE.CylinderGeometry(0.13,0.13,0.006,28),bm,[0,0.016,0],[0.12,0,0],bh);}
 
 // ---------- luci
 scene.add(new THREE.HemisphereLight(0x5a6688,0x2a1a10,0.55));
