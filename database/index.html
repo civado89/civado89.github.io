@@ -85,6 +85,8 @@ input[type=search]{flex:1;min-width:200px}
 <script src="dati.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+// aggiunge nodi e testi con appendChild: in Safari un'estensione può intercettare append() e romperlo quando riceve testo
+const metti = (p, ...x) => { for (const y of x) p.appendChild(y instanceof Node ? y : document.createTextNode(y)); };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 // un errore non deve lasciare la pagina vuota e muta: si vede, e il resto va avanti
 function guasto(dove, e) {
@@ -110,16 +112,16 @@ function apri(id) {
   cur = DATA.sezioni.find(s => s.id === id) || DATA.sezioni[0]; azzera();
   $('#nota').textContent = cur.nota; $('#q').placeholder = CERCA[cur.id];
   const o = $('#ord'); o.replaceChildren();
-  for (const k in ORDINI) if (k === 't' || (k === 'd' && cur.voci.some(v => v.d || v.n)) || (k === 'y' && cur.voci.some(v => v.y))) o.append(new Option(ORDINI[k][0], k));
+  for (const k in ORDINI) if (k === 't' || (k === 'd' && cur.voci.some(v => v.d || v.n)) || (k === 'y' && cur.voci.some(v => v.y))) metti(o, new Option(ORDINI[k][0], k));
   tabs(); disegna();
 }
 function tabs() {
   const n = $('#tabs'); n.replaceChildren();
   for (const s of DATA.sezioni) {
     const b = el('button', 'tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', s === cur);
-    b.append(el('span', '', s.icona + ' ' + s.nome), el('small', '', s.voci.length.toLocaleString('it')));
+    metti(b, el('span', '', s.icona + ' ' + s.nome), el('small', '', s.voci.length.toLocaleString('it')));
     b.addEventListener('click', () => { if (s === cur) return; NAV.sync('#' + s.id); apri(s.id); });
-    n.append(b);
+    metti(n, b);
     if (s === cur) n.scrollLeft = b.offsetLeft - n.offsetLeft - 40;
   }
 }
@@ -138,7 +140,7 @@ function gruppo(f) { // nello stesso gruppo basta un filtro, tra gruppi diversi 
   const quanti = f.autore ? c : tot, n = x => quanti.get(x) || 0; // gli autori sono tanti: prima quelli che restano con gli altri filtri
   const nomi = f.ordine ? f.ordine.filter(x => tot.has(x)) : k === 'dec' ? [...tot.keys()].sort((a, b) => a.startsWith('Prima') - b.startsWith('Prima') || b.localeCompare(a))
     : [...tot.keys()].filter(x => n(x) || sel[k].has(x)).sort((a, b) => n(b) - n(a) || a.localeCompare(b, 'it'));
-  const d = el('div', 'fg'), valori = el('div', 'valori'); d.append(el('b', '', f.nome), valori);
+  const d = el('div', 'fg'), valori = el('div', 'valori'); metti(d, el('b', '', f.nome), valori);
   let campo;
   if (f.autore && tot.size > CORTI * 3) {
     campo = el('input'); campo.type = 'search'; campo.value = cerca[k] || ''; campo.placeholder = 'Cerca ' + f.nome.toLowerCase(); campo.setAttribute('aria-label', campo.placeholder); campo.dataset.k = 'cerca' + k;
@@ -151,16 +153,16 @@ function gruppo(f) { // nello stesso gruppo basta un filtro, tra gruppi diversi 
     for (const x of [...valori.childNodes]) if (x !== campo) x.remove(); // il campo resta dov'è, col cursore
     for (const x of trovati.filter((x, i) => i < max || sel[k].has(x))) {
       const b = el('button', 'chip' + (k === 'l' || k === 'st' ? ' lista' : '')); b.type = 'button'; b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
-      b.append(x, el('small', '', (c.get(x) || 0).toLocaleString('it')));
+      metti(b, x, el('small', '', (c.get(x) || 0).toLocaleString('it')));
       b.addEventListener('click', () => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); cerca[k] = ''; mostra = PAGINA; disegna(k + x); });
-      valori.append(b);
+      metti(valori, b);
     }
-    if (!trovati.length) valori.append(el('span', 'niente', 'Nessun nome trovato.'));
-    const piu = (testo, m) => { const b = el('button', 'piu', testo); b.type = 'button'; b.dataset.k = 'piu' + k; b.addEventListener('click', () => { limite[k] = m; disegna('piu' + k); }); valori.append(b); };
+    if (!trovati.length) metti(valori, el('span', 'niente', 'Nessun nome trovato.'));
+    const piu = (testo, m) => { const b = el('button', 'piu', testo); b.type = 'button'; b.dataset.k = 'piu' + k; b.addEventListener('click', () => { limite[k] = m; disegna('piu' + k); }); metti(valori, b); };
     if (trovati.length > max) piu(trovati.length <= PASSO + CORTI ? 'Mostra tutti (' + trovati.length + ')' : 'Mostra altri (' + (trovati.length - max).toLocaleString('it') + ')', max + PASSO);
     else if (max > CORTI && max < Infinity) piu('Mostra meno', CORTI);
   };
-  if (campo) valori.append(campo);
+  if (campo) metti(valori, campo);
   riempi();
   return d;
 }
@@ -180,18 +182,18 @@ function elenco() {
   for (const v of r.slice(0, mostra)) {
     const c = el('div', 'card'), a = el(v.u ? 'a' : 'div', 't', v.t);
     if (v.u) { a.href = v.u; a.target = '_blank'; a.rel = 'noopener'; }
-    c.append(a);
+    metti(c, a);
     const s = [(v.a || []).filter(x => x !== v.t && !(v.s || '').includes(x)).join(', '), v.s].filter(Boolean);
-    if (s.length) c.append(el('div', 's', s.join(' · ')));
+    if (s.length) metti(c, el('div', 's', s.join(' · ')));
     const m = [v.y, (v.p || []).join(', '), v.d && (v.dl ? v.dl + ' ' : '') + v.d.split('-').reverse().join('/')].filter(Boolean);
-    if (m.length) c.append(el('div', 'm', m.join(' · ')));
+    if (m.length) metti(c, el('div', 'm', m.join(' · ')));
     const t = el('div', 'tags');
-    for (const x of [...(v.st || []), ...(v.l || [])]) t.append(el('span', 'l', x));
-    for (const x of [...(v.n2 || []), ...(v.g || []), ...(v.g2 || [])]) t.append(el('span', '', x));
-    if (t.childNodes.length) c.append(t);
-    L.append(c);
+    for (const x of [...(v.st || []), ...(v.l || [])]) metti(t, el('span', 'l', x));
+    for (const x of [...(v.n2 || []), ...(v.g || []), ...(v.g2 || [])]) metti(t, el('span', '', x));
+    if (t.childNodes.length) metti(c, t);
+    metti(L, c);
   }
-  if (!r.length) L.append(el('div', 'vuoto', 'Nessuna voce con questi filtri.'));
+  if (!r.length) metti(L, el('div', 'vuoto', 'Nessuna voce con questi filtri.'));
   $('#altri').hidden = r.length <= mostra;
 }
 $('#apriFiltri').addEventListener('click', () => { $('#filtri').classList.toggle('aperti'); disegna(); });
