@@ -1,0 +1,53 @@
+name: Aggiorna premi
+
+on:
+  schedule:
+    # martedì alle 2:30 UTC = 3:30 in Italia d'inverno, 4:30 d'estate
+    - cron: '30 2 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-premi
+  cancel-in-progress: false
+
+jobs:
+  premi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Europe/Rome
+      PREMI_LAVORO: ${{ github.workspace }}/../premi-lavoro
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: aggiornamento/requirements.txt
+
+      - name: Dipendenze
+        run: |
+          pip install beautifulsoup4 lxml
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+
+      - name: Riscarica le fonti e aggiunge i nuovi vincitori
+        run: python aggiornamento/premi/aggiorna.py
+
+      - name: Commit e pubblicazione
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add premi/dati.js index.html aggiornamento/premi/wikidata.json aggiornamento/premi/rapporto.md
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+          else
+            git commit -m "Aggiorna i premi ($(date +'%d/%m/%Y'))"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 10
+            done
+          fi

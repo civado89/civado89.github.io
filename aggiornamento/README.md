@@ -18,6 +18,8 @@ Finals NBA, finale di Champions; per la Serie A calcio quando la stagione finisc
 | Serie A calcio | `serie-a-calcio/` | API ESPN `site.api.espn.com`, Wikidata, Wikipedia | 10-15 minuti |
 | Cibo e Luoghi, Tifoserie di sinistra | `muse/` | copie pubbliche Muse (browser Playwright) | 1 minuto |
 
+Il canale dei premi ha un workflow suo, il martedì: vedi `premi/LEGGIMI.md`.
+
 `comune.py` legge e riscrive i dati incorporati nelle pagine (`let DATA=`, `const CLUB=`, ...): l'interfaccia
 resta quella pubblicata, cambia solo il contenuto. In locale: `pip install -r aggiornamento/requirements.txt`
 e poi `python aggiornamento/aggiorna.py nba` (i download vanno in `~/dl`, o nella cartella indicata da `DL`).

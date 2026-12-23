@@ -328,6 +328,8 @@ const CRITERIO = `
 <p>Premi letterari di ogni genere: narrativa, saggistica, poesia, ragazzi, fantascienza, giallo, rosa, traduzione, e i premi alla carriera come il Nobel. Quando un premio va a un autore e non a un libro, il vincitore è l’autore. Il National Book Award è della National Book Foundation e lo decide una giuria; i dieci libri dell’anno del New York Times li sceglie la redazione della Book Review: sono due voci distinte.</p>
 <h3>Fonti</h3>
 <p>Wikipedia, scegliendo per ogni premio la lingua con l’albo più completo, scegliendo per ogni premio l’edizione con l’albo più completo, più i siti ufficiali dei premi quando la voce era incompleta. Le fonti di ogni premio sono nella sua scheda. I nomi delle categorie sono quelli originali; il filtro «Tipo di categoria» li raggruppa in italiano con regole automatiche, quindi qualche assegnazione può essere sbagliata. Le opere con titoli diversi nelle varie lingue sono unite con Wikidata: dove manca il collegamento, la stessa opera può comparire due volte in classifica.</p>
+<h3>Come si aggiorna</h3>
+<p>Ogni martedì uno script rilegge le fonti e aggiunge i nuovi vincitori. Gli anni già chiusi restano come sono, e le novità dubbie (candidati scambiati per vincitori, pagine che hanno cambiato forma) restano fuori finché non sono controllate a mano. L’importanza dei premi non cambia da sola.</p>
 <h3>Che cosa manca</h3>
 <ul>
 <li><b>Videogiochi.</b> Golden Joystick 1995–96 e 1998–2001 (senza cerimonia o senza elenco), Steam Awards 2016–17 senza gioco dell’anno, Canadian Game Awards 2017–19 e 2024.</li>
