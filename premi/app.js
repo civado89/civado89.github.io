@@ -4,6 +4,14 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 const num = n => n.toLocaleString('it', { useGrouping: 'always' });
 const semplice = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const btn = (cls, txt, fn) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; };
+// un errore non deve lasciare la pagina vuota e muta: si vede, e il resto va avanti
+function guasto(dove, e) {
+  const g = $('#guasto'); g.hidden = false;
+  g.textContent = 'Qualcosa non ha funzionato (' + dove + '): ' + (e && e.message || e) + (e && e.line ? ', riga ' + e.line : '') + '. ' + navigator.userAgent;
+  console.error(dove, e);
+}
+const prova = (dove, fn) => { try { return fn(); } catch (e) { guasto(dove, e); return null; } };
+addEventListener('error', e => { if (e.message) guasto('pagina', e.error || e.message); });
 const CORTI = 12, PASSO = 40, PAGINA = 120;
 
 const AMBITI = ['Giochi da tavolo e di ruolo', 'Videogiochi', 'Fumetti'];
@@ -101,7 +109,7 @@ function gruppo(k, ris) { // nello stesso gruppo basta un filtro, tra gruppi div
   const d = el('div', 'fg'), valori = el('div', 'valori'); d.append(el('b', '', f.nome), valori);
   let campo;
   if (f.cerca && nomi.length > CORTI + 2) {
-    campo = el('input'); campo.type = 'search'; campo.value = cercaIn[k] || ''; campo.placeholder = campo.ariaLabel = 'Cerca ' + f.nome.toLowerCase();
+    campo = el('input'); campo.type = 'search'; campo.value = cercaIn[k] || ''; campo.placeholder = 'Cerca ' + f.nome.toLowerCase(); campo.setAttribute('aria-label', campo.placeholder);
     campo.addEventListener('input', () => { cercaIn[k] = campo.value; delete limite[k]; riempi(); });
   }
   const scegli = (x, fuoco) => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); cercaIn[k] = ''; mostra = PAGINA; disegna(fuoco); };
@@ -109,12 +117,12 @@ function gruppo(k, ris) { // nello stesso gruppo basta un filtro, tra gruppi div
     const q = semplice(cercaIn[k] || '').split(/\s+/).filter(Boolean);
     const trovati = q.length ? nomi.filter(x => sel[k].has(x) || q.every(w => semplice(String(x)).includes(w))) : nomi;
     const max = f.ordine || k === 'dec' || trovati.length <= CORTI + 2 ? Infinity : limite[k] || CORTI;
-    while (valori.lastChild && valori.lastChild !== campo) valori.lastChild.remove(); // il campo resta dov'è, col cursore
+    for (const x of [...valori.childNodes]) if (x !== campo) x.remove(); // il campo resta dov'è, col cursore
     if (k === 'y' && sel.y.size === 1) { // un anno solo: ◀ ▶ passano al vicino
       const [y] = sel.y, i = nomi.indexOf(y);
       for (const [seg, j, nome] of [['◀', i + 1, 'Anno precedente'], ['▶', i - 1, 'Anno successivo']]) {
         const b = btn('freccia', seg, () => { sel.y.clear(); sel.y.add(nomi[j]); mostra = PAGINA; disegna('fr' + seg); });
-        b.ariaLabel = nome; b.dataset.k = 'fr' + seg; b.disabled = nomi[j] == null; valori.append(b);
+        b.setAttribute('aria-label', nome); b.dataset.k = 'fr' + seg; b.disabled = nomi[j] == null; valori.append(b);
       }
     }
     trovati.forEach((x, i) => {
@@ -145,13 +153,13 @@ function categorie() {
 let ultimo;
 function disegna(fuoco) {
   const f = $('#filtri'), ris = ultimo = calcola();
-  f.replaceChildren(...[cur.principale == null ? null : categorie(), ...cur.filtri.map(k => gruppo(k, ris))].filter(Boolean));
+  f.replaceChildren(...[cur.principale == null ? null : categorie(), ...cur.filtri.map(k => prova('filtro ' + F[k].nome, () => gruppo(k, ris)))].filter(Boolean));
   if (fuoco) { const b = [...f.querySelectorAll('button')].find(x => x.dataset.k === fuoco); if (b) b.focus({ preventScroll: true }); }
   const n = attivi().reduce((n, k) => n + sel[k].size, 0) + (solo[vista] !== !!cur.principale), aperto = f.classList.contains('aperti');
   $('#pulisci').hidden = !n && !$('#q').value;
   $('#apriFiltri').textContent = (aperto ? 'Chiudi filtri' : 'Filtri') + (n ? ' · ' + n : '');
   $('#apriFiltri').setAttribute('aria-expanded', aperto);
-  elenco();
+  prova('elenco', elenco);
 }
 
 const wiki = l => { const i = l.indexOf(':'); return 'https://' + l.slice(0, i) + '.wikipedia.org/wiki/' + encodeURIComponent(l.slice(i + 1).replace(/ /g, '_')).replace(/%2F/g, '/'); };
