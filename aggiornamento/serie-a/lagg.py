@@ -4,7 +4,8 @@ from comune import dl
 import json,os,glob,re,sys,unicodedata
 from collections import defaultdict,Counter
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import slots
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ruoli'))
+import slots,basket
 O=dl('lba')
 CH=json.load(open(O+'/champs.json'))['competitions']
 def L(f):
@@ -20,8 +21,6 @@ def cap(s):
         return w
     return ' '.join(c(w) for w in s.split())
 def pname(n,s): return (cap((n or '').strip())+' '+cap((s or '').strip())).strip()
-# ruolo ufficiale LBA -> profilo base (1=PG..5=C)
-ROLE={'playmaker':1.15,'play':1.15,'play/guardia':1.6,'guardia/play':1.6,'guardia':2.1,'guardia/ala':2.6,'ala/guardia':2.6,'ala piccola':3.1,'ala':3.5,'ala grande':4.0,'ala/centro':4.25,'ala/pivot':4.25,'centro/ala':4.4,'pivot/ala':4.4,'centro':4.85,'pivot':4.85}
 ROLES=Counter()
 BIO={}  # player_id -> dict(role,h,nat,by)  (from all rosters, latest non-empty)
 for f in sorted(glob.glob(O+'/*/roster_*.json')):
@@ -42,24 +41,7 @@ for pid,p in EXTRA.items():
     if p.get('height') and not b.get('h'): b['h']=p['height']
     if p.get('country') and not b.get('nat'): b['nat']=p['country']
     if p.get('birth_date') and not b.get('by'): b['by']=p['birth_date'][:4]
-def pscore(p):
-    m=max(p['sec']/60,1)
-    a36=p['ast']/m*36; r36=p['reb']/m*36; t36=p.get('fg3a',0)/m*36; b36=p.get('blk',0)/m*36; o36=p.get('oreb',0)/m*36
-    base=ROLE.get(p.get('role') or '')
-    h=p.get('h') or 0
-    H=lambda ref,k:(h-ref)*k if h else 0
-    if base is None:
-        s=3.0+H(200,0.07)+(r36-6)*0.06-(a36-3)*0.1; lo,hi=1,5
-    elif base<2.4:   # playmaker, play/guardia, guardia: assist e altezza separano PG da SG
-        s=base+(3.8-a36)*0.12+H(192,0.03); lo,hi=(1,2.6) if base<2 else (1.3,3.0)
-    elif base<3:     # guardia/ala: tra SG e SF, decidono altezza e rimbalzi; il tiro da 3 non conta
-        s=base+H(198,0.04)+(r36-5)*0.05-max(0,a36-4)*0.08; lo,hi=1.8,3.4
-    elif base<3.9:   # ala: altezza, rimbalzi, stoppate verso PF; tiro da 3 e assist verso SF
-        s=base+H(201,0.045)+(r36-6.5)*0.06+(o36-1.8)*0.08+b36*0.2-(t36-3)*0.07-max(0,a36-3)*0.05; lo,hi=2.5,4.6
-    else:            # lunghi: il tiro da 3 separa solo PF da C, non li sposta tra le ali piccole
-        s=base+H(207,0.025)+(o36-2.4)*0.05+b36*0.08-max(0,t36-1.5)*0.06; lo,hi=(3.6,5) if base<4.6 else (4.0,5)
-    return max(lo,min(hi,s))
-slots.pscore=pscore
+slots.pscore=basket.punteggi('lba')
 def season_label(y): return f"{y}-{str(y+1)[2:]}"
 OUT=[];CLUB={}
 REVOKED={2011:'C51',2012:'C51'}
@@ -73,6 +55,18 @@ def stage_of(name):
         if k in n: return v
     return n.upper()
 RESCODE={'FINALE':'F','SEMIFINALI':'SF','QUARTI':'QF','OTTAVI':'O','PI':'PI'}
+# Giocatori tesserati due volte per la stessa squadra: l'archivio della Lega ripete la riga o raddoppia le somme.
+# Verificati partita per partita (get-player-matches): le medie sono giuste, gare e quintetti valgono la metà.
+RADDOPPIATI={(1999,4672),(1999,4704),(1999,5965),(1999,3737),(2000,2525),(2000,3628),(2000,5950),(2000,732),(2002,911)}
+def senza_doppi(y,righe,gare):
+    out={}
+    for p in righe:
+        if p['player_id'] in out: continue
+        if (y,p['player_id']) in RADDOPPIATI or (gare and (p.get('played_matches') or 0)>gare):
+            p={k:(v/2 if isinstance(v,(int,float)) and not isinstance(v,bool) and (k.endswith('_sum') or k in('played_matches','start_formation')) else v) for k,v in p.items()}
+            for k in('played_matches','start_formation'): p[k]=int(p.get(k) or 0)
+        out[p['player_id']]=p
+    return list(out.values())
 ys=sorted({c['year'] for c in CH if c['cserie_code']=='A1' and c['year']>=1997})
 for y in ys:
     if not os.path.exists(f'{O}/{y}/teams.json'): continue
@@ -204,6 +198,7 @@ for y in ys:
     for t in teams:
         tc=tid2club[t['id']]
         st=L(f"{O}/{y}/stats_{t['id']}.json") or {}
+        st['players']=senza_doppi(y,st.get('players') or [],W[tc]+Lo[tc])
         ro=L(f"{O}/{y}/roster_{t['id']}.json") or {}
         rmap={p['id']:p for p in ro.get('players') or []}
         co=ro.get('coach')
@@ -225,10 +220,12 @@ for y in ys:
             if q['sec']<=0: q['sec']=60
             ps.append(q)
         if not ps: continue
+        basket.prepara(ps,'lba',O+'/ruoli_lba.json')
         slots.assign(ps)
         for q in ps:
             k=f"A{y}/{tc}/{q['n']}"
             if k in OV: q['slot']=OV[k]; q['ovr']=1
+        slots.sistema_corretti(ps,{id(q) for q in ps if q.get('ovr')})
         ps.sort(key=lambda q:-q['sec'])
         r='C' if tc==champ else RESCODE.get(best.get(tc),'RS')
         if r=='C' and REVOKED.get(y)==tc: r='CR'
@@ -250,7 +247,7 @@ for y in ys:
             for rp in ro.get('players') or []:
                 q=gpby.get(str(rp['id']))
                 sd=(rp.get('start_date') or '')[:10]
-                if q and ((q.get('played_matches') or 0)>=3 or (q.get('played_minutes_sum') or 0)/max(1,q.get('played_matches') or 0)>=8) and sd and sum(1 for d in tds if d<sd)>=K: A.append([str(rp['id']),pname(rp.get('name'),rp.get('surname')),sd,q['played_matches']])
+                if q and ((q.get('played_matches') or 0)>=3 or (q.get('played_minutes_sum') or 0)/max(1,q.get('played_matches') or 0)>=8) and sd and sum(1 for d in tds if d<sd)>=K and (q.get('played_matches') or 0)<=sum(1 for d in tds if d>=sd)+3: A.append([str(rp['id']),pname(rp.get('name'),rp.get('surname')),sd,q['played_matches']])
             for pid,q in gpby.items():
                 if int(pid) in rmap: continue
                 gp=q.get('played_matches') or 0

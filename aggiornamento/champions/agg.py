@@ -177,7 +177,28 @@ def wiki_pos():
     return json.load(open(f)) if os.path.exists(f) else {}
 WP=wiki_pos()
 GP=json.load(open(H+'/gpos.json')) if os.path.exists(H+'/gpos.json') else {}
-GP.update({k:v for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pos_manual.json'))).items() if not k.startswith('_')})
+# reparti corretti a mano: valgono anche al posto di quello UEFA quando è sbagliato (dopo il reparto c'è il nome)
+MAN={k:v.split()[0] for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pos_manual.json'))).items() if not k.startswith('_')}
+GP.update(MAN)
+# undicesimi titolari che mancano nelle distinte UEFA (altra fonte: vedi la nota nel file)
+INTEGRA={k:v for k,v in json.load(open(SC+'/distinte_integrate.json')).items() if not k.startswith('_')}
+def integra(mid,l,ev):
+    """Aggiunge alla distinta UEFA il titolare mancante, con cambio e cartellino."""
+    d=INTEGRA.get(str(mid))
+    if not d: return ev
+    for side in ('homeTeam','awayTeam'):
+        T=l.get(side) or {}
+        if (T.get('team') or {}).get('id')!=d['team'] or len(T.get('field',[]))!=10: continue
+        T['field'].append({'player':{'id':d['id'],'internationalName':d['n'],'fieldPosition':d['pos']},'type':'PLAYER','jerseyNumber':d['no'],'fieldCoordinate':{'x':d['x'],'y':d['y']}})
+        chi={'person':{'id':d['id']},'team':{'id':d['team']}}
+        ev=ev if isinstance(ev,list) else []
+        if 'out' in d:
+            # il cambio c'e' gia' negli eventi UEFA, ma senza chi esce
+            e=next((e for e in ev if e.get('type')=='SUBSTITUTION' and ((e.get('secondaryActor') or {}).get('team') or {}).get('id')==d['team'] and not ((e.get('primaryActor') or {}).get('person') or {}).get('id')),None)
+            if e: e['primaryActor']=chi
+            else: ev.append({'type':'SUBSTITUTION','time':{'minute':d['out']},'primaryActor':chi})
+        if 'yc' in d: ev.append({'type':'YELLOW_CARD','time':{'minute':d['yc']},'primaryActor':chi})
+    return ev
 def side_of(pid):
     s=(WP.get(pid) or '').lower()
     best=None
@@ -191,6 +212,7 @@ def season(end):
     teams={}; games=collections.defaultdict(list)
     for m in ms:
         l=ld(f"{R}/m/{m['id']}_l.json") or {}; ev=ld(f"{R}/m/{m['id']}_e.json")
+        ev=integra(m['id'],l,ev)
         for side in ('homeTeam','awayTeam'):
             TT=l.get(side) or {}
             # distinta con 10 titolari: recupera il mancante da chi esce in una sostituzione senza essere in distinta
@@ -209,7 +231,7 @@ def season(end):
                     if len(TT['field'])==11: break
             for q in TT.get('field',[])+TT.get('bench',[]):
                 pl=q['player']
-                if not pl.get('fieldPosition') and GP.get(pl['id']): pl['fieldPosition']=GP[pl['id']]
+                if pl['id'] in MAN or not pl.get('fieldPosition') and GP.get(pl['id']): pl['fieldPosition']=GP[pl['id']]
             # un solo portiere in campo: quello che e' portiere per ruolo; se nessuno, quello indicato come portiere nella distinta
             fl=TT.get('field',[])
             gks=[q for q in fl if q['player'].get('fieldPosition')=='GOALKEEPER']
@@ -332,6 +354,9 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
     nl=max(1,n-(n-max(1,round(n/3))))
     # scelta degli undici: massimizza partenze nel ruolo, poi minuti medi, in dubbio l'ultimo terzo
     elig=[p for p in PL if p['gp']>=0.3*n or p['gs']>=0.3*n] or PL
+    # almeno un portiere tra i candidati, anche se la porta è stata divisa fra molti
+    por=[p for p in PL if p['sst'].get(0)]
+    if S and por and not any(p['sst'].get(0) for p in elig): elig=elig+[max(por,key=lambda p:p['gs'])]
     W=np.zeros((len(elig),S))
     for i,p in enumerate(elig):
         mpg=p['min']/max(1,p['gp'])
@@ -342,7 +367,8 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
         unk=p['info'].get('fieldPosition') not in LINE
         for s in range(S):
             sl=slots[s]
-            if W[i,s]==0 and unk: W[i,s]=-10
+            if s==0 and line!=0 and not p['sst'].get(0): W[i,s]=-10   # in porta solo i portieri
+            elif W[i,s]==0 and unk: W[i,s]=-10
             elif W[i,s]==0:
                 # mai partito in quel ruolo: ammesso solo se stesso reparto UEFA, con peso minimo
                 ok=(s==0 and line==0) or (s>0 and line>0 and (mode!='rep' or sl['li']==line-1))

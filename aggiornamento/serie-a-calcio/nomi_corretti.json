@@ -212,26 +212,475 @@
 "2001-02|Atalanta|196222": {
 "n": "Massimo Taibi",
 "it": "Massimo Taibi",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11778"
 },
 "2002-03|Atalanta|196222": {
 "n": "Massimo Taibi",
 "it": "Massimo Taibi",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11778"
 },
 "2003-04|Bologna|196222": {
 "n": "Gianluca Pagliuca",
 "it": "Gianluca Pagliuca",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "11794"
 },
 "2004-05|Sampdoria|196222": {
 "n": "Francesco Antonioli",
 "it": "Francesco Antonioli",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "12340"
 },
 "2005-06|Udinese|196222": {
 "n": "Morgan De Sanctis",
 "it": "Morgan De Sanctis",
-"why": "segnaposto, numero di maglia"
+"why": "segnaposto, numero di maglia",
+"id": "72501"
+},
+"2004-05|Chievo|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2005-06|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2006-07|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2007-08|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2008-09|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2009-10|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2010-11|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2011-12|Inter|39748": {
+"n": "Júlio César",
+"it": "Júlio César Soares Espíndola",
+"why": "segnaposto, id ESPN condiviso con Julio César De León"
+},
+"2001-02|Lecce|11987": {
+"n": "Alberto Savino",
+"it": "Alberto Savino",
+"id": "tm21757",
+"why": "id ESPN riusato (maglia 5, rosa it.wikipedia)"
+},
+"2003-04|Lecce|11987": {
+"n": "Mariano Stendardo",
+"it": "Mariano Stendardo",
+"id": "29202",
+"why": "id ESPN riusato (maglia 5, rosa it.wikipedia)"
+},
+"38022": {
+"n": "Mauro Esposito",
+"it": "Mauro Esposito",
+"why": "nome ESPN sbagliato"
+},
+"176757": {
+"n": "Jeison Murillo",
+"it": "Jeison Murillo",
+"why": "nome ESPN sbagliato, omonimo"
+},
+"2001-02|Bologna|17320": {
+"n": "Marco Negri",
+"id": "17106",
+"why": "doppio id ESPN"
+},
+"2001-02|Lecce|17542": {
+"n": "Sebastian Cimirotic",
+"id": "11997",
+"why": "doppio id ESPN"
+},
+"2001-02|Lecce|21228": {
+"n": "Stephan Coqu",
+"id": "14381",
+"why": "doppio id ESPN"
+},
+"2001-02|Parma|11983": {
+"n": "Emiliano Bonazzoli",
+"id": "19405",
+"why": "doppio id ESPN"
+},
+"2001-02|Torino|15317": {
+"n": "Luca Mezzano",
+"id": "14341",
+"why": "doppio id ESPN"
+},
+"2002-03|Atalanta|24981": {
+"n": "Joao Batista Inacio Pia",
+"id": "14126",
+"why": "doppio id ESPN"
+},
+"2002-03|Chievo|11909": {
+"n": "Luciano Siquera de Oliveira",
+"id": "30073",
+"why": "doppio id ESPN"
+},
+"2002-03|Lazio|24333": {
+"n": "Giuseppe Favalli",
+"id": "11712",
+"why": "doppio id ESPN"
+},
+"2002-03|Perugia|25418": {
+"n": "Manuele Blasi",
+"id": "11946",
+"why": "doppio id ESPN"
+},
+"2002-03|Piacenza|29145": {
+"n": "Ciro De Cesare",
+"id": "11915",
+"why": "doppio id ESPN"
+},
+"2002-03|Reggina|24989": {
+"n": "Carlos Paredes",
+"id": "9764",
+"why": "doppio id ESPN"
+},
+"2002-03|Torino|24357": {
+"n": "Luca Mezzano",
+"id": "14341",
+"why": "doppio id ESPN"
+},
+"2003-04|Chievo|42247": {
+"n": "Reis Silva",
+"id": "42177",
+"why": "doppio id ESPN"
+},
+"2003-04|Inter|38581": {
+"n": "Okan Buruk",
+"id": "16462",
+"why": "doppio id ESPN"
+},
+"2003-04|Lazio|11710": {
+"n": "Claudio Lopez",
+"id": "20998",
+"why": "doppio id ESPN"
+},
+"2003-04|Reggina|11983": {
+"n": "Emiliano Bonazzoli",
+"id": "19405",
+"why": "doppio id ESPN"
+},
+"2003-04|Siena|42178": {
+"n": "Jenilson Junior",
+"id": "11010",
+"why": "doppio id ESPN"
+},
+"2003-04|Udinese|41674": {
+"n": "Do Carmo Nieto Alberto",
+"id": "14329",
+"why": "doppio id ESPN"
+},
+"2004-05|Atalanta|47074": {
+"n": "Stephen Makinwa",
+"id": "38573",
+"why": "doppio id ESPN"
+},
+"2004-05|Brescia|44378": {
+"n": "Luigi Di Pasquale",
+"id": "45374",
+"why": "doppio id ESPN"
+},
+"2004-05|Chievo|48730": {
+"n": "Massimiliano Fusani",
+"id": "11944",
+"why": "doppio id ESPN"
+},
+"2004-05|Parma|61417": {
+"n": "Fabio Simplicio",
+"id": "45362",
+"why": "doppio id ESPN"
+},
+"2005-06|Empoli|71633": {
+"n": "Daniele Buzzegoli",
+"id": "68240",
+"why": "doppio id ESPN"
+},
+"2005-06|Milan|65140": {
+"n": "Lino Marzoratti",
+"id": "76365",
+"why": "doppio id ESPN"
+},
+"2005-06|Reggina|69112": {
+"n": "Francesco Cozza",
+"id": "47002",
+"why": "doppio id ESPN"
+},
+"2006-07|Cagliari|91626": {
+"n": "Diego Luis Lopez",
+"id": "28562",
+"why": "doppio id ESPN"
+},
+"2006-07|Chievo|91686": {
+"n": "Marco Malago",
+"id": "28462",
+"why": "doppio id ESPN"
+},
+"2006-07|Chievo|91710": {
+"n": "Vincenzo Sicignano",
+"id": "29214",
+"why": "doppio id ESPN"
+},
+"2006-07|Empoli|91723": {
+"n": "Antonio Busce",
+"id": "24806",
+"why": "doppio id ESPN"
+},
+"2006-07|Livorno|52138": {
+"n": "Paulinho",
+"id": "91823",
+"why": "doppio id ESPN"
+},
+"2006-07|Messina|91862": {
+"n": "Christian Rigano",
+"id": "37379",
+"why": "doppio id ESPN"
+},
+"2006-07|Messina|91846": {
+"n": "Marc Zoro",
+"id": "28395",
+"why": "doppio id ESPN"
+},
+"2006-07|Messina|87146": {
+"n": "Gaetano Cala",
+"id": "97383",
+"why": "doppio id ESPN"
+},
+"2006-07|Messina|91865": {
+"n": "Gaetano Cala",
+"id": "97383",
+"why": "doppio id ESPN"
+},
+"2006-07|Milan|42289": {
+"n": "Giuseppe Favalli",
+"id": "11712",
+"why": "doppio id ESPN"
+},
+"2006-07|Reggina|87169": {
+"n": "Palmiro Di Dio",
+"id": "96569",
+"why": "doppio id ESPN"
+},
+"2006-07|Sampdoria|85720": {
+"n": "Gennaro Delvecchio",
+"id": "25053",
+"why": "doppio id ESPN"
+},
+"2006-07|Siena|92015": {
+"n": "Alessio Arfe",
+"id": "87011",
+"why": "doppio id ESPN"
+},
+"2006-07|Udinese|77092": {
+"n": "Claudio David Vargas Villalba",
+"id": "92052",
+"why": "doppio id ESPN"
+},
+"2011-12|Bologna|156834": {
+"n": "Matteo Rubin",
+"id": "104470",
+"why": "doppio id ESPN"
+},
+"2011-12|Parma|156834": {
+"n": "Matteo Rubin",
+"id": "104470",
+"why": "doppio id ESPN"
+},
+"2011-12|Cesena|177100": {
+"n": "Marco Rossi",
+"id": "56736",
+"why": "doppio id ESPN"
+},
+"2011-12|Cesena|104347": {
+"n": "Marco Rossi",
+"id": "56736",
+"why": "doppio id ESPN"
+},
+"2011-12|Chievo|158413": {
+"n": "Rinaldo Cruzado",
+"id": "166717",
+"why": "doppio id ESPN"
+},
+"2011-12|Genoa|164091": {
+"n": "Zé Eduardo",
+"id": "46452",
+"why": "doppio id ESPN"
+},
+"2001-02|Inter|16685": {
+"n": "Gonzalo Sorondo",
+"id": "17787",
+"why": "doppio id ESPN"
+},
+"2001-02|Lazio|9437": {
+"n": "Aparecido César",
+"id": "10320",
+"why": "doppio id ESPN"
+},
+"2001-02|Perugia|11940": {
+"n": "Fabio Grosso",
+"id": "15299",
+"why": "doppio id ESPN"
+},
+"2002-03|Atalanta|14127": {
+"n": "Vinicio Espinal",
+"id": "134378",
+"why": "doppio id ESPN"
+},
+"2003-04|Perugia|41571": {
+"n": "Salvatore Fresi",
+"id": "12392",
+"why": "doppio id ESPN"
+},
+"2004-05|Messina|48631": {
+"n": "Gaetano D'Agostino",
+"id": "26130",
+"why": "doppio id ESPN"
+},
+"2008-09|Roma|130037": {
+"n": "Leandro Greco",
+"id": "60500",
+"why": "doppio id ESPN"
+},
+"2001-02|Inter|11931": {
+"n": "Emre Belözoglu",
+"id": "33312",
+"why": "doppio id ESPN"
+},
+"2002-03|Inter|11931": {
+"n": "Emre Belözoglu",
+"id": "33312",
+"why": "doppio id ESPN"
+},
+"2003-04|Sampdoria|36639": {
+"n": "Atsushi Yanagisawa",
+"id": "16394",
+"why": "doppio id ESPN"
+},
+"2001-02|Fiorentina|10184": {
+"n": "Riccardo Taddei",
+"id": "29181",
+"why": "doppio id ESPN"
+},
+"2001-02|Udinese|18869": {
+"n": "Thomas Thorninger",
+"id": "9145",
+"why": "doppio id ESPN"
+},
+"2002-03|Empoli|26674": {
+"n": "Nicola Padoin",
+"id": "tm44758",
+"why": "doppio id ESPN"
+},
+"2002-03|Empoli|24804": {
+"n": "Ighli Vannucchi",
+"id": "87602",
+"why": "doppio id ESPN"
+},
+"2003-04|Empoli|24804": {
+"n": "Ighli Vannucchi",
+"id": "87602",
+"why": "doppio id ESPN"
+},
+"2005-06|Empoli|24804": {
+"n": "Ighli Vannucchi",
+"id": "87602",
+"why": "doppio id ESPN"
+},
+"2006-07|Empoli|24804": {
+"n": "Ighli Vannucchi",
+"id": "87602",
+"why": "doppio id ESPN"
+},
+"2003-04|Empoli|36768": {
+"n": "Francesco Pratali",
+"id": "24219",
+"why": "doppio id ESPN"
+},
+"2010-11|Cagliari|28466": {
+"n": "Dario Biasi",
+"id": "tm21856",
+"why": "doppio id ESPN"
+},
+"2001-02|Lecce|10186": {
+"n": "Axel Konan",
+"id": "92042",
+"why": "doppio id ESPN"
+},
+"2003-04|Lecce|10186": {
+"n": "Axel Konan",
+"id": "92042",
+"why": "doppio id ESPN"
+},
+"2004-05|Lecce|10186": {
+"n": "Axel Konan",
+"id": "92042",
+"why": "doppio id ESPN"
+},
+"2005-06|Lecce|10186": {
+"n": "Axel Konan",
+"id": "92042",
+"why": "doppio id ESPN"
+},
+"2006-07|Torino|10186": {
+"n": "Axel Konan",
+"id": "92042",
+"why": "doppio id ESPN"
+},
+"2006-07|Torino|28480": {
+"n": "Daniele Martinelli",
+"id": "18683",
+"why": "doppio id ESPN"
+},
+"2010-11|Bari|135119": {
+"n": "Gianluca Galasso",
+"id": "38989",
+"why": "doppio id ESPN"
+},
+"2005-06|Reggina|14388": {
+"n": "Alessandro Lucarelli",
+"id": "10030",
+"why": "doppio id ESPN"
+},
+"2005-06|Treviso|71632": {
+"n": "Carlos Valdez",
+"id": "105361",
+"why": "doppio id ESPN"
+},
+"2001-02|Perugia|11943": {
+"n": "Claudio Paris",
+"id": "tm192776",
+"why": "doppio id ESPN"
+},
+"2002-03|Reggina|24370": {
+"n": "Martin Jiránek",
+"it": "Martin Jiránek",
+"why": "nome sbagliato in ESPN («Jinarek»)",
+"id": "tm6065"
+},
+"2003-04|Reggina|24370": {
+"n": "Martin Jiránek",
+"it": "Martin Jiránek",
+"why": "nome sbagliato in ESPN («Jinarek»)",
+"id": "tm6065"
 }
 }

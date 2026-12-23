@@ -117,6 +117,7 @@ def formation_rep(field,relaxed=False):
     c=collections.Counter(LINE.get(q['player'].get('fieldPosition'),-1) for q in field)
     if c[0]!=1 or c[-1] or (sum(c.values())!=11 and not (relaxed and sum(c.values())==10)): return None
     return f'{c[1]}-{c[2]}-{c[3]}'
+SEGNAPOSTO={'196222'}   # id ESPN dei giocatori non identificati: persone diverse, nessun ruolo
 def fill_unknown(G):
     # completa i reparti mancanti di una gara col modulo tipo delle gare complete della squadra
     fc=collections.Counter(g['fr'] for g in G if g['fr'])
@@ -124,6 +125,7 @@ def fill_unknown(G):
     out={}
     for g in G:
         if g['fr'] or not g.get('field'): continue
+        por={q['player']['id'] for q in g['field'] if q['player'].get('reparto')=='GOALKEEPER'}
         fl=g['field']; known=collections.Counter(); unk=[]
         for q in fl:
             l=LINE.get(q['player'].get('fieldPosition'))
@@ -138,7 +140,8 @@ def fill_unknown(G):
             if min(deficit)<0 or sum(deficit)!=len(unk): continue
             lines=[i+1 for i in range(3) for _ in range(deficit[i])]
             if len(set(lines))==1:
-                for pid in unk: out.setdefault(pid,collections.Counter())[lines[0]]+=1
+                for pid in unk:
+                    if pid not in SEGNAPOSTO|por: out.setdefault(pid,collections.Counter())[lines[0]]+=1
                 g['fr']=F
             break
     return out
@@ -312,7 +315,7 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
     PL=list(P.values())
     for p in PL:
         st=collections.Counter(); stl=collections.Counter()
-        if p['info'].get('fieldPosition')=='GOALKEEPER' or (p['lines'] and p['lines'].most_common(1)[0][0]==0):
+        if 'GOALKEEPER' in (p['info'].get('fieldPosition'),p['info'].get('reparto')) or (p['lines'] and p['lines'].most_common(1)[0][0]==0):
             st[0]=p['gs']; stl[0]=p['late']
         elif mode=='xy':
             ids_late=set(g['id'] for g in G[n-max(1,round(n/3)):])
@@ -331,7 +334,12 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
         p['sst']=st; p['sstl']=stl
     nl=max(1,n-(n-max(1,round(n/3))))
     # scelta degli undici: massimizza partenze nel ruolo, poi minuti medi, in dubbio l'ultimo terzo
-    elig=[p for p in PL if p['gp']>=0.3*n or p['gs']>=0.3*n] or PL
+    # se molte distinte non hanno i nomi dei giocatori, la soglia si calcola sulle gare con la formazione nota
+    note_=sum(1 for g in G if len(g.get('field') or [])>=9); ng=note_ if 8<=note_<0.75*n else n
+    elig=[p for p in PL if (p['gp']>=0.3*ng or p['gs']>=0.3*ng) and p['id'] not in SEGNAPOSTO] or PL
+    # almeno un portiere tra i candidati, anche se la porta è stata divisa fra molti
+    por=[p for p in PL if p['sst'].get(0)]
+    if S and por and not any(p['sst'].get(0) for p in elig): elig=elig+[max(por,key=lambda p:p['gs'])]
     W=np.zeros((len(elig),S))
     for i,p in enumerate(elig):
         mpg=p['min']/max(1,p['gp'])
@@ -342,7 +350,8 @@ def team_season(end,tid,G,tinfo,forceF=None,forceMode=None):
         unk=p['info'].get('fieldPosition') not in LINE
         for s in range(S):
             sl=slots[s]
-            if W[i,s]==0 and unk: W[i,s]=-10
+            if s==0 and line!=0 and not p['sst'].get(0): W[i,s]=-10   # in porta solo i portieri
+            elif W[i,s]==0 and unk: W[i,s]=-10
             elif W[i,s]==0:
                 # mai partito in quel ruolo: ammesso solo se stesso reparto UEFA, con peso minimo
                 ok=(s==0 and line==0) or (s>0 and line>0 and (mode!='rep' or sl['li']==line-1))

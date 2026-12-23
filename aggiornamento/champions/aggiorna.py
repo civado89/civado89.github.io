@@ -153,14 +153,14 @@ def main():
             y = re.search(rf'\|\s*years{k}\s*=\s*([^\n|]*)', tx); c = re.search(rf'\|\s*clubs{k}\s*=\s*([^\n]*)', tx)
             if not y or not c: continue
             cap = re.search(rf'\|\s*caps{k}\s*=\s*([^\n|]*)', tx); gl = re.search(rf'\|\s*goals{k}\s*=\s*([^\n|]*)', tx)
-            cl = careers.clean(c.group(1).split('|caps')[0]).replace('→', '').strip()
+            cl = careers.clean(re.split(r'\|\s*(?:caps|goals|years|clubs)\d*\s*=', c.group(1))[0]).replace('→', '').strip()
             rows.append([careers.clean(y.group(1)), cl, '', careers.num(careers.clean(cap.group(1))) if cap else None, careers.num(careers.clean(gl.group(1))) if gl else None])
         nat = []
         for k in range(1, 15):
             y = re.search(rf'\|\s*nationalyears{k}\s*=\s*([^\n|]*)', tx); c = re.search(rf'\|\s*nationalteam{k}\s*=\s*([^\n]*)', tx)
             if not y or not c: continue
             cap = re.search(rf'\|\s*nationalcaps{k}\s*=\s*([^\n|]*)', tx); gl = re.search(rf'\|\s*nationalgoals{k}\s*=\s*([^\n|]*)', tx)
-            nat.append([careers.clean(c.group(1)), careers.clean(y.group(1)), careers.num(careers.clean(cap.group(1))) if cap else 0, careers.num(careers.clean(gl.group(1))) if gl else 0])
+            nat.append([careers.clean(re.split(r'\|\s*national(?:caps|goals|years|team)\d*\s*=', c.group(1))[0]), careers.clean(y.group(1)), careers.num(careers.clean(cap.group(1))) if cap else 0, careers.num(careers.clean(gl.group(1))) if gl else 0])
         return rows, nat
 
     def car_of(pid):

@@ -85,6 +85,7 @@ def finish(s, cl, WD, CAR, y):
         first, last = min(dates), max(dates)
         Ar, Dp = [], []
         for p in tm['p']:
+            if p[0] in STESSO: fl[STESSO[p[0]]] = fl[p[0]]; p[0] = STESSO[p[0]]
             nat, by, h = ath(p[0])
             w = WD.get(p[0]) or {}
             p[3] = w.get('h') or h; p[4] = nat; p[5] = by
@@ -96,6 +97,7 @@ def finish(s, cl, WD, CAR, y):
                 if p[0] not in CAR:
                     c = careers.career({'it': fx['it']}) if fx.get('it') else None
                     CAR[p[0]] = car_row(c) if c and c.get('club') else None
+            p[1] = GRAFIA.get(p[0], p[1])
             if p[0] not in CAR:
                 c = ld(f'{H}/car/{p[0]}.json')
                 CAR[p[0]] = car_row(c) if c and c.get('club') else None
@@ -119,6 +121,8 @@ def finish(s, cl, WD, CAR, y):
 
 
 FIX = ld(os.path.join(HERE, 'nomi_corretti.json'), {})
+STESSO = ld(os.path.join(HERE, 'stessa_persona.json'), {})   # stessa persona con due id in stagioni diverse: {id: id da tenere}
+GRAFIA = ld(os.path.join(HERE, 'nomi_grafia.json'), {})   # nomi scritti male da ESPN: {id: nome}
 NAZ = {'italiano': 'ITA', 'argentino': 'ARG', 'brasiliano': 'BRA', 'francese': 'FRA', 'spagnolo': 'ESP', 'ghanese': 'GHA', 'croato': 'CRO',
        'turco': 'TUR', 'uruguaiano': 'URU', 'paraguaiano': 'PAR', 'senegalese': 'SEN', 'ivoriano': 'CIV', 'maliano': 'MLI', 'portoghese': 'POR',
        'colombiano': 'COL', 'serbo': 'SRB', 'sloveno': 'SVN', 'ucraino': 'UKR', 'russo': 'RUS', 'svizzero': 'SUI', 'tedesco': 'GER', 'olandese': 'NED',

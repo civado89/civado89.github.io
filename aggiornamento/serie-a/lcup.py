@@ -16,7 +16,7 @@ src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lagg.py')).rea
 head=src.split('def season_label')[0]
 G={'__file__':os.path.join(os.path.dirname(os.path.abspath(__file__)),'lagg.py')}
 exec(head,G)
-slots=G['slots']; pname=G['pname']; BIO=G['BIO']
+slots=G['slots']; basket=G['basket']; pname=G['pname']; BIO=G['BIO']
 OV=L(os.path.join(os.path.dirname(os.path.abspath(__file__)),'overrides.json')) or {}
 CH={c['year']:c for c in L(O+'/chs_5.json')['competitions'] if c['year']>=1997}
 REVOKED={2011:'C51',2012:'C51'}
@@ -100,10 +100,12 @@ for y in sorted(CH):
             if q['sec']<=0: q['sec']=60
             ps.append(q)
         if ps:
+            basket.prepara(ps,'lba',O+'/ruoli_lba.json')
             slots.assign(ps)
             for q in ps:
                 k=f"A{y}/{tc}/{q['n']}"
                 if k in OV: q['slot']=OV[k]; q['ovr']=1
+            slots.sistema_corretti(ps,{id(q) for q in ps if q.get('ovr')})
         ps.sort(key=lambda q:-q['sec'])
         def pack(p):
             g=p['gp']

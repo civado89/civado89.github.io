@@ -69,10 +69,16 @@ def conv(g):
             R_[x['id']] = {'id': pid(x['id']), 'n': NAMES.get(x['id'], x['n']), 'starter': True, 'pos': 'G' if x is gk else None, 'plays': []}
         for b in bench:
             R_[b['id']] = {'id': pid(b['id']), 'n': NAMES.get(b['id'], b['n']), 'starter': False, 'pos': None, 'plays': []}
-        for e in g['subs']:
+        campo = {x['id'] for x in xi}
+        for e in sorted(g['subs'], key=lambda e: int(re.match(r'\d*', str(e['min'] or 0)).group(0) or 0)):
             if e['side'] != side: continue
             ps = list(dict.fromkeys(e['p']))
-            inn = next((p for p in ps if p in benchids), None); out = next((p for p in ps if p != inn), None)
+            # entra chi non è in campo: le panchine di Transfermarkt sono a volte incomplete (soprattutto nel 1996-97)
+            fuori = [p for p in ps if p not in campo]
+            inn = fuori[0] if len(ps) == 2 and len(fuori) == 1 else next((p for p in ps if p in benchids), None)
+            out = next((p for p in ps if p != inn), None)
+            if inn and inn not in R_: R_[inn] = {'id': pid(inn), 'n': NAMES.get(inn, inn), 'starter': False, 'pos': None, 'plays': []}
+            if inn: campo.add(inn)
             t_ = f"{e['min']}'" if e['min'] else None
             if inn in R_: R_[inn]['subbedIn'] = True; R_[inn]['plays'].append({'substitution': True, 't': t_})
             if out in R_: R_[out]['subbedOut'] = True; R_[out]['plays'].append({'substitution': True, 't': t_})
@@ -86,7 +92,7 @@ def conv(g):
             else: R_[p]['plays'].append({'yellowCard': True, 't': t_})
         for e in g['goals']:
             if not e['p']: continue
-            p = e['p'][0]; own = 'autogol' in (e['txt'] or '').lower()
+            p = e['p'][0]; own = re.search(r'autogol|autoret', (e['txt'] or '').lower())   # Transfermarkt.it scrive «Autorete»
             if p in R_ and not own: R_[p]['plays'].append({'didScore': True, 't': f"{e['min']}'" if e['min'] else None})
         # posizioni: linee dal modulo Transfermarkt e dalla profondità (top), lato da left (piccolo = sinistra)
         lab = '-'.join(re.findall(r'\d', t['form'] or ''))

@@ -118,6 +118,13 @@ def en_career(t):
                     if x: nat=x
             except Exception as e: pass
     return club,nat
+def club_da_template(c):
+    """Nome del club quando la cella non ha un link ma solo template: {{Bandiera|ITA}} {{Calcio Piacenza|N}} -> Piacenza."""
+    for n in re.findall(r'\{\{\s*([^|{}]+)',c):
+        n=n.strip().replace('_',' ')
+        if re.match(r'(?:bandiera|naz\b|simbolo|freccia|small|nowrap|sort|refn?$|nota)',n,re.I): continue
+        return re.sub(r'^calcio\s+','',n,flags=re.I)
+    return ''
 def it_career(t):
     p=wtp.parse(t); club=None
     for s in p.sections:
@@ -140,10 +147,12 @@ def it_career(t):
                 c=[clean(x) for x in r]
                 if len(c)<len(cols) or 'total' in c[si].lower(): continue
                 y,lab=season_key(c[si])
+                # mezze stagioni («gen.-giu. 2004»): la stagione vera è nel link [[Brescia Calcio 2003-2004|gen.-giu. 2004]]
+                m=re.search(r'\[\[[^\]|]*\b(\d{4})[-–/](\d{4}|\d{2})\b[^\]|]*\|',r[si] or '')
+                if m and lab and '-' not in lab and int(lab) in (int(m[1]),int(m[1])+1): y,lab=season_key(f'{m[1]}-{m[2]}')
                 if y is None: continue
                 cn=c[ci] if ci<len(c) else ''
-                if not cn and ci<len(r) and r[ci]:
-                    tm=re.search(r'\{\{\s*([^|}]+)',r[ci]); cn=tm.group(1).strip() if tm else ''
+                if not cn and ci<len(r) and r[ci]: cn=club_da_template(r[ci])
                 o={'s':lab,'y':y,'c':cn,'d':''}
                 for (k,typ),v in zip(cols,c):
                     if not k or not typ: continue

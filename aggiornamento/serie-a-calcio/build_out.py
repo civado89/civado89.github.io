@@ -10,7 +10,7 @@ def chunk(pid):
     return h
 out = sys.argv[1]; tpl = sys.argv[2] if len(sys.argv) > 2 else '/tmp/ch.html'
 F = json.load(open(dl('sa') + '/final.json'))
-GAPS = F.get('GAPS') or "Dal 2001-02 al 2007-08 circa ESPN non dà le posizioni in campo: il modulo è ricostruito dai reparti dei giocatori e alcune distinte sono incomplete. Dal 1995-96 al 2000-01 (Transfermarkt) i cartellini non hanno il minuto e le zone europee non sono indicate; le classifiche sono calcolate dai risultati."
+GAPS = F.get('GAPS') or "Dal 2001-02 al 2007-08 nessuna fonte dà le posizioni in campo di tutte le gare: per una parte delle squadre i moduli sono dichiarati o ricostruiti, per le altre si contano i reparti dei giocatori, quindi gli esterni a tutta fascia valgono come difensori. Dal 1995-96 al 2000-01 (Transfermarkt) i cartellini non hanno il minuto e le zone europee non sono indicate; le classifiche sono calcolate dai risultati."
 lo = make_page.build(tpl, F['D'], F['CLUB'], oggi(), GAPS, NCH, out + '/index.html')
 os.makedirs(out + '/carriere', exist_ok=True)
 B = [{} for _ in range(NCH)]

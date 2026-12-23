@@ -1,0 +1,134 @@
+{
+ "_nota": "Undicesimo titolare che manca nelle distinte UEFA di Anderlecht e Real Sociedad 2003-04. Nome, cambi e cartellini da ESPN; posizione in campo = posto rimasto vuoto nello schema UEFA (simmetrico del compagno di linea spaiato).",
+ "73319": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 293,
+  "y": 576,
+  "out": 64
+ },
+ "73356": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 137,
+  "y": 617
+ },
+ "73322": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 368,
+  "y": 506,
+  "yc": 7
+ },
+ "73358": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 123,
+  "y": 604
+ },
+ "73323": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 501,
+  "y": 400
+ },
+ "73360": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 128,
+  "y": 489
+ },
+ "73325": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 824,
+  "y": 503
+ },
+ "73362": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 142,
+  "y": 588
+ },
+ "73327": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 500,
+  "y": 480
+ },
+ "73364": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 132,
+  "y": 506,
+  "out": 82
+ },
+ "73330": {
+  "team": "50074",
+  "n": "Besnik Hasi",
+  "id": "it:Besnik Hasi",
+  "no": 15,
+  "pos": "MIDFIELDER",
+  "x": 110,
+  "y": 521,
+  "out": 78
+ },
+ "73366": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 98,
+  "y": 647
+ },
+ "73811": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 109,
+  "y": 675
+ },
+ "73812": {
+  "team": "50123",
+  "n": "Valeri Karpin",
+  "id": "it:Valerij Karpin",
+  "no": 8,
+  "pos": "MIDFIELDER",
+  "x": 158,
+  "y": 594,
+  "yc": 41
+ }
+}
