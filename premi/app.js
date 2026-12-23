@@ -162,19 +162,25 @@ const livello = p => { const s = el('span', 'liv', p.imp + ' · ' + p.pt[4] + '/
 const chiFatto = v => [v.au, v.ed].filter((x, i, a) => x && x !== v.t && a.indexOf(x) === i).join(' · ');
 const anni = p => p.d + '–' + (p.f || 'oggi');
 
+// tutta la carta si apre, non solo il titolo; link e pulsanti interni restano indipendenti
+function apribile(c, h) {
+  c.classList.add('apre');
+  c.addEventListener('click', e => { if (!e.target.closest('a,button') && !String(getSelection())) vai(h); });
+  return c;
+}
 function cartaVincitore(v) {
   const c = el('div', 'card'); c.style.setProperty('--c', COLORE(v.p.lv));
   c.append(titolo(v));
   const s = chiFatto(v); if (s) c.append(el('div', 's', s));
   if (v.n) c.append(el('div', 'm', v.n));
   c.append(nomePremio(v.p), el('div', 'm', [v.cat, v.y, v.amb].join(' · ')));
-  return c;
+  return apribile(c, v.o ? 'opera/' + v.o.id : 'premio/' + v.p.id);
 }
 function cartaPremio(p) {
   const c = el('div', 'card'); c.style.setProperty('--c', COLORE(p.lv));
   c.append(btn('t', p.n, () => vai('premio/' + p.id)), el('div', 'm', [p.pa, anni(p), num(p.k) + (p.k === 1 ? ' vincitore' : ' vincitori')].join(' · ')), el('div', 's', p.nota));
   const t = el('div', 'tags'); t.append(livello(p)); for (const a of p.amb) t.append(el('span', 'g', a)); c.append(t);
-  return c;
+  return apribile(c, 'premio/' + p.id);
 }
 function classifica(ok) {
   const m = new Map();
@@ -187,7 +193,7 @@ function cartaOpera(x, i) {
   d.append(btn('t', x.o.t, () => vai('opera/' + x.o.id)), el('div', 'm', 'Peso ' + x.peso + ' · ' + x.pr + (x.pr === 1 ? ' premio' : ' premi diversi') + ' · ' + x.n + (x.n === 1 ? ' vittoria' : ' vittorie')));
   d.append(el('div', 's', pr.slice(0, 4).map(p => p.n).join(', ') + (pr.length > 4 ? ' e altri ' + (pr.length - 4) : '')), el('div', 'm', x.o.amb));
   c.style.flexDirection = 'row'; c.append(el('div', 'pos', i + 1), d);
-  return c;
+  return apribile(c, 'opera/' + x.o.id);
 }
 
 function elenco() {
