@@ -5,7 +5,7 @@
 <script src="../nav.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Il database di Stefano: film, serie, libri, giochi, musica e podcast</title>
+<title>Il database di Stefano: film, serie, libri, giochi, musica, podcast, canali e newsletter</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1c;--pan:#0d1532;--line:rgba(127,209,255,.18);--tx:#e9f2ff;--mut:#8fa8cc;--acc:#7fd1ff;--gold:#f2c230;--lato:clamp(14px,3vw,40px)}
@@ -97,7 +97,8 @@ function guasto(dove, e) {
 const prova = (dove, fn) => { try { return fn(); } catch (e) { guasto(dove, e); return null; } };
 addEventListener('error', e => { if (e.message) guasto('pagina', e.error || e.message); });
 const CORTI = 10, PASSO = 40, PAGINA = 120;
-const CERCA = { film: 'Cerca titolo o regista', serie: 'Cerca serie o autore', libri: 'Cerca titolo o autore', giochi: 'Cerca gioco o autore', videogiochi: 'Cerca titolo o studio', musica: 'Cerca album, artista o playlist', podcast: 'Cerca podcast o produzione' };
+const CERCA = { film: 'Cerca titolo o regista', serie: 'Cerca serie o autore', libri: 'Cerca titolo o autore', giochi: 'Cerca gioco o autore', videogiochi: 'Cerca titolo o studio', musica: 'Cerca album, artista o playlist', podcast: 'Cerca podcast o produzione',
+  persone: 'Cerca un nome', youtube: 'Cerca un canale', substack: 'Cerca una pubblicazione', newsletter: 'Cerca newsletter o editore' };
 const ORDINI = {
   d: ['Più recenti', (a, b) => (b.d || '').localeCompare(a.d || '') || (b.n || 0) - (a.n || 0) || (+b.y || 0) - (+a.y || 0)],
   y: ['Anno di uscita', (a, b) => (+b.y || 0) - (+a.y || 0)],
@@ -105,7 +106,7 @@ const ORDINI = {
 };
 let cur, sel, limite, cerca, mostra;
 for (const s of DATA.sezioni) for (const v of s.voci) if (v.y) v.dec = [+v.y < 1950 ? 'Prima del 1950' : 'Anni ' + (v.y - v.y % 10)];
-$('#sotto').textContent = 'Film, serie, libri, giochi, musica e podcast. Aggiornato al ' + DATA.agg + '.';
+$('#sotto').textContent = 'Film, serie, libri, giochi, musica, podcast, canali e newsletter. Aggiornato al ' + DATA.agg + '.';
 
 function azzera() { sel = Object.fromEntries(cur.filtri.map(f => [f.k, new Set()])); limite = {}; cerca = {}; mostra = PAGINA; $('#q').value = ''; }
 function apri(id) {
@@ -152,7 +153,7 @@ function gruppo(f) { // nello stesso gruppo basta un filtro, tra gruppi diversi 
     const max = f.ordine || k === 'dec' || trovati.length <= CORTI + 2 ? Infinity : limite[k] || CORTI;
     for (const x of [...valori.childNodes]) if (x !== campo) x.remove(); // il campo resta dov'è, col cursore
     for (const x of trovati.filter((x, i) => i < max || sel[k].has(x))) {
-      const b = el('button', 'chip' + (k === 'l' || k === 'st' ? ' lista' : '')); b.type = 'button'; b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
+      const b = el('button', 'chip' + (k === 'l' || k === 'st' || (k === 'a' && cur.id === 'newsletter') ? ' lista' : '')); b.type = 'button'; b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
       metti(b, x, el('small', '', (c.get(x) || 0).toLocaleString('it')));
       b.addEventListener('click', () => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); cerca[k] = ''; mostra = PAGINA; disegna(k + x); });
       metti(valori, b);

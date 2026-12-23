@@ -1,6 +1,6 @@
 # Serie A calcio
 
-`aggiorna.py` è quello che gira ogni lunedì: riscarica da ESPN la stagione in corso, la ricalcola e la sostituisce
+`aggiorna.py` è quello che gira ogni martedì: riscarica da ESPN la stagione in corso, la ricalcola e la sostituisce
 in `serie-a-calcio-archivio/index.html` (più i blocchi `carriere/NN.js` dei giocatori della stagione).
 
 Costruzione completa dell'archivio (una volta sola, cache in `~/dl/sa`):

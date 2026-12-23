@@ -2,8 +2,8 @@ name: Aggiorna archivi
 
 on:
   schedule:
-    # lunedì alle 4:30 UTC = 5:30 in Italia d'inverno, 6:30 d'estate
-    - cron: '30 4 * * 1'
+    # martedì alle 4:30 UTC = 5:30 in Italia d'inverno, 6:30 d'estate
+    - cron: '30 4 * * 2'
   workflow_dispatch:
     inputs:
       archivi:

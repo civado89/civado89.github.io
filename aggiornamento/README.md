@@ -1,6 +1,6 @@
 # Aggiornamento automatico degli archivi
 
-Il workflow `.github/workflows/aggiorna.yml` gira **il lunedì alle 5:30** (ora italiana d'inverno, 6:30 d'estate)
+Il workflow `.github/workflows/aggiorna.yml` gira **il martedì alle 5:30** (ora italiana d'inverno, 6:30 d'estate)
 e si può lanciare a mano da *Actions → Aggiorna archivi → Run workflow*, scegliendo anche solo alcuni archivi.
 
 Per ogni archivio riscarica **solo la stagione in corso** (quelle segnate come `live` nella pagina più quella che,
@@ -26,6 +26,10 @@ e poi `python aggiornamento/aggiorna.py nba` (i download vanno in `~/dl`, o nell
 Cibo e Luoghi e Tifoserie di sinistra (`index.html` + `assets/data.js`) e le mette in `cibo-e-luoghi/` e
 `tifoserie-di-sinistra/`. Il sito mostra quindi i dati dell'ultima volta che le copie sono state ripubblicate su Muse.
 Se Muse cambia indirizzo dei link, vanno aggiornati in `PROGETTI` dentro lo script.
+
+**Database di Stefano** (`database/`) non passa da questo workflow: i dati partono dal suo computer. Si rigenera nel giro
+settimanale del martedì sera con `database/costruisci.py`, e `database/controlla.py` confronta il risultato con la versione
+sul sito prima di pubblicarla. Dal database privato escono solo le sezioni e i campi elencati in `costruisci.py`.
 
 ## Ruoli dei giocatori
 
