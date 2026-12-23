@@ -315,6 +315,6 @@ const CRITERIO = `
 <li><b>Giochi da tavolo.</b> Origins Awards 2019–21, Mensa Select 2020, Gioco dell’Anno 2000–12 (premio fermo). La categoria «imprezowa» della Gra Roku 2025 non è riportata. boardgameoftheyear.org per il 2026 vota fino ad aprile 2027.</li>
 <li><b>Fumetti.</b> Eisner 1990 (non assegnati), Harvey 2017, Prix Saint-Michel 1987–2000, Micheluzzi 1999 e 2021, Lulu dopo il 2007, Prix Uderzo 2008–20, Japan Cartoonists Association 2006–07, Media Arts Festival 2016, Troféu HQ Mix 2024–25 parziale. Angoulême 2026 è stato annullato: ci sono solo i premi assegnati comunque. Il Grand prix de l’Imaginaire copre solo gli anni in cui aveva una categoria per il fumetto con l’albo disponibile, 2010–14.</li>
 <li><b>Premi noti ma senza un albo utilizzabile</b>, quindi esclusi: Ledger Award, Premio de la Crítica (Dolmen), Web Cartoonists’ Choice, Cybils, SFERA, Inkpot, Golden Comic Awards di Taiwan, Prêmio Ludopedia, premi Tezuka e Akatsuka per esordienti.</li>
-<li><b>Controlli.</b> I giochi dell’anno dei premi principali sono stati confrontati con una seconda pagina; il resto è stato verificato a campione. Su oltre ventimila righe qualche errore di trascrizione resta.</li>
+<li><b>Controlli.</b> I vincitori principali di 64 premi, tra i più importanti, sono stati confrontati con le pagine di Wikipedia in altre lingue; il resto è stato verificato a campione. Su oltre ventimila righe qualche errore di trascrizione resta.</li>
 </ul>`;
 apri();
