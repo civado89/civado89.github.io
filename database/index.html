@@ -29,8 +29,11 @@ main{padding:14px var(--lato) 40px}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 input[type=search],select{font:inherit;font-size:16px;color:var(--tx);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 input[type=search]{flex:1;min-width:200px}
-.fg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.fg>b{font-size:12px;color:var(--mut);width:84px;flex:none}
+.fg{display:flex;gap:6px;align-items:flex-start;margin:10px 0}
+.fg>b{font-size:12px;color:var(--mut);width:128px;flex:none;padding-top:5px}
+.valori{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.fg input[type=search]{flex:none;width:190px;min-width:0;font-size:12px;padding:4px 10px;border-radius:14px}
+.niente{font-size:12px;color:var(--mut)}
 .chip{font-weight:600;font-size:12px;color:#cfe6ff;background:rgba(127,209,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px 10px}
 .chip small{color:var(--mut);margin-left:4px}
 .chip[aria-pressed="true"]{background:var(--acc);color:#03122e;border-color:var(--acc)}
@@ -54,7 +57,10 @@ input[type=search]{flex:1;min-width:200px}
 @media (max-width:560px){
   #apriFiltri{display:block;width:100%;font-weight:700;color:#cfe6ff;background:rgba(127,209,255,.08);border:1px solid var(--line);border-radius:8px;padding:9px}
   #filtri:not(.aperti){display:none}
-  .fg>b{width:100%}
+  .fg{flex-wrap:wrap}
+  .fg>b{width:100%;padding-top:0}
+  .valori{flex-basis:100%}
+  .fg input[type=search]{width:100%;font-size:16px;padding:6px 12px}
   .chip{padding:6px 11px}
   #barra{flex-wrap:wrap}
   #tabs{flex-basis:100%}
@@ -78,20 +84,20 @@ input[type=search]{flex:1;min-width:200px}
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const CORTI = 10, PAGINA = 120;
-const CERCA = { film: 'Cerca titolo o regista', serie: 'Cerca una serie', libri: 'Cerca titolo o autore', giochi: 'Cerca un gioco', videogiochi: 'Cerca titolo o studio', musica: 'Cerca album, artista o playlist', podcast: 'Cerca podcast o produzione' };
+const CORTI = 10, PASSO = 40, PAGINA = 120;
+const CERCA = { film: 'Cerca titolo o regista', serie: 'Cerca serie o autore', libri: 'Cerca titolo o autore', giochi: 'Cerca gioco o autore', videogiochi: 'Cerca titolo o studio', musica: 'Cerca album, artista o playlist', podcast: 'Cerca podcast o produzione' };
 const ORDINI = {
   d: ['Più recenti', (a, b) => (b.d || '').localeCompare(a.d || '') || (b.n || 0) - (a.n || 0) || (+b.y || 0) - (+a.y || 0)],
   y: ['Anno di uscita', (a, b) => (+b.y || 0) - (+a.y || 0)],
   t: ['Titolo A-Z', (a, b) => a.t.localeCompare(b.t, 'it')]
 };
-const GRUPPI = ['l', 'e', 'g', 'g2'];
-let cur, sel, aperti, mostra;
+let cur, sel, limite, cerca, mostra;
+for (const s of DATA.sezioni) for (const v of s.voci) if (v.y) v.dec = [+v.y < 1950 ? 'Prima del 1950' : 'Anni ' + (v.y - v.y % 10)];
 $('#sotto').textContent = 'Film, serie, libri, giochi, musica e podcast. Aggiornato al ' + DATA.agg + '.';
 
-function azzera() { sel = { l: new Set(), e: new Set(), g: new Set(), g2: new Set() }; mostra = PAGINA; $('#q').value = ''; }
+function azzera() { sel = Object.fromEntries(cur.filtri.map(f => [f.k, new Set()])); limite = {}; cerca = {}; mostra = PAGINA; $('#q').value = ''; }
 function apri(id) {
-  cur = DATA.sezioni.find(s => s.id === id) || DATA.sezioni[0]; aperti = new Set(); azzera();
+  cur = DATA.sezioni.find(s => s.id === id) || DATA.sezioni[0]; azzera();
   $('#nota').textContent = cur.nota; $('#q').placeholder = CERCA[cur.id];
   const o = $('#ord'); o.replaceChildren();
   for (const k in ORDINI) if (k === 't' || (k === 'd' && cur.voci.some(v => v.d || v.n)) || (k === 'y' && cur.voci.some(v => v.y))) o.append(new Option(ORDINI[k][0], k));
@@ -107,41 +113,52 @@ function tabs() {
     if (s === cur) n.scrollLeft = b.offsetLeft - n.offsetLeft - 40;
   }
 }
+const semplice = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function passa(v, salta) {
-  for (const k of GRUPPI) if (k !== salta && sel[k].size && ![...sel[k]].some(x => (v[k] || []).includes(x))) return false;
-  const q = $('#q').value.trim().toLowerCase();
+  for (const k in sel) if (k !== salta && sel[k].size && ![...sel[k]].some(x => (v[k] || []).includes(x))) return false;
+  const q = semplice($('#q').value.trim());
   if (!q) return true;
-  const h = (v.t + ' ' + (v.s || '')).toLowerCase();
+  const h = v.h || (v.h = semplice([v.t, v.s, ...(v.a || [])].join(' ')));
   return q.split(/\s+/).every(w => h.includes(w));
 }
-function gruppo(nome, k, ordine) { // nello stesso gruppo basta un filtro, tra gruppi diversi servono tutti
-  if (!nome) return null;
-  const tot = new Map(), c = new Map();
-  for (const v of cur.voci) { const ok = passa(v, k); for (const x of v[k] || []) { tot.set(x, (tot.get(x) || 0) + 1); if (ok) c.set(x, (c.get(x) || 0) + 1); } }
-  let nomi = ordine ? ordine.filter(x => tot.has(x)) : [...tot.keys()].sort((a, b) => tot.get(b) - tot.get(a) || a.localeCompare(b, 'it'));
-  if (nomi.length < 2) return null;
-  const d = el('div', 'fg'); d.append(el('b', '', nome));
-  const tutti = ordine || aperti.has(k) || nomi.length <= CORTI + 2;
-  const n = nomi.length;
-  if (!tutti) nomi = nomi.filter((x, i) => i < CORTI || sel[k].has(x));
-  for (const x of nomi) {
-    const b = el('button', 'chip' + (k === 'l' ? ' lista' : '')); b.type = 'button'; b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
-    b.append(x, el('small', '', (c.get(x) || 0).toLocaleString('it')));
-    b.addEventListener('click', () => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); mostra = PAGINA; disegna(k + x); });
-    d.append(b);
+function gruppo(f) { // nello stesso gruppo basta un filtro, tra gruppi diversi servono tutti
+  const k = f.k, tot = new Map(), c = new Map();
+  for (const v of cur.voci) if (v[k]) { const ok = passa(v, k); for (const x of v[k]) { tot.set(x, (tot.get(x) || 0) + 1); if (ok) c.set(x, (c.get(x) || 0) + 1); } }
+  if (tot.size < 2) return null;
+  const quanti = f.autore ? c : tot, n = x => quanti.get(x) || 0; // gli autori sono tanti: prima quelli che restano con gli altri filtri
+  const nomi = f.ordine ? f.ordine.filter(x => tot.has(x)) : k === 'dec' ? [...tot.keys()].sort((a, b) => a.startsWith('Prima') - b.startsWith('Prima') || b.localeCompare(a))
+    : [...tot.keys()].filter(x => n(x) || sel[k].has(x)).sort((a, b) => n(b) - n(a) || a.localeCompare(b, 'it'));
+  const d = el('div', 'fg'), valori = el('div', 'valori'); d.append(el('b', '', f.nome), valori);
+  let campo;
+  if (f.autore && tot.size > CORTI * 3) {
+    campo = el('input'); campo.type = 'search'; campo.value = cerca[k] || ''; campo.placeholder = campo.ariaLabel = 'Cerca ' + f.nome.toLowerCase(); campo.dataset.k = 'cerca' + k;
+    campo.addEventListener('input', () => { cerca[k] = campo.value; delete limite[k]; riempi(); });
   }
-  if (!ordine && n > CORTI + 2) {
-    const b = el('button', 'piu', tutti ? 'Mostra meno' : 'Mostra tutti (' + n + ')'); b.type = 'button'; b.dataset.k = 'piu' + k;
-    b.addEventListener('click', () => { aperti.has(k) ? aperti.delete(k) : aperti.add(k); disegna('piu' + k); }); d.append(b);
-  }
+  const riempi = () => {
+    const q = semplice(cerca[k] || '').split(/\s+/).filter(Boolean);
+    const trovati = q.length ? nomi.filter(x => sel[k].has(x) || q.every(w => semplice(x).includes(w))) : nomi;
+    const max = f.ordine || k === 'dec' || trovati.length <= CORTI + 2 ? Infinity : limite[k] || CORTI;
+    while (valori.lastChild && valori.lastChild !== campo) valori.lastChild.remove(); // il campo resta dov'è, col cursore
+    for (const x of trovati.filter((x, i) => i < max || sel[k].has(x))) {
+      const b = el('button', 'chip' + (k === 'l' || k === 'st' ? ' lista' : '')); b.type = 'button'; b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
+      b.append(x, el('small', '', (c.get(x) || 0).toLocaleString('it')));
+      b.addEventListener('click', () => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); cerca[k] = ''; mostra = PAGINA; disegna(k + x); });
+      valori.append(b);
+    }
+    if (!trovati.length) valori.append(el('span', 'niente', 'Nessun nome trovato.'));
+    const piu = (testo, m) => { const b = el('button', 'piu', testo); b.type = 'button'; b.dataset.k = 'piu' + k; b.addEventListener('click', () => { limite[k] = m; disegna('piu' + k); }); valori.append(b); };
+    if (trovati.length > max) piu(trovati.length <= PASSO + CORTI ? 'Mostra tutti (' + trovati.length + ')' : 'Mostra altri (' + (trovati.length - max).toLocaleString('it') + ')', max + PASSO);
+    else if (max > CORTI && max < Infinity) piu('Mostra meno', CORTI);
+  };
+  if (campo) valori.append(campo);
+  riempi();
   return d;
 }
 function disegna(fuoco) {
-  const f = $('#filtri'); f.replaceChildren();
-  for (const g of [gruppo('Lista', 'l', cur.liste), gruppo(cur.eNome, 'e'), gruppo(cur.tagNome, 'g'), gruppo(cur.tag2Nome, 'g2')]) if (g) f.append(g);
+  const f = $('#filtri'); f.replaceChildren(...cur.filtri.map(gruppo).filter(Boolean));
   if (fuoco) { const b = [...f.querySelectorAll('button')].find(x => x.dataset.k === fuoco); if (b) b.focus({ preventScroll: true }); }
-  $('#pulisci').hidden = !$('#q').value && !GRUPPI.some(k => sel[k].size);
-  const attivi = GRUPPI.reduce((n, k) => n + sel[k].size, 0), aperto = f.classList.contains('aperti');
+  $('#pulisci').hidden = !$('#q').value && !Object.values(sel).some(x => x.size);
+  const attivi = Object.values(sel).reduce((n, x) => n + x.size, 0), aperto = f.classList.contains('aperti');
   $('#apriFiltri').textContent = (aperto ? 'Chiudi filtri' : 'Filtri') + (attivi ? ' · ' + attivi : '');
   $('#apriFiltri').setAttribute('aria-expanded', aperto);
   elenco();
@@ -154,12 +171,13 @@ function elenco() {
     const c = el('div', 'card'), a = el(v.u ? 'a' : 'div', 't', v.t);
     if (v.u) { a.href = v.u; a.target = '_blank'; a.rel = 'noopener'; }
     c.append(a);
-    if (v.s) c.append(el('div', 's', v.s));
-    const m = [v.y, v.d && (v.dl ? v.dl + ' ' : '') + v.d.split('-').reverse().join('/')].filter(Boolean);
+    const s = [(v.a || []).filter(x => x !== v.t && !(v.s || '').includes(x)).join(', '), v.s].filter(Boolean);
+    if (s.length) c.append(el('div', 's', s.join(' · ')));
+    const m = [v.y, (v.p || []).join(', '), v.d && (v.dl ? v.dl + ' ' : '') + v.d.split('-').reverse().join('/')].filter(Boolean);
     if (m.length) c.append(el('div', 'm', m.join(' · ')));
     const t = el('div', 'tags');
-    for (const x of v.l || []) t.append(el('span', 'l', x));
-    for (const x of [...(v.g || []), ...(v.g2 || [])]) t.append(el('span', '', x));
+    for (const x of [...(v.st || []), ...(v.l || [])]) t.append(el('span', 'l', x));
+    for (const x of [...(v.n2 || []), ...(v.g || []), ...(v.g2 || [])]) t.append(el('span', '', x));
     if (t.childNodes.length) c.append(t);
     L.append(c);
   }
