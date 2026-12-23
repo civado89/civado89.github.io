@@ -7,7 +7,8 @@ Uso: python3 costruisci.py database.html spotify.json esclusi.txt
 - spotify.json: la libreria Spotify, lista di [uri senza "spotify:", titolo, sottotitolo] in ordine di libreria.
 - esclusi.txt: titoli da lasciare fuori dal sito, uno per riga. Nemmeno questo va nel repo.
 
-Prima, se ci sono film o serie nuovi: python3 wikidata.py database.html, che completa registi e ideatori in wikidata.json.
+L'esportazione di WeTrakr non contiene registi e ideatori. Se ci sono film o serie nuovi: python3 wikidata.py database.html,
+poi questo script, poi node wetrakr.js, che legge le schede sul sito per i titoli ancora incompleti, poi di nuovo questo script.
 
 Campi di ogni voce: t titolo, st stato, l liste, a autori, p paesi, g generi, g2 altro filtro, n2 giocatori,
 s sottotitolo, y anno, d data, dl significato della data, n ordine, u link.
@@ -18,6 +19,8 @@ Il sito è pubblico: escono solo le sezioni elencate in SEZIONI, il resto del da
 import json
 import re
 import sys
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 SEZIONI = ['film', 'serie', 'libri', 'giochi', 'videogiochi']  # più musica e podcast, da Spotify
@@ -33,7 +36,10 @@ NOTE = {
 PAESI = {'AF': 'Afghanistan', 'BA': 'Bosnia ed Erzegovina', 'CL': 'Cile', 'DZ': 'Algeria', 'EE': 'Estonia', 'HR': 'Croazia',
          'IS': 'Islanda', 'JO': 'Giordania', 'LB': 'Libano', 'LU': 'Lussemburgo', 'LV': 'Lettonia', 'MA': 'Marocco',
          'MK': 'Macedonia del Nord', 'PH': 'Filippine', 'PS': 'Palestina', 'QA': 'Qatar', 'RS': 'Serbia', 'SG': 'Singapore',
-         'SI': 'Slovenia', 'TH': 'Thailandia', 'VE': 'Venezuela', 'ZA': 'Sudafrica'}
+         'SI': 'Slovenia', 'TH': 'Thailandia', 'VE': 'Venezuela', 'ZA': 'Sudafrica',
+         'AR': 'Argentina', 'AT': 'Austria', 'AU': 'Australia', 'BE': 'Belgio', 'BR': 'Brasile', 'CA': 'Canada', 'CH': 'Svizzera',
+         'DE': 'Germania', 'ES': 'Spagna', 'FI': 'Finlandia', 'FR': 'Francia', 'GB': 'Regno Unito', 'IL': 'Israele', 'IT': 'Italia',
+         'JP': 'Giappone', 'KR': 'Corea del Sud', 'NZ': 'Nuova Zelanda', 'PL': 'Polonia', 'TR': 'Turchia', 'US': "Stati Uniti d'America"}
 CAMPI = ('t', 'st', 'l', 'a', 'p', 'g', 'g2', 'n2', 's', 'y', 'd', 'dl', 'n', 'u')
 STATI = {  # prime voci della "Lista" del database: dicono a che punto è la voce, non da quale lista viene
     'film': ['Visti', 'Rivisti', 'Da vedere'],
@@ -87,6 +93,13 @@ GENERI = [(re.compile(r, re.I), nome) for r, nome in (
     (r'^TV$', 'Film TV'),
     (r'talk show|reality|game show', 'Talk e reality'),
 )]
+GENERI_WETRAKR = {  # le schede sul sito sono in inglese
+    'Action': 'Azione', 'Adventure': 'Avventura', 'Animation': 'Animazione', 'Anime': 'Anime', 'Comedy': 'Commedia',
+    'Crime': 'Poliziesco e noir', 'Documentary': 'Documentario', 'Drama': 'Drammatico', 'Family': 'Per famiglie',
+    'Fantasy': 'Fantasy', 'History': 'Storico', 'Horror': 'Horror', 'Kids': 'Per famiglie', 'Music': 'Musicale',
+    'Mystery': 'Giallo e mistero', 'Politics': 'Politico', 'Reality': 'Talk e reality', 'Romance': 'Sentimentale', 'Science Fiction': 'Fantascienza',
+    'Soap': 'Soap opera', 'Talk': 'Talk e reality', 'Thriller': 'Thriller', 'TV Movie': 'Film TV', 'War': 'Guerra', 'Western': 'Western',
+}
 GENERI_IGNORATI = {'buddy film', 'con flashback', 'collettivo', 'indipendente', 'muto', "cinema d'essai", 'film-chiavistello', 'slice of life',
                    'sul salvatore bianco', 'serie antologica', 'genere di fumetto'}
 NOMI = {  # etichette di Goodreads, BoardGameGeek e GameTrack
@@ -135,6 +148,14 @@ def generi(etichette):
     return unici(fuori)
 
 
+def generi_wetrakr(etichette):
+    singole = [x for e in etichette for x in e.replace('Sci-Fi', 'Science Fiction').split(' & ')]
+    for x in singole:
+        if x not in GENERI_WETRAKR:
+            print('genere di WeTrakr senza corrispondenza:', x)
+    return unici(GENERI_WETRAKR[x] for x in singole if x in GENERI_WETRAKR)
+
+
 def nome_cognome(autore):
     """Goodreads scrive 'Moore, Alan'."""
     cognome, virgola, nome = autore.partition(', ')
@@ -146,22 +167,42 @@ def leggi_database(percorso):
     return json.JSONDecoder().raw_decode(testo[testo.index('const DATA=') + 11:])[0]
 
 
+def unisci_varianti(voci):
+    """'Bong Joon-ho' e 'Bong Joon Ho' sono la stessa persona: vale la grafia più usata."""
+    grafie = {}
+    chiave = lambda n: re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', n).lower()) or n
+    for v in voci:
+        for n in v.get('a', []):
+            grafie.setdefault(chiave(n), Counter())[n] += 1
+    for v in voci:
+        if v.get('a'):
+            v['a'] = unici(grafie[chiave(n)].most_common(1)[0][0] for n in v['a'])
+
+
 def dal_database(dati):
     tutte = {s['id']: s for s in dati['sezioni']}
-    wikidata = json.loads(Path(__file__).with_name('wikidata.json').read_text(encoding='utf-8'))
+    wikidata, wetrakr = (json.loads(Path(__file__).with_name(n).read_text(encoding='utf-8')) if Path(__file__).with_name(n).exists() else {}
+                         for n in ('wikidata.json', 'wetrakr.json'))
     for nome in SEZIONI:
         s = tutte[nome]
         stati, nomi, voci = STATI.get(nome, []), NOMI.get(nome, {}), []
         for v in s['voci']:
+            if v['t'].startswith('(id tmdb:'):
+                continue  # doppioni senza titolo: lo stesso codice c'è anche col nome giusto
             v = dict(v, l=[x for x in v['l'] if not LISTE_PRIVATE.search(x)])
             v['st'] = [x for x in v['l'] if x in stati]
             v['l'] = [x for x in v['l'] if x not in stati]
             if nome in ('film', 'serie'):
-                codice = re.search(r'/title/(tt\d+)', v.get('u') or '')
-                extra = wikidata.get(codice[1], {}) if codice else {}
-                v['a'] = (v['s'].split(', ') if nome == 'film' and v['s'] else []) or extra.get('a', [])
-                v['p'] = unici(PAESI.get(x, x) for x in v.get('g2') or extra.get('p', []))
-                v['g'], v['g2'] = generi(v.get('g') or []), []
+                codice = re.search(r'(tt\d+)|themoviedb\.org/((?:movie|tv)/\d+)', v.get('u') or '')
+                codice = codice and (codice[1] or codice[2])
+                extra, sito = wikidata.get(codice, {}), wetrakr.get(codice, {})
+                v['t'] = sito.get('t') or v['t']  # qualche serie arriva col solo codice
+                if nome == 'film':
+                    v['a'] = (v['s'].split(', ') if v['s'] else []) or extra.get('a') or sito.get('a')
+                else:  # l'ideatore di WeTrakr, poi Wikidata, poi il regista se è uno solo o quasi
+                    v['a'] = sito.get('a') or extra.get('a') or (sito.get('r') if len(sito.get('r') or []) <= 3 else [])
+                v['p'] = unici(PAESI.get(x, x) for x in v.get('g2') or extra.get('p') or sito.get('p') or [])
+                v['g'], v['g2'] = generi(v.get('g') or []) or generi_wetrakr(sito.get('g') or []), []
                 if nome == 'film':
                     v['s'] = ''  # il regista si mostra dal campo autori
             else:
@@ -181,6 +222,7 @@ def dal_database(dati):
             if nome in ('film', 'videogiochi') or v.get('dl') == 'in lista':
                 v['d'] = v['dl'] = ''
             voci.append(pulisci(v))
+        unisci_varianti(voci)
         liste = [x for x in s['liste'] if not LISTE_PRIVATE.search(x)]
         yield sezione(nome, s['nome'], s['icona'], NOTE[nome], voci,
                       {'st': stati, 'l': [x for x in liste if x not in stati], **(ORDINE if nome == 'giochi' else {})})
