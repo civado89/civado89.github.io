@@ -1,9 +1,19 @@
 'use strict';
 const $ = s => document.querySelector(s);
+// aggiunge nodi e testi con appendChild: in Safari un'estensione può intercettare append() e romperlo quando riceve testo
+const metti = (p, ...x) => { for (const y of x) p.appendChild(y instanceof Node ? y : document.createTextNode(y)); };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const num = n => n.toLocaleString('it', { useGrouping: 'always' });
 const semplice = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const btn = (cls, txt, fn) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; };
+// un errore non deve lasciare la pagina vuota e muta: si vede, e il resto va avanti
+function guasto(dove, e) {
+  const g = $('#guasto'); g.hidden = false;
+  g.textContent = 'Qualcosa non ha funzionato (' + dove + '): ' + (e && e.message || e) + (e && e.line ? ', riga ' + e.line : '') + '. ' + navigator.userAgent;
+  console.error(dove, e);
+}
+const prova = (dove, fn) => { try { return fn(); } catch (e) { guasto(dove, e); return null; } };
+addEventListener('error', e => { if (e.message) guasto('pagina', e.error || e.message); });
 const CORTI = 12, PASSO = 40, PAGINA = 120;
 
 const AMBITI = ['Giochi da tavolo e di ruolo', 'Videogiochi', 'Fumetti'];
@@ -98,10 +108,10 @@ function gruppo(k, ris) { // nello stesso gruppo basta un filtro, tra gruppi div
   else if (f.premi) nomi.sort((a, b) => ordinePremi.get(a) - ordinePremi.get(b));
   else if (!f.ordine) nomi.sort((a, b) => n(b) - n(a) || a.localeCompare(b, 'it'));
   if (ris.tot[k].size < 2) return null;
-  const d = el('div', 'fg'), valori = el('div', 'valori'); d.append(el('b', '', f.nome), valori);
+  const d = el('div', 'fg'), valori = el('div', 'valori'); metti(d, el('b', '', f.nome), valori);
   let campo;
   if (f.cerca && nomi.length > CORTI + 2) {
-    campo = el('input'); campo.type = 'search'; campo.value = cercaIn[k] || ''; campo.placeholder = campo.ariaLabel = 'Cerca ' + f.nome.toLowerCase();
+    campo = el('input'); campo.type = 'search'; campo.value = cercaIn[k] || ''; campo.placeholder = 'Cerca ' + f.nome.toLowerCase(); campo.setAttribute('aria-label', campo.placeholder);
     campo.addEventListener('input', () => { cercaIn[k] = campo.value; delete limite[k]; riempi(); });
   }
   const scegli = (x, fuoco) => { sel[k].has(x) ? sel[k].delete(x) : sel[k].add(x); cercaIn[k] = ''; mostra = PAGINA; disegna(fuoco); };
@@ -109,35 +119,35 @@ function gruppo(k, ris) { // nello stesso gruppo basta un filtro, tra gruppi div
     const q = semplice(cercaIn[k] || '').split(/\s+/).filter(Boolean);
     const trovati = q.length ? nomi.filter(x => sel[k].has(x) || q.every(w => semplice(String(x)).includes(w))) : nomi;
     const max = f.ordine || k === 'dec' || trovati.length <= CORTI + 2 ? Infinity : limite[k] || CORTI;
-    while (valori.lastChild && valori.lastChild !== campo) valori.lastChild.remove(); // il campo resta dov'è, col cursore
+    for (const x of [...valori.childNodes]) if (x !== campo) x.remove(); // il campo resta dov'è, col cursore
     if (k === 'y' && sel.y.size === 1) { // un anno solo: ◀ ▶ passano al vicino
       const [y] = sel.y, i = nomi.indexOf(y);
       for (const [seg, j, nome] of [['◀', i + 1, 'Anno precedente'], ['▶', i - 1, 'Anno successivo']]) {
         const b = btn('freccia', seg, () => { sel.y.clear(); sel.y.add(nomi[j]); mostra = PAGINA; disegna('fr' + seg); });
-        b.ariaLabel = nome; b.dataset.k = 'fr' + seg; b.disabled = nomi[j] == null; valori.append(b);
+        b.setAttribute('aria-label', nome); b.dataset.k = 'fr' + seg; b.disabled = nomi[j] == null; metti(valori, b);
       }
     }
     trovati.forEach((x, i) => {
       if (i >= max && !sel[k].has(x)) return;
       const b = btn('chip' + (f.oro ? ' lista' : ''), null, () => scegli(x, k + x)); b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
-      if (k === 'imp' || f.premi) { const p = el('i'); p.style.background = COLORE(f.premi ? livelloDi.get(x) : LIVELLI.indexOf(x)); b.append(p); }
-      b.append(String(x), el('small', '', num(n(x)))); valori.append(b);
+      if (k === 'imp' || f.premi) { const p = el('i'); p.style.background = COLORE(f.premi ? livelloDi.get(x) : LIVELLI.indexOf(x)); metti(b, p); }
+      metti(b, String(x), el('small', '', num(n(x)))); metti(valori, b);
     });
-    if (!trovati.length) valori.append(el('span', 'niente', 'Nessun nome trovato.'));
-    const piu = (t, m) => { const b = btn('piu', t, () => { limite[k] = m; disegna('piu' + k); }); b.dataset.k = 'piu' + k; valori.append(b); };
+    if (!trovati.length) metti(valori, el('span', 'niente', 'Nessun nome trovato.'));
+    const piu = (t, m) => { const b = btn('piu', t, () => { limite[k] = m; disegna('piu' + k); }); b.dataset.k = 'piu' + k; metti(valori, b); };
     if (trovati.length > max) piu(trovati.length <= PASSO + CORTI ? 'Mostra tutti (' + trovati.length + ')' : 'Mostra altri (' + num(trovati.length - max) + ')', max + PASSO);
     else if (max > CORTI && max < Infinity) piu('Mostra meno', CORTI);
   };
-  if (campo) valori.append(campo);
+  if (campo) metti(valori, campo);
   riempi();
   return d;
 }
 const ordinePremi = new Map(premi.map(p => [p.n, p.i])), livelloDi = new Map(premi.map(p => [p.n, p.lv]));
 
 function categorie() {
-  const d = el('div', 'fg'), valori = el('div', 'valori'); d.append(el('b', '', 'Categorie'), valori);
+  const d = el('div', 'fg'), valori = el('div', 'valori'); metti(d, el('b', '', 'Categorie'), valori);
   for (const [v, t] of [[true, 'Solo la principale'], [false, 'Tutte le categorie']]) {
-    const b = btn('chip lista', t, () => { solo[vista] = v; mostra = PAGINA; disegna('cat' + v); }); b.dataset.k = 'cat' + v; b.setAttribute('aria-pressed', solo[vista] === v); valori.append(b);
+    const b = btn('chip lista', t, () => { solo[vista] = v; mostra = PAGINA; disegna('cat' + v); }); b.dataset.k = 'cat' + v; b.setAttribute('aria-pressed', solo[vista] === v); metti(valori, b);
   }
   return d;
 }
@@ -145,13 +155,13 @@ function categorie() {
 let ultimo;
 function disegna(fuoco) {
   const f = $('#filtri'), ris = ultimo = calcola();
-  f.replaceChildren(...[cur.principale == null ? null : categorie(), ...cur.filtri.map(k => gruppo(k, ris))].filter(Boolean));
+  f.replaceChildren(...[cur.principale == null ? null : categorie(), ...cur.filtri.map(k => prova('filtro ' + F[k].nome, () => gruppo(k, ris)))].filter(Boolean));
   if (fuoco) { const b = [...f.querySelectorAll('button')].find(x => x.dataset.k === fuoco); if (b) b.focus({ preventScroll: true }); }
   const n = attivi().reduce((n, k) => n + sel[k].size, 0) + (solo[vista] !== !!cur.principale), aperto = f.classList.contains('aperti');
   $('#pulisci').hidden = !n && !$('#q').value;
   $('#apriFiltri').textContent = (aperto ? 'Chiudi filtri' : 'Filtri') + (n ? ' · ' + n : '');
   $('#apriFiltri').setAttribute('aria-expanded', aperto);
-  elenco();
+  prova('elenco', elenco);
 }
 
 const wiki = l => { const i = l.indexOf(':'); return 'https://' + l.slice(0, i) + '.wikipedia.org/wiki/' + encodeURIComponent(l.slice(i + 1).replace(/ /g, '_')).replace(/%2F/g, '/'); };
@@ -170,16 +180,16 @@ function apribile(c, h) {
 }
 function cartaVincitore(v) {
   const c = el('div', 'card'); c.style.setProperty('--c', COLORE(v.p.lv));
-  c.append(titolo(v));
-  const s = chiFatto(v); if (s) c.append(el('div', 's', s));
-  if (v.n) c.append(el('div', 'm', v.n));
-  c.append(nomePremio(v.p), el('div', 'm', [v.cat, v.y, v.amb].join(' · ')));
+  metti(c, titolo(v));
+  const s = chiFatto(v); if (s) metti(c, el('div', 's', s));
+  if (v.n) metti(c, el('div', 'm', v.n));
+  metti(c, nomePremio(v.p), el('div', 'm', [v.cat, v.y, v.amb].join(' · ')));
   return apribile(c, v.o ? 'opera/' + v.o.id : 'premio/' + v.p.id);
 }
 function cartaPremio(p) {
   const c = el('div', 'card'); c.style.setProperty('--c', COLORE(p.lv));
-  c.append(btn('t', p.n, () => vai('premio/' + p.id)), el('div', 'm', [p.pa, anni(p), num(p.k) + (p.k === 1 ? ' vincitore' : ' vincitori')].join(' · ')), el('div', 's', p.nota));
-  const t = el('div', 'tags'); t.append(livello(p)); for (const a of p.amb) t.append(el('span', 'g', a)); c.append(t);
+  metti(c, btn('t', p.n, () => vai('premio/' + p.id)), el('div', 'm', [p.pa, anni(p), num(p.k) + (p.k === 1 ? ' vincitore' : ' vincitori')].join(' · ')), el('div', 's', p.nota));
+  const t = el('div', 'tags'); metti(t, livello(p)); for (const a of p.amb) metti(t, el('span', 'g', a)); metti(c, t);
   return apribile(c, 'premio/' + p.id);
 }
 function classifica(ok) {
@@ -190,9 +200,9 @@ function classifica(ok) {
 }
 function cartaOpera(x, i) {
   const c = el('div', 'card riga'), d = el('div'), pr = [...x.premi].sort((a, b) => a.i - b.i);
-  d.append(btn('t', x.o.t, () => vai('opera/' + x.o.id)), el('div', 'm', 'Peso ' + x.peso + ' · ' + x.pr + (x.pr === 1 ? ' premio' : ' premi diversi') + ' · ' + x.n + (x.n === 1 ? ' vittoria' : ' vittorie')));
-  d.append(el('div', 's', pr.slice(0, 4).map(p => p.n).join(', ') + (pr.length > 4 ? ' e altri ' + (pr.length - 4) : '')), el('div', 'm', x.o.amb));
-  c.style.flexDirection = 'row'; c.append(el('div', 'pos', i + 1), d);
+  metti(d, btn('t', x.o.t, () => vai('opera/' + x.o.id)), el('div', 'm', 'Peso ' + x.peso + ' · ' + x.pr + (x.pr === 1 ? ' premio' : ' premi diversi') + ' · ' + x.n + (x.n === 1 ? ' vittoria' : ' vittorie')));
+  metti(d, el('div', 's', pr.slice(0, 4).map(p => p.n).join(', ') + (pr.length > 4 ? ' e altri ' + (pr.length - 4) : '')), el('div', 'm', x.o.amb));
+  c.style.flexDirection = 'row'; metti(c, el('div', 'pos', i + 1), d);
   return apribile(c, 'opera/' + x.o.id);
 }
 
@@ -201,28 +211,28 @@ function elenco() {
   let r = ultimo.ok;
   if (vista === 'opere') {
     r = classifica(r).sort((a, b) => ord(a, b) || a.o.t.localeCompare(b.o.t, 'it'));
-    conta.append(num(r.length) + ' opere con almeno due vittorie in archivio');
-    r.slice(0, mostra).forEach((x, i) => L.append(cartaOpera(x, i)));
+    metti(conta, num(r.length) + ' opere con almeno due vittorie in archivio');
+    r.slice(0, mostra).forEach((x, i) => metti(L, cartaOpera(x, i)));
   } else if (vista === 'premi') {
     r = [...r].sort(ord);
-    conta.append(r.length + ' premi' + (r.length < premi.length ? ' su ' + premi.length : ''));
+    metti(conta, r.length + ' premi' + (r.length < premi.length ? ' su ' + premi.length : ''));
     let g;
-    for (const p of r) { if (o === 'i' && p.lv !== g) { g = p.lv; const h = el('h2', '', 'Importanza ' + p.imp.toLowerCase()); h.style.color = COLORE(g); h.append(el('small', '', r.filter(x => x.lv === g).length + ' premi')); L.append(h); } L.append(cartaPremio(p)); }
+    for (const p of r) { if (o === 'i' && p.lv !== g) { g = p.lv; const h = el('h2', '', 'Importanza ' + p.imp.toLowerCase()); h.style.color = COLORE(g); metti(h, el('small', '', r.filter(x => x.lv === g).length + ' premi')); metti(L, h); } metti(L, cartaPremio(p)); }
   } else {
     r = [...r].sort(ord);
-    conta.append(num(r.length) + (r.length === 1 ? ' vincitore' : ' vincitori') + (solo[vista] ? ' nella categoria principale' : ''));
-    if (ultimo.nascosti) conta.append(' ', btn('piu', 'Mostra anche ' + num(ultimo.nascosti) + ' nelle altre categorie', () => { solo[vista] = false; disegna(); }));
+    metti(conta, num(r.length) + (r.length === 1 ? ' vincitore' : ' vincitori') + (solo[vista] ? ' nella categoria principale' : ''));
+    if (ultimo.nascosti) metti(conta, ' ', btn('piu', 'Mostra anche ' + num(ultimo.nascosti) + ' nelle altre categorie', () => { solo[vista] = false; disegna(); }));
     const n = new Map(); if (o === 'y' || o === 'v') for (const v of r) n.set(v.y, (n.get(v.y) || 0) + 1);
     let g;
-    for (const v of r.slice(0, mostra)) { if (n.size && v.y !== g) { g = v.y; const h = el('h2', '', g); h.append(el('small', '', num(n.get(g)))); L.append(h); } L.append(cartaVincitore(v)); }
+    for (const v of r.slice(0, mostra)) { if (n.size && v.y !== g) { g = v.y; const h = el('h2', '', g); metti(h, el('small', '', num(n.get(g)))); metti(L, h); } metti(L, cartaVincitore(v)); }
   }
-  if (!r.length) L.append(el('div', 'vuoto', 'Nessun risultato con questi filtri.'));
+  if (!r.length) metti(L, el('div', 'vuoto', 'Nessun risultato con questi filtri.'));
   $('#altri').hidden = vista === 'premi' || r.length <= mostra;
 }
 
 // ---- schede
-const riga = (...celle) => { const tr = el('tr'); for (const [cls, x] of celle) { const td = el('td', cls); td.append(...[].concat(x).filter(y => y != null && y !== '')); tr.append(td); } return tr; };
-function tabella(testa, righe) { const w = el('div', 'tw'), t = el('table'), h = el('tr'); for (const x of testa) h.append(el('th', '', x)); const b = el('tbody'); b.append(...righe); const th = el('thead'); th.append(h); t.append(th, b); w.append(t); return w; }
+const riga = (...celle) => { const tr = el('tr'); for (const [cls, x] of celle) { const td = el('td', cls); metti(td, ...[].concat(x).filter(y => y != null && y !== '')); metti(tr, td); } return tr; };
+function tabella(testa, righe) { const w = el('div', 'tw'), t = el('table'), h = el('tr'); for (const x of testa) metti(h, el('th', '', x)); const b = el('tbody'); metti(b, ...righe); const th = el('thead'); metti(th, h); metti(t, th, b); metti(w, t); return w; }
 const punti = p => {
   const [d, w, g, r] = p.pt;
   return tabella(['Voce', 'Punti', 'Perché'], [
@@ -237,35 +247,35 @@ const RIF = ['Locale o di nicchia', 'Conosciuto, ma laterale', 'Riferimento di u
 
 function schedaPremio(p) {
   const S = $('#scheda'), v = vincitori.filter(x => x.p === p), main = v.filter(x => x.m), tutte = { on: !main.length };
-  const d = el('div', 'dati'); d.append(livello(p), el('span', '', p.pa), el('span', '', anni(p)), el('span', '', p.amb.join(', ')));
-  const link = el('p', 'dati'); link.append('Fonti:');
-  if (p.u) link.append(fuori('', 'sito ufficiale', p.u));
-  for (const w of p.w) link.append(fuori('', 'Wikipedia (' + w.slice(0, w.indexOf(':')) + '), ' + w.slice(w.indexOf(':') + 1), wiki(w)));
+  const d = el('div', 'dati'); metti(d, livello(p), el('span', '', p.pa), el('span', '', anni(p)), el('span', '', p.amb.join(', ')));
+  const link = el('p', 'dati'); metti(link, 'Fonti:');
+  if (p.u) metti(link, fuori('', 'sito ufficiale', p.u));
+  for (const w of p.w) metti(link, fuori('', 'Wikipedia (' + w.slice(0, w.indexOf(':')) + '), ' + w.slice(w.indexOf(':') + 1), wiki(w)));
   const albo = el('div');
   const disegnaAlbo = () => {
     const r = (tutte.on ? v : main).slice().sort(perAnno); let y;
     const h = el('h3', '', tutte.on ? 'Tutti i vincitori' : 'Albo d’oro, categoria principale'), righe = r.map(x => { const a = x.y === y ? '' : y = x.y, s = [chiFatto(x), x.n].filter(Boolean).join(' · '); return riga(['a', String(a)], ['', [titolo(x), s && el('small', '', s)]], ['', x.cat]); });
-    const c = el('p'); if (main.length && main.length < v.length) c.append(btn('oro', tutte.on ? 'Solo la categoria principale' : 'Mostra tutte le categorie (' + num(v.length) + ' vincitori)', () => { tutte.on = !tutte.on; disegnaAlbo(); }));
+    const c = el('p'); if (main.length && main.length < v.length) metti(c, btn('oro', tutte.on ? 'Solo la categoria principale' : 'Mostra tutte le categorie (' + num(v.length) + ' vincitori)', () => { tutte.on = !tutte.on; disegnaAlbo(); }));
     const nota = main.length ? null : el('p', 'nota', 'Questo premio non ha una categoria principale: sono tutte alla pari.');
     albo.replaceChildren(...[h, nota, c, tabella(['Anno', 'Vincitore', 'Categoria'], righe)].filter(Boolean));
   };
   disegnaAlbo();
   S.replaceChildren(el('h2', '', p.n), d, el('p', '', p.nota), link, btn('oro', 'Filtra i vincitori di questo premio', () => { azzera(); sel.pre.add(p.n); vai('vincitori'); }), el('h3', '', 'Perché questa importanza'), punti(p), albo);
-  if (p.y[2] < p.y[1] - p.y[0] + 1) albo.append(el('p', 'nota', 'In archivio ' + p.y[2] + ' edizioni tra il ' + p.y[0] + ' e il ' + p.y[1] + ': negli altri anni il premio non è stato assegnato o la fonte non riporta i vincitori.'));
+  if (p.y[2] < p.y[1] - p.y[0] + 1) metti(albo, el('p', 'nota', 'In archivio ' + p.y[2] + ' edizioni tra il ' + p.y[0] + ' e il ' + p.y[1] + ': negli altri anni il premio non è stato assegnato o la fonte non riporta i vincitori.'));
 }
 function schedaOpera(o) {
   const S = $('#scheda'), r = o.r.slice().sort((a, b) => a.p.i - b.p.i || a.y - b.y || b.m - a.m), pr = new Set(r.map(v => v.p)), l = r.find(v => v.l && v.l.startsWith('it:')) || r.find(v => v.l);
   const au = [...new Set(r.map(v => v.au).filter(Boolean))].sort((a, b) => r.filter(v => v.au === b).length - r.filter(v => v.au === a).length)[0];
   const altri = [...new Set(r.map(v => v.t))].filter(t => semplice(t) !== semplice(o.t));
-  const d = el('div', 'dati'); d.append(el('span', '', o.amb), au ? el('span', '', au) : '', el('span', '', pr.size + (pr.size === 1 ? ' premio' : ' premi diversi') + ', ' + r.length + ' vittorie')); if (l) d.append(fuori('', 'Wikipedia', wiki(l.l)));
+  const d = el('div', 'dati'); metti(d, el('span', '', o.amb), au ? el('span', '', au) : '', el('span', '', pr.size + (pr.size === 1 ? ' premio' : ' premi diversi') + ', ' + r.length + ' vittorie')); if (l) metti(d, fuori('', 'Wikipedia', wiki(l.l)));
   S.replaceChildren(el('h2', '', o.t), d);
-  if (altri.length) S.append(el('p', 'nota', 'Nelle fonti anche come: ' + altri.slice(0, 8).join('; ') + (altri.length > 8 ? ' e altri' : '') + '.'));
-  let u; S.append(tabella(['Anno', 'Premio', 'Categoria'], r.map(v => { const x = v.p === u ? '' : nomePremio(u = v.p); return riga(['a', String(v.y)], ['', x], ['', [v.cat, v.n && el('small', '', v.n)]]); })));
+  if (altri.length) metti(S, el('p', 'nota', 'Nelle fonti anche come: ' + altri.slice(0, 8).join('; ') + (altri.length > 8 ? ' e altri' : '') + '.'));
+  let u; metti(S, tabella(['Anno', 'Premio', 'Categoria'], r.map(v => { const x = v.p === u ? '' : nomePremio(u = v.p); return riga(['a', String(v.y)], ['', x], ['', [v.cat, v.n && el('small', '', v.n)]]); })));
 }
 function schedaCriterio() {
   const S = $('#scheda'), T = document.createElement('template'), cont = LIVELLI.map((_, i) => premi.filter(p => p.lv === i).length);
   T.innerHTML = CRITERIO; S.replaceChildren(T.content);
-  S.querySelector('#livelli').append(tabella(['Livello', 'Punti', 'Premi', 'Esempi'], LIVELLI.map((x, i) => { const b = el('b', '', x); b.style.color = COLORE(i); return riga(['', b], ['p', ['12–15', '8–11', '5–7', '0–4'][i]], ['', String(cont[i])], ['', AMBITI.flatMap(a => premi.filter(p => p.lv === i && p.amb.includes(a)).slice(0, 2)).filter((p, j, r) => r.indexOf(p) === j).map(p => p.n).join(', ')]); })));
+  metti(S.querySelector('#livelli'), tabella(['Livello', 'Punti', 'Premi', 'Esempi'], LIVELLI.map((x, i) => { const b = el('b', '', x); b.style.color = COLORE(i); return riga(['', b], ['p', ['12–15', '8–11', '5–7', '0–4'][i]], ['', String(cont[i])], ['', AMBITI.flatMap(a => premi.filter(p => p.lv === i && p.amb.includes(a)).slice(0, 2)).filter((p, j, r) => r.indexOf(p) === j).map(p => p.n).join(', ')]); })));
 }
 
 // ---- navigazione: #vincitori, #opere, #premi, #criterio, #premio/<id>, #opera/<id>
