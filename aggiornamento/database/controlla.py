@@ -4,7 +4,7 @@
 Uso: python3 controlla.py [versione], di solito origin/main (il valore predefinito).
 
 Esce con errore, e allora NON si pubblica, se cambia l'elenco delle sezioni, se compare un campo inatteso, un indirizzo email
-o una lista privata, o se una sezione perde più di un decimo delle voci: di solito vuol dire che una fonte è stata letta a metà.
+o una lista privata, o se una sezione perde più di un decimo delle voci o dei voti: di solito vuol dire che una fonte è stata letta a metà.
 Stampa sempre voci e liste nuove, da leggere prima di pubblicare.
 """
 import json
@@ -46,8 +46,11 @@ def main():
         n, m, chiave = len(vecchia['voci']), len(s['voci']), lambda v: (v['t'], v.get('u'))
         if m < n * 0.9 - 1:
             errori.append(f'{ident}: da {n} a {m} voci')
+        votate, prima_votate = (sum('v' in v for v in x['voci']) for x in (s, vecchia))
+        if votate < prima_votate * 0.9 - 1:
+            errori.append(f'{ident}: da {prima_votate} a {votate} voti')
         gia, adesso = {chiave(v) for v in vecchia['voci']}, {chiave(v) for v in s['voci']}
-        print(f'{ident}: da {n} a {m} voci, {len(adesso - gia)} nuove, {len(gia - adesso)} tolte')
+        print(f'{ident}: da {n} a {m} voci, {len(adesso - gia)} nuove, {len(gia - adesso)} tolte' + (f', {votate} con voto' if votate else ''))
         if n:
             print(''.join(f'  + {t}\n' for t, _ in sorted(adesso - gia, key=str)), end='')
             for x in sorted(liste(s) - liste(vecchia)):

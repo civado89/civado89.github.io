@@ -9,6 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1c;--pan:#0d1532;--line:rgba(127,209,255,.18);--tx:#e9f2ff;--mut:#8fa8cc;--acc:#7fd1ff;--gold:#f2c230;--lato:clamp(14px,3vw,40px)}
+html{background:#070b1c;color-scheme:dark}
 body{background:radial-gradient(ellipse at 50% -10%,#16296a 0%,#070b1c 55%) 0 0/100% 900px no-repeat;color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -27,7 +28,7 @@ header p{color:var(--mut);font-size:13px;margin-top:2px}
 main{padding:14px var(--lato) 40px}
 .nota{color:var(--mut);font-size:13px;margin-bottom:12px}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-input[type=search],select{font:inherit;font-size:16px;color:var(--tx);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=search]{font:inherit;font-size:16px;color:var(--tx);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 input[type=search]{flex:1;min-width:200px}
 .fg{display:flex;gap:6px;align-items:flex-start;margin:10px 0}
 .fg>b{font-size:12px;color:var(--mut);width:128px;flex:none;padding-top:5px}
@@ -40,13 +41,26 @@ input[type=search]{flex:1;min-width:200px}
 .chip.lista[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1a04}
 .chip[aria-pressed="true"] small{color:inherit}
 .piu{font-weight:600;font-size:12px;color:var(--acc);background:none;border:0;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
-#conta{color:var(--mut);font-size:13px;margin:12px 0 10px}
+#testa{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:14px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+#conta{color:var(--mut);font-size:13px}
+#ordina{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#ordina>b{font-size:13px}
+#ordina>b::before{content:'⇅';color:var(--gold);margin-right:6px}
+.versi{display:flex;border:1px solid rgba(233,242,255,.45);border-radius:8px;overflow:hidden}
+.versi button{font-weight:600;font-size:13px;color:var(--tx);background:var(--pan);border:0;padding:7px 12px}
+.versi button+button{border-left:1px solid rgba(233,242,255,.45)}
+.versi button[aria-pressed="true"]{background:var(--tx);color:#0d1532}
+.versi button:focus-visible{outline-offset:-3px}
+.versi small{font-size:11px;font-weight:600;margin-left:6px;opacity:.8}
+#avviso{color:var(--mut);font-size:12px;margin:-4px 0 10px}
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:10px}
 .card{background:linear-gradient(180deg,rgba(127,209,255,.08),rgba(127,209,255,.02));border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .card .t{color:var(--tx);font-weight:700;text-decoration:none}
 .card a.t:hover{color:var(--acc)}
 .card .s{color:#bcd3ee;font-size:13px}
 .card .m{color:var(--mut);font-size:12px}
+.card .v{color:var(--mut);font-size:12px}
+.card .v b{color:var(--tx);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
 .tags span{font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;background:rgba(127,209,255,.12);color:#bfe6ff}
 .tags span.l{background:rgba(242,194,48,.18);color:#ffe08a}
@@ -65,6 +79,9 @@ input[type=search]{flex:1;min-width:200px}
   .chip{padding:6px 11px}
   #barra{flex-wrap:wrap}
   #tabs{flex-basis:100%}
+  #ordina,.versi{width:100%}
+  .versi button{flex:1;padding:9px 6px}
+  .versi small{display:block;margin:0}
 }
 </style>
 </head>
@@ -75,10 +92,11 @@ input[type=search]{flex:1;min-width:200px}
 <div id="guasto" role="alert" hidden></div>
 <main>
   <p class="nota" id="nota"></p>
-  <div class="ctrl"><input type="search" id="q" aria-label="Cerca"><select id="ord" aria-label="Ordina"></select></div>
+  <div class="ctrl"><input type="search" id="q" aria-label="Cerca"></div>
   <button id="apriFiltri" type="button" aria-expanded="false" aria-controls="filtri">Filtri</button>
   <div id="filtri"></div>
-  <p id="conta" aria-live="polite"></p>
+  <div id="testa"><p id="conta" aria-live="polite"></p><div id="ordina" role="group" aria-labelledby="ordinaPer"><b id="ordinaPer">Ordina per</b><div class="versi"></div></div></div>
+  <p id="avviso" hidden></p>
   <div id="lista"></div>
   <button id="altri" type="button" hidden>Mostra altri</button>
 </main>
@@ -99,12 +117,18 @@ addEventListener('error', e => { if (e.message) guasto('pagina', e.error || e.me
 const CORTI = 10, PASSO = 40, PAGINA = 120;
 const CERCA = { film: 'Cerca titolo o regista', serie: 'Cerca serie o autore', libri: 'Cerca titolo o autore', giochi: 'Cerca gioco o autore', videogiochi: 'Cerca titolo o studio', musica: 'Cerca album, artista o playlist', podcast: 'Cerca podcast o produzione',
   persone: 'Cerca un nome', youtube: 'Cerca un canale', substack: 'Cerca una pubblicazione', newsletter: 'Cerca newsletter o editore' };
+// voto pubblico di ogni sezione: chi lo dà, come si scrive, da quale campo si ordina
+const VOTI = { film: 'Rotten Tomatoes', serie: 'Rotten Tomatoes', libri: 'Goodreads', giochi: 'BoardGameGeek', videogiochi: 'OpenCritic' };
+const scritto = v => VOTI[cur.id] === 'Rotten Tomatoes' ? v.v + '%' : cur.id === 'libri' ? v.v.toFixed(2).replace('.', ',') + ' su 5' : cur.id === 'giochi' ? v.v.toFixed(1).replace('.', ',') + ' su 10' : v.v + ' su 100';
+// k campo, nome, come si dice nei due versi (prima quello che si apre), confronto; chi non ha il campo va sempre in fondo
+const titolo = (a, b) => a.t.localeCompare(b.t, 'it');
 const ORDINI = {
-  d: ['Più recenti', (a, b) => (b.d || '').localeCompare(a.d || '') || (b.n || 0) - (a.n || 0) || (+b.y || 0) - (+a.y || 0)],
-  y: ['Anno di uscita', (a, b) => (+b.y || 0) - (+a.y || 0)],
-  t: ['Titolo A-Z', (a, b) => a.t.localeCompare(b.t, 'it')]
+  t: { nome: () => 'Titolo', versi: ['A-Z', 'Z-A'], c: titolo },
+  y: { nome: () => 'Anno di uscita', versi: ['dal più recente', 'dal più vecchio'], c: (a, b) => b.y - a.y, senza: 'anno' },
+  v: { nome: () => VOTI[cur.id], versi: ['dal più alto', 'dal più basso'], c: (a, b) => b.v - a.v || (b.vn || 0) - (a.vn || 0), senza: 'voto' },
+  n: { nome: () => 'Aggiunta', versi: ['dalla più recente', 'dalla più vecchia'], c: (a, b) => (b.n || 0) - (a.n || 0) } // solo Spotify, che non dà anno né voto
 };
-let cur, sel, limite, cerca, mostra;
+let cur, sel, limite, cerca, mostra, ordine, verso;
 for (const s of DATA.sezioni) for (const v of s.voci) if (v.y) v.dec = [+v.y < 1950 ? 'Prima del 1950' : 'Anni ' + (v.y - v.y % 10)];
 $('#sotto').textContent = 'Film, serie, libri, giochi, musica, podcast, canali e newsletter. Aggiornato al ' + DATA.agg + '.';
 
@@ -112,8 +136,7 @@ function azzera() { sel = Object.fromEntries(cur.filtri.map(f => [f.k, new Set()
 function apri(id) {
   cur = DATA.sezioni.find(s => s.id === id) || DATA.sezioni[0]; azzera();
   $('#nota').textContent = cur.nota; $('#q').placeholder = CERCA[cur.id];
-  const o = $('#ord'); o.replaceChildren();
-  for (const k in ORDINI) if (k === 't' || (k === 'd' && cur.voci.some(v => v.d || v.n)) || (k === 'y' && cur.voci.some(v => v.y))) metti(o, new Option(ORDINI[k][0], k));
+  ordine = ['y', 'n'].find(k => cur.voci.some(v => v[k])) || 't'; verso = 0;
   tabs(); disegna();
 }
 function tabs() {
@@ -176,8 +199,25 @@ function disegna(fuoco) {
   $('#apriFiltri').setAttribute('aria-expanded', aperto);
   prova('elenco', elenco);
 }
+function ordini() { // un bottone per ordine; premere quello attivo inverte il verso
+  const n = $('.versi'); n.replaceChildren();
+  const quali = Object.keys(ORDINI).filter(k => k === 't' || cur.voci.some(v => v[k]));
+  $('#ordina').hidden = quali.length < 2;
+  for (const k of quali) {
+    const o = ORDINI[k], attivo = k === ordine, b = el('button', '', o.nome()); b.type = 'button'; b.setAttribute('aria-pressed', attivo);
+    metti(b, el('small', '', (attivo && verso ? '↑ ' : '↓ ') + o.versi[attivo ? verso : 0]));
+    b.title = attivo ? 'Premi per invertire: ' + o.versi[1 - verso] : 'Ordina per ' + o.nome();
+    b.addEventListener('click', () => { verso = attivo ? 1 - verso : 0; ordine = k; mostra = PAGINA; elenco(); n.children[quali.indexOf(k)].focus({ preventScroll: true }); });
+    metti(n, b);
+  }
+}
 function elenco() {
-  const L = $('#lista'), r = cur.voci.filter(v => passa(v)).sort(ORDINI[$('#ord').value][1]);
+  ordini();
+  const o = ORDINI[ordine], manca = v => o.senza && v[ordine] == null ? 1 : 0;
+  const L = $('#lista'), r = cur.voci.filter(v => passa(v)).sort((a, b) => manca(a) - manca(b) || (manca(a) ? 0 : verso ? o.c(b, a) : o.c(a, b)) || titolo(a, b));
+  const senza = r.filter(manca).length;
+  $('#avviso').hidden = !senza;
+  $('#avviso').textContent = senza.toLocaleString('it') + (senza === 1 ? ' voce senza ' : ' voci senza ') + (ordine === 'v' ? 'voto su ' + o.nome() : 'anno') + ', in fondo all\'elenco.';
   $('#conta').textContent = r.length === cur.voci.length ? r.length.toLocaleString('it') + ' voci' : r.length.toLocaleString('it') + ' voci su ' + cur.voci.length.toLocaleString('it');
   L.replaceChildren();
   for (const v of r.slice(0, mostra)) {
@@ -188,6 +228,13 @@ function elenco() {
     if (s.length) metti(c, el('div', 's', s.join(' · ')));
     const m = [v.y, (v.p || []).join(', '), v.d && (v.dl ? v.dl + ' ' : '') + v.d.split('-').reverse().join('/')].filter(Boolean);
     if (m.length) metti(c, el('div', 'm', m.join(' · ')));
+    if (VOTI[cur.id]) {
+      const d = el('div', 'v'), fonte = VOTI[cur.id];
+      if (v.v != null) metti(d, el('b', '', scritto(v)), ' ' + fonte + (v.vn ? ' (' + v.vn.toLocaleString('it') + (v.vn === 1 ? ' recensione)' : ' recensioni)') : ''));
+      else metti(d, 'Senza voto ' + (v.vp != null ? 'della critica ' : '') + 'su ' + fonte);
+      if (v.vp != null) metti(d, ' · pubblico ' + v.vp + '%');
+      metti(c, d);
+    }
     const t = el('div', 'tags');
     for (const x of [...(v.st || []), ...(v.l || [])]) metti(t, el('span', 'l', x));
     for (const x of [...(v.n2 || []), ...(v.g || []), ...(v.g2 || [])]) metti(t, el('span', '', x));
@@ -199,7 +246,6 @@ function elenco() {
 }
 $('#apriFiltri').addEventListener('click', () => { $('#filtri').classList.toggle('aperti'); disegna(); });
 $('#q').addEventListener('input', () => { mostra = PAGINA; disegna(); });
-$('#ord').addEventListener('change', elenco);
 $('#altri').addEventListener('click', () => { mostra += 240; elenco(); });
 $('#pulisci').addEventListener('click', () => { azzera(); disegna(); });
 addEventListener('popstate', () => { const id = location.hash.slice(1) || DATA.sezioni[0].id; if (id !== cur.id) apri(id); });

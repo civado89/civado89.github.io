@@ -32,6 +32,7 @@ Se Muse cambia indirizzo dei link, vanno aggiornati in `PROGETTI` dentro lo scri
 **Database di Stefano** (`database/`) non passa da questo workflow: i dati partono dal suo computer. Si rigenera nel giro
 settimanale del martedì sera con `database/costruisci.py`, e `database/controlla.py` confronta il risultato con la versione
 sul sito prima di pubblicarla. Dal database privato escono solo le sezioni e i campi elencati in `costruisci.py`.
+I voti sono pubblici, non suoi: Rotten Tomatoes (`wetrakr.js`, poi `rottentomatoes.py`), Goodreads, BoardGameGeek, OpenCritic (`videogiochi.py`).
 
 ## Ruoli dei giocatori
 
