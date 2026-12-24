@@ -44,9 +44,11 @@ TF=[('Premi alla carriera e hall of fame',RX(r"hall of fame|lifetime|career|lebe
  ('Personaggi',RX(r'character|hero|villain|personagem|personaggio|group|team')),('Cinema, TV e altro',RX(r'movie|film|\btv\b|video|animat|anime|merchandise|dvd|toy|action figure|album$.*music|cd')),('Graphic novel e volumi',RX(r'graphic novel|album|book|volume|livro|romanzo grafico|obra|opera|edição especial|comic'))]
 VID=RX(r'video ?game|computer game|board game app|electronic game|^best software$|game app')
 from tl import tipolibro
+from tipicinema import tipocinema,PERSONE
 def tipo(a,r):
     c=r['c']
     if a=='l': return tipolibro(r)
+    if a=='c': return tipocinema(r)
     if r['m']: return 'Miglior gioco' if a!='f' else ('Premi alla carriera e hall of fame' if r['z'] else 'Miglior opera')
     if a=='f' and r['z'] and r['p'] in('ugiancu','papersera','lob','aace','puupaahattu','adamson','stripschap','adhemar'): return 'Premi alla carriera e hall of fame'
     if a=='b' and re.search(r'^Spiele Hit für Familien|Familie$',c): return 'Famiglia'
@@ -78,19 +80,29 @@ def langs(pp):
         n=max(n,s.count('class="interlanguage-link-target"')+1)
     return n
 UFF={'eisner':'https://www.comic-con.org/awards/eisner-awards/','harvey':'https://www.harveyawards.com/','lucca':'https://www.luccacomicsandgames.com/it/awards/','origins':'https://www.originsawards.net/','iga':'https://www.internationalgamersawards.net/','dicetower':'https://dicetower.com/','gda':'https://www.giocodellanno.it/','bos':'https://www.giocodellanno.it/','bgoty':'https://boardgameoftheyear.org/','sdj':'https://www.spiel-des-jahres.de/','gra':'https://planszowagraroku.pl/zwyciezcy/','jda':'https://premiojda.es','dsp':'https://spiel-essen.de/de/programm/dsp/deutscher-spielepreis-historie','bgq':'https://www.boardgamequest.com/board-game-quest-awards/','atta':'https://americantabletopawards.com/','diamant':'https://lediamantdor.com/'}
+for r in R:
+    if VID.search(r['c']) and r['a']=='b': r['a']='v'
 pos=defaultdict(list)
 for r in R: pos[r['p']].append(r)
 P=[]; LV=['Massima','Alta','Media','Minore']
-META=[l for f in('meta.txt','meta_l1.txt','meta_l2.txt') for l in open(QUI+f) if l.strip()]
+META=[l for f in('meta.txt','meta_l1.txt','meta_l2.txt','meta_c.txt') for l in open(QUI+f) if l.strip()]
 for l in META:
     i,nome,paese,dal,al,G,Rf,chi,nota,wk=l.rstrip('\n').split('|'); wk=[w for w in wk.split(';') if w]
     v=pos[i]; dal=int(dal); fine=int(al) if al else ANNO
     gen='List of' in ' '.join(wk) and len(wk)==1
     dur=fine-dal+1; D=3 if dur>=30 else 2 if dur>=15 else 1 if dur>=5 else 0
     n=LINGUE[i] if i in LINGUE else 0 if gen else langs(wk) if wk else 0; Po=3 if n>=15 else 2 if n>=7 else 1 if n>=3 else 0
-    G,Rf=int(G),int(Rf); tot=D+Po+G+2*Rf; lv=0 if tot>=12 else 1 if tot>=8 else 2 if tot>=5 else 3
+    G,Rf=int(G),int(Rf); tot=D+Po+G+2*Rf; lv=3
     ys=sorted({r['y'] for r in v}); 
     P.append(dict(id=i,n=nome,pa=paese,d=dal,f=int(al) if al else 0,lv=lv,cd=0 if G==1 and re.match(r'(La )?(Redazion|Rivista Electronic)',chi) else G,pt=[D,Po,G,Rf,tot],dur=dur,ling=n,chi=chi,nota=nota,w=[re.sub(r'=\d+$','',x) for x in wk],u=UFF.get(i,''),y=[ys[0],ys[-1],len(ys)],k=len(v)))
+# importanza: dentro ogni ambito il 10% dei premi col punteggio più alto è «Massima», il 20% successivo «Alta», il 30% «Media», il resto «Minore»
+# a pari punti passa avanti, nell'ordine: riferimento, chi decide, lingue su Wikipedia, anni di vita
+QUOTE=(.1,.3,.6)
+AMB='bvflc'; NEL=defaultdict(list)
+for p in P: p['am']=AMB.index(Counter(r['a'] for r in pos[p['id']]).most_common(1)[0][0]); NEL[p['am']].append(p) # un premio con più ambiti conta in quello dove ha più vincitori
+for g in NEL.values():
+    g.sort(key=lambda p:(-p['pt'][4],-p['pt'][3],-p['pt'][2],-p['ling'],-p['dur'],p['n']))
+    for i,p in enumerate(g): p['po']=[i+1,len(g)]; p['lv']=sum(i>=round(q*len(g)) for q in QUOTE)
 P.sort(key=lambda p:(p['lv'],-p['pt'][4],-p['dur'],p['n']))
 UFF={k:v for k,v in UFF.items()}; assert not [k for k in UFF if k not in {p['id'] for p in P}],[k for k in UFF if k not in {p['id'] for p in P}]
 print('senza fonte',[p['id'] for p in P if not p['w'] and not p['u']])
@@ -99,6 +111,7 @@ assert len(PI)==len(P),'due premi con la stessa sigla'
 # --- opere: chiave unica fra le lingue
 BL={'Q5','Q1114461','Q15632617','Q95074','Q4167410','Q515','Q2085381','Q1320047','Q210167','Q1137109','Q6881511','Q4830453','Q783794','Q891723','Q41298','Q1004','Q8274','Q4167836','Q13406463','Q196600','Q3658341','Q15773317','Q15773347','Q80447738','Q1569167','Q28020127','Q21191270','Q7725634','Q571','Q11424','Q5398426','Q3297186','Q1616075','Q105420','Q2188189','Q61220733'}
 WD={k:(v[0],set(v[1].split()),v[2],v[3],v[4]) for k,v in json.load(open(QUI+'../wikidata.json')).items() if v[0]}
+WC={k:v for k,v in json.load(open(QUI+'../wikidata_c.json')).items() if v[0]} # cinema: [Q, tipi, inglese, italiano, [], anno di uscita, registi]
 def nz(t):
     t=unicodedata.normalize('NFKD',t.lower().replace('ß','ss').replace('’',"'").replace('ø','o').replace('æ','ae')); t=''.join(c for c in t if not unicodedata.combining(c))
     t=re.sub(r"\s*[,:–-]?\s*\(?\b(vol(ume|\.)?s?|tomes?|t\.|book|band|teil|nn?\.|nº|n°|no\.|issues?|part|libro|#)\s*#?\d[\d\s,\-–&+to/et]*\)?.*$",'',t); t=re.sub(r'#\d.*$','',t); t=t.replace('&',' and ')
@@ -114,12 +127,34 @@ def cogn(au):
 def nl(t): return nz(re.split(r'(?<=\w{4})\s*[:.] ',re.sub(r'\s*\([^)]*\)$','',t))[0])
 def simile(t,w):
     a,b=nz(t),[nz(re.sub(r'\s*\([^)]*\)$','',x)) for x in w if x]; return any(x and (x in a or a in x) for x in b)
+FILM={'Q11424','Q24862','Q202866','Q17517379','Q20650540','Q506240','Q1259759','Q24856','Q5398426','Q21191270','Q7725634_','Q29168811','Q526877','Q581714','Q18011172','Q22808320_','Q226730','Q93204','Q117467246','Q3464665','Q122914758','Q21198342'}
+CN=defaultdict(dict) # titolo -> {Q: anno di uscita}
+def filmq(r):
+    w=WC.get(r['l'] or '')
+    if not w or w[5] and w[5]-r['y']>1 and r['p']!='nfaindia': return None
+    if not set(w[1].split())&FILM and not simile(r['t'],[w[2],w[3],r['l'][3:]]): return None
+    if set(w[1].split())&{'Q5','Q4167410','Q13406463','Q15773347','Q15632617','Q95074'}: return None
+    return w[0]
 for r in R:
-    if VID.search(r['c']) and r['a']=='b': r['a']='v'
+    if r['a']=='c' and not r['z']:
+        q=filmq(r)
+        if q and set(WC[r['l']][1].split())&FILM:
+            w=WC[r['l']]
+            for x in (r['t'],w[2],w[3],re.sub(r'\s*\([^)]*\)$','',r['l'][3:])):
+                if x: CN[nz(x)].setdefault(q,w[5] or r['y'])
+SOLI=defaultdict(set)
+def chiavefilm(r):
+    q=filmq(r)
+    if q and set(WC[r['l']][1].split())&FILM: return 'c'+q
+    for f in forme(r['t']): # niente collegamento, o collegamento alla colonna sonora, al romanzo, al personaggio: si cerca il film per titolo e anno
+        c=[(abs(r['y']-y),q) for q,y in CN.get(nz(f),{}).items() if -1<=r['y']-y<=3]
+        if c: return 'c'+min(c)[1]
+    if q: return 'c'+q
+    n=nz(r['t']); y=min((y for y in SOLI[n] if abs(y-r['y'])<=2),default=r['y'],key=lambda y:abs(y-r['y'])); SOLI[n].add(y); return f'c:{n}|{y}'
 NOQ={'Il merlo amoroso','His Toy, His Dream, His Rest','The Organized War','The Jolly Christmas Postman','The Mule','Weyr Search','Dragonrider','By Any Other Name','The Manamouki','Different Kinds of Darkness','Wayfarers','Apex','Probability Space',"The Queen's Thief series",'Without Way or Track',"Éclats lumineux du disque d'accrétion",'Los galgos verdugos','May in the Valley of the Rainbow','GO'}; NONSIM=[]; qname=defaultdict(Counter); n2q=defaultdict(Counter)
 for r in R:
     r['q']=None
-    if r['z'] or not r['l']: continue
+    if r['z'] or not r['l'] or r['a']=='c': continue
     w=WD.get(r['l'])
     if r['a']=='l':
         if not w or w[1]&BLL and not w[1]&LETT: continue
@@ -141,6 +176,7 @@ K={};KN=defaultdict(Counter);KW={}
 def piu(c): return min(c,key=lambda t:(-c[t],len(t),t))
 def key(r):
     if r['z']: return None
+    if r['a']=='c': return chiavefilm(r)
     if r['q']: return r['a']+r['q']
     if r['a']=='l':
         cg=cogn(r['au'])
@@ -175,11 +211,18 @@ for r in R:
     if r['k'] in UN: r['k']=UN[r['k']]
 lab={}
 for v in WD.values(): lab[v[0]]=v
+labc={v[0]:v for v in WC.values()}
+TI=re.compile(r'(; )?titolo italiano «[^»]*»')
 grp=defaultdict(list)
 for r in R:
     if r['k']: grp[r['k']].append(r)
+def registi(k): return ', '.join(x for x in labc[k[1:]][6].split('|')[:3] if x) if k[1:] in labc else ''
 def nomeop(k,v):
     q=k[1:]; a=k[0]
+    if a=='c':
+        w=labc.get(q); c=Counter(r['t'] for r in v); it=[r for r in v if (r['l'] or '').startswith('it:')]
+        n=w and (w[3] or w[2]) or piu(Counter(r['t'] for r in it) if it else c)
+        n=re.sub(r'\s*\((film|cortometraggio)[^)]*\)$','',n); return [n,registi(k)] if registi(k) else n # titolo e regia
     if q in lab:
         en,it=lab[q][2],lab[q][3]
         c0=piu(Counter(r['t'] for r in v)); tt={nz(x) for r in v for x in forme(r['t'])}
@@ -196,13 +239,21 @@ TIPI=sorted({tipo(r['a'],r) for r in R});
 R.sort(key=lambda r:(-r['y'],P[PI[r['p']]]['lv'],PI[r['p']],-r['m'],r['c'],r['t'],r['au']))
 for r in R:
     ck=(r['p'],r['c'],r['a'],tipo(r['a'],r),r['m'])
-    if ck not in cats: cats[ck]=len(C); C.append([PI[r['p']],r['c'] or 'Premio speciale','bvfl'.index(r['a']),TIPI.index(ck[3]),r['m']])
+    if ck not in cats: cats[ck]=len(C); C.append([PI[r['p']],r['c'] or 'Premio speciale','bvflc'.index(r['a']),TIPI.index(ck[3]),r['m']])
     ko=-1
     if r['k'] and len(grp[r['k']])>1:
         if r['k'] not in ops:
             ops[r['k']]=len(T); T.append(nomeop(r['k'],grp[r['k']]))
         ko=ops[r['k']]
-    row=[cats[ck],r['y'],r['t'],r['au'],r['ed'],r['n'],ko,r['z'],r['l'] or '']
+    if r['a']=='c':
+        r['n']=TI.sub('',r['n'])
+        if ko<0 and r['k'] and r['k'][1:] in labc: # film con una vittoria sola: titolo italiano e regista restano nella riga
+            it=labc[r['k'][1:]][3]
+            if it and nz(it)!=nz(r['t']): r['n']+=('; ' if r['n'] else '')+'titolo italiano «'+it+'»'
+            if not r['au'] and ck[3] not in PERSONE: r['au']=registi(r['k'])
+    l=r['l'] or ''
+    if l[3:]==r['t']: l=l[:3] # «en:» da solo: la pagina ha lo stesso titolo
+    row=[cats[ck],r['y'],r['t'],r['au'],r['ed'],r['n'],ko,r['z'],l]
     while row and row[-1] in('',0) and len(row)>7: row.pop()
     righe.append(row)
 js='// Albo dei premi, generato da aggiornamento/premi/aggiorna.py il '+OGGI.strftime('%d/%m/%Y')+'. P = premi, C = categorie, T = opere con più vittorie, R = vincitori\nconst DATI='+json.dumps(dict(agg=OGGI.isoformat(),P=P,TIPI=TIPI,C=C,T=T,R=righe),ensure_ascii=False,separators=(',',':'))+';\n'

@@ -5,7 +5,7 @@
 <script src="../nav.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Premi giochi, boardgame, fumetti e libri</title>
+<title>Premi giochi, boardgame, fumetti, libri e cinema</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070b1c;--pan:#0d1532;--line:rgba(127,209,255,.18);--tx:#e9f2ff;--mut:#8fa8cc;--acc:#7fd1ff;--gold:#f2c230;--l0:#f2c230;--l1:#7fd1ff;--l2:#b9a5ff;--l3:#8fa8cc;--lato:clamp(14px,3vw,40px)}
@@ -33,6 +33,16 @@ input[type=search]{flex:1;min-width:200px}
 .fg>b{font-size:12px;color:var(--mut);width:128px;flex:none;padding-top:5px}
 .valori{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
 .fg input[type=search]{flex:none;width:190px;min-width:0;font-size:12px;padding:4px 10px;border-radius:14px}
+#ambiti{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.ambito{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:linear-gradient(180deg,rgba(127,209,255,.12),rgba(127,209,255,.03));border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+.ambito i{font-style:normal;font-size:22px;line-height:1.2}
+.ambito span{font-weight:800;font-size:15px;line-height:1.2}
+.ambito small{color:var(--mut);font-size:12px;margin-top:auto}
+.ambito:hover{border-color:var(--acc)}
+.ambito[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#03122e}
+.ambito[aria-pressed="true"] small{color:inherit}
+.scelta{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%}
+.scelta+.niente{flex-basis:100%}
 .niente{font-size:12px;color:var(--mut)}
 .chip{font-weight:600;font-size:12px;color:#cfe6ff;background:rgba(127,209,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px 10px;text-align:left}
 .chip small{color:var(--mut);margin-left:4px}
@@ -85,7 +95,11 @@ td.p{white-space:nowrap;font-weight:700;width:60px}
 td .t{font:inherit;font-weight:700;color:var(--tx);background:none;border:0;padding:0;text-align:left;text-decoration:none}
 td button.t:hover,td a.t:hover{color:var(--acc)}
 td small{display:block;color:var(--mut);font-size:12px}
+@media (max-width:900px){#ambiti{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){
+  #ambiti{gap:6px}
+  .ambito{padding:8px}
+  .ambito span{font-size:13px}
   #apriFiltri{display:block;width:100%;font-weight:700;color:#cfe6ff;background:rgba(127,209,255,.08);border:1px solid var(--line);border-radius:8px;padding:9px}
   #filtri:not(.aperti){display:none}
   .fg{flex-wrap:wrap}
@@ -101,12 +115,13 @@ td small{display:block;color:var(--mut);font-size:12px}
 </head>
 <body>
 <a class="back" href="../?menu">← Tutti i progetti</a>
-<header><h1>Premi giochi, boardgame, fumetti e libri</h1><p id="sotto"></p></header>
+<header><h1>Premi giochi, boardgame, fumetti, libri e cinema</h1><p id="sotto"></p></header>
 <div id="barra"><div id="tabs" role="tablist" aria-label="Viste"></div><button id="pulisci" type="button" hidden>Cancella tutti i filtri</button></div>
 <div id="guasto" role="alert" hidden></div>
 <main>
   <div id="vista">
     <p class="nota" id="nota"></p>
+    <div id="ambiti" role="group" aria-label="Ambito"></div>
     <div class="ctrl"><input type="search" id="q" aria-label="Cerca"><select id="ord" aria-label="Ordina"></select></div>
     <button id="apriFiltri" type="button" aria-expanded="false" aria-controls="filtri">Filtri</button>
     <div id="filtri"></div>

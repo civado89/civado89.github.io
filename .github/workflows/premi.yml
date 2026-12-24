@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add premi/dati.js index.html aggiornamento/premi/wikidata.json aggiornamento/premi/rapporto.md
+          git add premi/dati.js index.html aggiornamento/premi/wikidata.json aggiornamento/premi/wikidata_c.json aggiornamento/premi/rapporto.md
           if git diff --cached --quiet; then
             echo "Nessuna modifica"
           else

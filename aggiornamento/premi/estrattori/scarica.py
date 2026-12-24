@@ -23,15 +23,15 @@ def prendi(url, dest, agente=None):
     for giro in range(6):
         time.sleep(max(0, PAUSA - (time.time() - _ultima)))
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        c = ['curl', '-sL', '-m', '40', '-o', provvisorio, '-w', '%{http_code}'] + (['-A', agente] if agente else []) + [url]
-        codice = subprocess.run(c, capture_output=True, text=True).stdout[-3:]
+        c = ['curl', '-sL', '-m', '40', '-o', provvisorio, '-w', '%{http_code} %header{retry-after}'] + (['-A', agente] if agente else []) + [url]
+        codice, _, attesa = subprocess.run(c, capture_output=True, text=True).stdout.partition(' ')
         _ultima = time.time()
         if codice == '200':
             os.replace(provvisorio, dest)
             return dest
         if codice in ('403', '404', '410'):
             break
-        time.sleep((20 if codice == '429' else 5) * (giro + 1))  # 429 = troppe richieste
+        time.sleep((int(attesa) + 1 if attesa.isdigit() else 5) * (giro + 1))  # 429 = troppe richieste: dice quanto aspettare
     open(dest + '.manca', 'w').write(codice)
     print('NON SCARICATA', codice, url)
     raise FileNotFoundError(url)
