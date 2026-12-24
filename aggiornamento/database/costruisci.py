@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Costruisce database/dati.js, i dati del canale "Il database di Stefano".
 
-Uso: python3 costruisci.py database.html spotify.json esclusi.txt
+Uso: python3 costruisci.py database.html spotify.json esclusi.txt goodreads.json bgg.json
 
 - database.html: il database personale completo, che sta solo sul computer di Stefano e NON va nel repo.
 - spotify.json: la libreria Spotify, lista di [uri senza "spotify:", titolo, sottotitolo] in ordine di libreria.
 - esclusi.txt: titoli da lasciare fuori dal sito, uno per riga, anche nella forma "sezione: titolo". Nemmeno questo va nel repo, e i titoli non si nominano qui.
+- goodreads.json, bgg.json: le esportazioni delle due fonti, da cui si prende solo il voto medio dei lettori e dei giocatori. Non vanno nel repo.
 
 Prima di pubblicare: python3 controlla.py, che confronta il risultato con la versione già sul sito.
 
 L'esportazione di WeTrakr non contiene registi e ideatori. Se ci sono film o serie nuovi: python3 wikidata.py database.html,
 poi questo script, poi node wetrakr.js, che legge le schede sul sito per i titoli ancora incompleti, poi di nuovo questo script.
 
+Voti (mai quelli di Stefano, sempre quelli pubblici): Rotten Tomatoes per film e serie, che wetrakr.js e poi rottentomatoes.py scrivono in voti_rt.json;
+Goodreads e BoardGameGeek dalle esportazioni; OpenCritic per i videogiochi, che videogiochi.py scrive in voti_videogiochi.json.
+Chi non ha voto resta senza: la pagina lo dice.
+
 Campi di ogni voce: t titolo, st stato, l liste, a autori, p paesi, g generi, g2 altro filtro, n2 giocatori,
-s sottotitolo, y anno, d data, dl significato della data, n ordine, u link.
+s sottotitolo, y anno, d data, dl significato della data, n ordine, u link, v voto, vn numero di recensioni, vp voto del pubblico (solo Rotten Tomatoes).
 I filtri di ogni sezione stanno in FILTRI: campo, nome, ordine fisso (o None: dal più frequente), e "autore" se si cerca per nome.
 
 Il sito è pubblico: escono solo le sezioni elencate in SEZIONI, il resto del database non viene mai scritto.
@@ -48,7 +53,7 @@ PAESI = {'AF': 'Afghanistan', 'BA': 'Bosnia ed Erzegovina', 'CL': 'Cile', 'DZ': 
          'AR': 'Argentina', 'AT': 'Austria', 'AU': 'Australia', 'BE': 'Belgio', 'BR': 'Brasile', 'CA': 'Canada', 'CH': 'Svizzera',
          'DE': 'Germania', 'ES': 'Spagna', 'FI': 'Finlandia', 'FR': 'Francia', 'GB': 'Regno Unito', 'IL': 'Israele', 'IT': 'Italia',
          'JP': 'Giappone', 'KR': 'Corea del Sud', 'NZ': 'Nuova Zelanda', 'PL': 'Polonia', 'TR': 'Turchia', 'US': "Stati Uniti d'America"}
-CAMPI = ('t', 'st', 'l', 'a', 'p', 'g', 'g2', 'n2', 's', 'y', 'd', 'dl', 'n', 'u')
+CAMPI = ('t', 'st', 'l', 'a', 'p', 'g', 'g2', 'n2', 's', 'y', 'd', 'dl', 'n', 'u', 'v', 'vn', 'vp')
 STATI = {  # prime voci della "Lista" del database: dicono a che punto è la voce, non da quale lista viene
     'film': ['Visti', 'Rivisti', 'Da vedere'],
     'serie': ['Viste', 'In corso', 'In attesa di nuovi episodi', 'Abbandonate', 'Da vedere'],
@@ -143,7 +148,7 @@ NOMI = {  # etichette di Goodreads, BoardGameGeek e GameTrack
 
 
 def pulisci(voce):
-    return {k: voce[k] for k in CAMPI if voce.get(k)}
+    return {k: voce[k] for k in CAMPI if voce.get(k) or (k in ('v', 'vp') and voce.get(k) == 0)}  # su Rotten Tomatoes lo 0% esiste
 
 
 def unici(valori):
@@ -192,7 +197,26 @@ def unisci_varianti(voci):
             v['a'] = unici(grafie[chiave(n)].most_common(1)[0][0] for n in v['a'])
 
 
-def dal_database(dati):
+def leggi_voti(goodreads, bgg):
+    """Per ogni sezione, codice o titolo -> (voto, recensioni, voto del pubblico). Nelle esportazioni 0 vuol dire che nessuno ha votato."""
+    qui = lambda nome: json.loads(Path(__file__).with_name(nome).read_text(encoding='utf-8'))
+    export = lambda nome: json.loads(Path(nome).read_text(encoding='utf-8'))
+    rt = {k: (x.get('c'), x.get('nc'), x.get('p')) for k, x in qui('voti_rt.json').items()}
+    return {
+        'film': rt, 'serie': rt,
+        'libri': {x['id']: (float(x['media'] or 0) or None,) for x in export(goodreads)['libri']},
+        'giochi': {str(x['id']): (round(x['bgg_rating'] or 0, 1) or None,) for x in export(bgg)['collezione']},
+        'videogiochi': {k: (x.get('c'), x.get('nc')) for k, x in qui('voti_videogiochi.json').items()},
+    }
+
+
+def codice_voto(nome, v):
+    """La chiave con cui la fonte del voto conosce la voce: il codice nel link o, per i videogiochi, il titolo."""
+    m = re.search({'libri': r'/show/(\d+)', 'giochi': r'/boardgame/(\d+)'}.get(nome, r'(tt\d+|(?:movie|tv)/\d+)'), v.get('u') or '')
+    return v['t'] if nome == 'videogiochi' else m and m[1]
+
+
+def dal_database(dati, voti):
     tutte = {s['id']: s for s in dati['sezioni']}
     wikidata, wetrakr = (json.loads(Path(__file__).with_name(n).read_text(encoding='utf-8')) if Path(__file__).with_name(n).exists() else {}
                          for n in ('wikidata.json', 'wetrakr.json'))
@@ -234,6 +258,7 @@ def dal_database(dati):
             # le date di visione dei film e quelle "in lista" sono date di uscita o di importazione, non reali
             if nome in ('film', 'videogiochi') or v.get('dl') == 'in lista':
                 v['d'] = v['dl'] = ''
+            v.update(zip(('v', 'vn', 'vp'), voti[nome].get(codice_voto(nome, v), ())))
             voci.append(pulisci(v))
         unisci_varianti(voci)
         liste = [x for x in s['liste'] if not LISTE_PRIVATE.search(x)]
@@ -317,11 +342,11 @@ def da_spotify(percorso, playlist_salvate):
 
 
 def main():
-    database, spotify, esclusi = sys.argv[1:4]
+    database, spotify, esclusi, goodreads, bgg = sys.argv[1:6]
     dati = leggi_database(database)
     fuori = {r.strip() for r in Path(esclusi).read_text(encoding='utf-8').splitlines() if r.strip()}
     salvate = next(s for s in dati['sezioni'] if s['id'] == 'spotify')['voci']
-    sezioni = list(dal_database(dati)) + da_spotify(spotify, salvate) + list(altre_sezioni(dati))
+    sezioni = list(dal_database(dati, leggi_voti(goodreads, bgg))) + da_spotify(spotify, salvate) + list(altre_sezioni(dati))
     for s in sezioni:
         s['voci'] = [v for v in s['voci'] if v['t'] not in fuori and f'{s["id"]}: {v["t"]}' not in fuori]
     uscita = Path(__file__).resolve().parents[2] / 'database' / 'dati.js'
