@@ -1,0 +1,1366 @@
+oscar|F|en|Academy Award for Best Actor|Migliore attore
+oscar|F|en|Academy Award for Best Actress|Migliore attrice
+oscar|F|en|Academy Award for Best Supporting Actor|Migliore attore non protagonista
+oscar|F|en|Academy Award for Best Supporting Actress|Migliore attrice non protagonista
+oscar|F|en|Academy Award for Best Picture|Miglior film
+oscar|F|en|Academy Award for Best Director|Migliore regia
+oscar|F|en|Academy Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+oscar|F|en|Academy Award for Best Original Screenplay|Migliore sceneggiatura originale
+oscar|F|en|Academy Award for Best International Feature Film|Miglior film straniero|yf=lambda t:anni(t)+1
+oscar|F|en|Academy Award for Best Animated Feature|Miglior film d'animazione
+oscar|F|en|Academy Honorary Award|Oscar onorario
+oscar|F|en|Academy Scientific and Technical Award|Premio tecnico
+oscar|F|en|Academy Award for Technical Achievement|Premio tecnico
+oscar|F|en|Academy Award for Best Visual Effects|Migliori effetti visivi
+oscar|F|en|Academy Award for Best Costume Design|Migliori costumi
+oscar|F|en|Academy Award for Best Documentary Feature Film|Miglior documentario
+oscar|F|en|Academy Award for Best Documentary Short Film|Miglior cortometraggio documentario
+oscar|F|en|Academy Award for Best Live Action Short Film|Miglior cortometraggio di finzione
+oscar|F|en|Academy Award for Best Animated Short Film|Miglior cortometraggio d'animazione
+oscar|F|en|Academy Award for Best Original Score|Migliore colonna sonora
+oscar|F|en|Academy Award for Best Original Song|Migliore canzone
+oscar|F|en|Academy Award for Achievement in Casting|Miglior casting
+oscar|F|en|Academy Award for Best Cinematography|Migliore fotografia
+oscar|F|en|Academy Award for Best Film Editing|Miglior montaggio
+oscar|F|en|Academy Award for Best Makeup and Hairstyling|Miglior trucco e acconciatura
+oscar|F|en|Academy Award for Best Production Design|Migliore scenografia
+oscar|F|en|Academy Award for Best Sound|Miglior sonoro
+oscar|F|en|Academy Award for Best Story|Miglior soggetto
+oscar|F|en|Academy Award for Best Assistant Director|Miglior aiuto regista
+oscar|F|en|Academy Award for Best Dance Direction|Migliore coreografia
+oscar|F|en|Academy Juvenile Award|Oscar giovanile
+bafta|F|en|BAFTA Award for Best Film|Miglior film
+bafta|F|en|BAFTA Award for Outstanding British Film|Miglior film britannico
+bafta|F|en|BAFTA Award for Best Film Not in the English Language|Miglior film straniero
+bafta|F|en|BAFTA Award for Best Documentary|Miglior documentario
+bafta|F|en|BAFTA Award for Best Animated Film|Miglior film d'animazione
+bafta|F|en|BAFTA Award for Best Children's & Family Film|Miglior film per ragazzi
+bafta|F|en|BAFTA Award for Best Short Film|Miglior cortometraggio
+bafta|F|en|BAFTA Award for Best Short Animation|Miglior cortometraggio d'animazione
+bafta|F|en|BAFTA Award for Outstanding Debut by a British Writer, Director or Producer|Miglior esordio britannico
+bafta|F|en|BAFTA Award for Best Direction|Migliore regia
+bafta|F|en|BAFTA Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+bafta|F|en|BAFTA Award for Best Original Screenplay|Migliore sceneggiatura originale
+bafta|F|en|BAFTA Award for Best Actor in a Leading Role|Migliore attore
+bafta|F|en|BAFTA Award for Best Actress in a Leading Role|Migliore attrice
+bafta|F|en|BAFTA Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+bafta|F|en|BAFTA Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+bafta|F|en|BAFTA Award for Best Cinematography|Migliore fotografia
+bafta|F|en|BAFTA Award for Best Editing|Miglior montaggio
+bafta|F|en|BAFTA Award for Best Costume Design|Migliori costumi
+bafta|F|en|BAFTA Award for Best Production Design|Migliore scenografia
+bafta|F|en|BAFTA Award for Best Makeup and Hair|Miglior trucco e acconciatura
+bafta|F|en|BAFTA Award for Best Original Music|Migliore colonna sonora
+bafta|F|en|BAFTA Award for Best Sound|Miglior sonoro
+bafta|F|en|BAFTA Award for Best Special Visual Effects|Migliori effetti visivi
+bafta|F|en|BAFTA Award for Best Casting|Miglior casting
+bafta|F|en|BAFTA Award for Most Promising Newcomer to Leading Film Roles|Migliore esordiente
+bafta|F|en|BAFTA Award for Best British Screenplay|Migliore sceneggiatura britannica
+bafta|F|en|BAFTA Award for Best Screenplay|Migliore sceneggiatura
+globe|F|en|Golden Globe Award for Best Motion Picture – Non-English Language|Miglior film straniero
+globe|F|en|Golden Globe Award for Best Motion Picture – Drama|Miglior film drammatico
+globe|F|en|Golden Globe Award for Best Animated Feature Film|Miglior film d'animazione
+globe|F|en|Golden Globe Award for Cinematic and Box Office Achievement|Successo al botteghino
+globe|F|en|Golden Globe Award for Best Director|Migliore regia
+globe|F|en|Golden Globe Award for Best Actress in a Motion Picture – Drama|Migliore attrice in un film drammatico
+globe|F|en|Golden Globe Award for Best Supporting Actor – Motion Picture|Migliore attore non protagonista
+globe|F|en|Golden Globe Award for Best Supporting Actress – Motion Picture|Migliore attrice non protagonista
+globe|F|en|Golden Globe Award for Best Screenplay|Migliore sceneggiatura
+globe|F|en|Golden Globe Award for Best Original Score|Migliore colonna sonora
+globe|F|en|Golden Globe Award for Best Original Song|Migliore canzone
+globe|F|en|Golden Globe Cecil B. DeMille Award|Premio alla carriera|dy=-1
+globe|F|en|Golden Globe Award for Best Documentary Film|Miglior documentario
+globe|F|en|Golden Globe Award for Best English-Language Foreign Film|Miglior film straniero in lingua inglese
+globe|F|en|Golden Globe Award for New Star of the Year – Actor|Migliore attore esordiente
+globe|F|en|Golden Globe Award for New Star of the Year – Actress|Migliore attrice esordiente
+globe|F|en|Golden Globe Award for Best Actor in a Motion Picture – Musical or Comedy|Migliore attore in un film commedia o musicale
+globe|F|en|Golden Globe Award for Best Motion Picture – Musical or Comedy|Miglior film commedia o musicale
+globe|M|en|Golden Globe Award for Best Motion Picture – Musical or Comedy||cols=[('^Comedy','Miglior film commedia o musicale','f',0),('^Musical','Miglior film commedia o musicale','f',0)]
+globe|F|en|Golden Globe Award for Best Actor in a Motion Picture – Drama|Migliore attore in un film drammatico
+globe|F|en|Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy|Migliore attrice in un film commedia o musicale
+cesar|F|en|César Award for Best Documentary Film|Miglior documentario
+cesar|F|en|César Award for Best Animated Film|Miglior film d'animazione
+cesar|F|en|César Award for Best Visual Effects|Migliori effetti visivi
+cesar|F|en|César Award for Best Documentary Short Film|Miglior cortometraggio documentario
+cesar|F|en|César Award for Best Film|Miglior film
+cesar|F|en|César Award for Best Director|Migliore regia
+cesar|F|en|César Award for Best Actor|Migliore attore
+cesar|F|en|César Award for Best Actress|Migliore attrice
+cesar|F|en|César Award for Best Supporting Actor|Migliore attore non protagonista
+cesar|F|en|César Award for Best Supporting Actress|Migliore attrice non protagonista
+cesar|F|en|César Award for Best Male Revelation|Migliore attore esordiente
+cesar|F|en|César Award for Best Female Revelation|Migliore attrice esordiente
+cesar|F|en|César Award for Best Adaptation|Migliore sceneggiatura non originale
+cesar|F|en|César Award for Best Original Screenplay|Migliore sceneggiatura originale
+cesar|F|en|César Award for Best First Film|Miglior opera prima
+cesar|F|en|César Award for Best Foreign Film|Miglior film straniero
+cesar|F|en|César Award for Best Animated Short Film|Miglior cortometraggio d'animazione
+cesar|F|en|César Award for Best Fiction Short Film|Miglior cortometraggio di finzione
+cesar|F|en|César Award for Best Cinematography|Migliore fotografia
+cesar|F|en|César Award for Best Costume Design|Migliori costumi
+cesar|F|en|César Award for Best Editing|Miglior montaggio
+cesar|F|en|César Award for Best Original Music|Migliore colonna sonora
+cesar|F|en|César Award for Best Production Design|Migliore scenografia
+cesar|F|en|César Award for Best Sound|Miglior sonoro
+cesar|F|en|Honorary César|Premio alla carriera
+cesar|F|en|César Award for Best Producer|Miglior produttore
+cesar|F|en|César Award for Best Original Screenplay or Adaptation|Migliore sceneggiatura
+cesar|F|en|César Award for Best Short Film|Miglior cortometraggio
+goya|F|en|Honorary Goya Award|Premio alla carriera
+goya|F|en|Goya Award for Best Film|Miglior film
+goya|F|en|Goya Award for Best Director|Migliore regia
+goya|F|en|Goya Award for Best Actor|Migliore attore
+goya|F|en|Goya Award for Best Actress|Migliore attrice
+goya|F|en|Goya Award for Best Original Screenplay|Migliore sceneggiatura originale
+goya|F|en|Goya Award for Best Adapted Screenplay|Migliore sceneggiatura non originale|yf=lambda t:anni(t)+(anni(t)<1997)
+goya|F|en|Goya Award for Best New Director|Miglior regista esordiente
+goya|F|en|Goya Award for Best Supporting Actor|Migliore attore non protagonista
+goya|F|en|Goya Award for Best Supporting Actress|Migliore attrice non protagonista
+goya|F|en|Goya Award for Best New Actor|Migliore attore esordiente
+goya|F|en|Goya Award for Best New Actress|Migliore attrice esordiente
+goya|F|en|Goya Award for Best Production Supervision|Migliore direzione di produzione
+goya|F|en|Goya Award for Best Cinematography|Migliore fotografia
+goya|F|en|Goya Award for Best Editing|Miglior montaggio
+goya|F|en|Goya Award for Best Original Score|Migliore colonna sonora
+goya|F|en|Goya Award for Best Original Song|Migliore canzone
+goya|F|en|Goya Award for Best Art Direction|Migliore scenografia
+goya|F|en|Goya Award for Best Costume Design|Migliori costumi
+goya|F|en|Goya Award for Best Makeup and Hairstyles|Miglior trucco e acconciatura
+goya|F|en|Goya Award for Best Sound|Miglior sonoro
+goya|F|en|Goya Award for Best Special Effects|Migliori effetti visivi
+goya|F|en|Goya Award for Best Animated Film|Miglior film d'animazione
+goya|F|en|Goya Award for Best Animated Short Film|Miglior cortometraggio d'animazione
+goya|F|en|Goya Award for Best Documentary Short Film|Miglior cortometraggio documentario
+goya|F|en|Goya Award for Best Fictional Short Film|Miglior cortometraggio di finzione
+goya|F|en|Goya Award for Best European Film|Miglior film europeo
+goya|F|en|Goya Award for Best Documentary|Miglior documentario
+goya|F|en|Goya Award for Best Ibero-American Film|Miglior film iberoamericano
+efa|F|en|European Film Award for Best Film|Miglior film
+efa|F|en|European Film Award for Best Comedy|Migliore commedia
+efa|F|en|European Film Award for European Discovery of the Year|Rivelazione dell'anno
+efa|F|en|European Film Award for Best Animated Feature Film|Miglior film d'animazione
+efa|F|en|European Film Award for Best Short Film|Miglior cortometraggio
+efa|F|en|European Film Award for Best Documentary|Miglior documentario
+efa|F|en|European Film Award for Best Director|Migliore regia
+efa|F|en|European Film Award for Best Actor|Migliore attore
+efa|F|en|European Film Award for Best Actress|Migliore attrice
+efa|F|en|European Film Award for Best Composer|Migliore colonna sonora
+efa|F|en|European Film Award for Best Editor|Miglior montaggio
+efa|F|en|European Film Award for Best Screenwriter|Migliore sceneggiatura
+efa|F|en|European Film Award for Best Production Designer|Migliore scenografia
+efa|F|en|European Film Award for Best Cinematographer|Migliore fotografia
+efa|F|en|European Film Award for Best European Co-Producer|Miglior coproduzione
+efa|F|en|European Film Award for Best Sound Designer|Miglior sonoro
+efa|F|en|European Film Award for Best Costume Designer|Migliori costumi
+efa|F|en|European Film Award for Best Makeup and Hairstyling|Miglior trucco e acconciatura
+efa|F|en|European Film Award for Best Visual Effects|Migliori effetti visivi
+efa|F|en|European Film Academy Lux Award|Miglior film europeo
+efa|F|en|European Film Academy Young Audience Award|Premio del pubblico giovane
+efa|F|en|European University Film Award|Premio degli studenti universitari
+efa|F|en|European Film Academy Achievement in World Cinema Award|Contributo europeo al cinema mondiale
+efa|F|en|European Film Award for Best Non-European Film|Miglior film non europeo
+efa|F|en|European Film Award for Best Supporting Actor|Migliore attore non protagonista
+efa|F|en|European Film Award for Best Supporting Actress|Migliore attrice non protagonista
+efa|F|en|European Film Award for Best Supporting Performance|Migliore interpretazione non protagonista
+efa|F|en|European Film Award for Best Young Actor or Actress|Miglior giovane interprete
+criticschoice|F|en|Critics' Choice Movie Award for Best Actor|Migliore attore
+criticschoice|F|en|Critics' Choice Movie Award for Best Actress|Migliore attrice
+criticschoice|F|en|Critics' Choice Movie Award for Best Supporting Actor|Migliore attore non protagonista
+criticschoice|F|en|Critics' Choice Movie Award for Best Supporting Actress|Migliore attrice non protagonista
+criticschoice|F|en|Critics' Choice Movie Award for Best Picture|Miglior film
+criticschoice|F|en|Critics' Choice Movie Award for Best Director|Migliore regia
+criticschoice|F|en|Critics' Choice Movie Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+criticschoice|F|en|Critics' Choice Movie Award for Best Original Screenplay|Migliore sceneggiatura originale
+criticschoice|F|en|Critics' Choice Movie Award for Best Young Performer|Miglior giovane interprete
+criticschoice|F|en|Critics' Choice Movie Award for Best Comedy|Migliore commedia
+criticschoice|F|en|Critics' Choice Movie Award for Best Animated Feature|Miglior film d'animazione
+criticschoice|F|en|Critics' Choice Movie Award for Best Foreign Language Film|Miglior film straniero
+criticschoice|F|en|Critics' Choice Movie Award for Best Cinematography|Migliore fotografia
+criticschoice|F|en|Critics' Choice Movie Award for Best Production Design|Migliore scenografia
+criticschoice|F|en|Critics' Choice Movie Award for Best Costume Design|Migliori costumi
+criticschoice|F|en|Critics' Choice Movie Award for Best Makeup|Miglior trucco
+criticschoice|F|en|Critics' Choice Movie Award for Best Editing|Miglior montaggio
+criticschoice|F|en|Critics' Choice Movie Award for Best Score|Migliore colonna sonora
+criticschoice|F|en|Critics' Choice Movie Award for Best Song|Migliore canzone
+criticschoice|F|en|Critics' Choice Movie Award for Best Visual Effects|Migliori effetti visivi
+criticschoice|F|en|Critics' Choice Movie Award for Best Sound|Miglior sonoro
+criticschoice|F|en|Critics' Choice Movie Award for Best Stunt Design|Migliori controfigure
+criticschoice|F|en|Critics' Choice Movie Award for Best Acting Ensemble|Miglior cast
+criticschoice|F|en|Critics' Choice Movie Award for Best Action Movie|Miglior film d'azione
+criticschoice|F|en|Critics' Choice Movie Award for Best Actor in an Action Movie|Migliore attore in un film d'azione
+criticschoice|F|en|Critics' Choice Movie Award for Best Actress in an Action Movie|Migliore attrice in un film d'azione
+criticschoice|F|en|Critics' Choice Movie Award for Best Actor in a Comedy|Migliore attore in una commedia
+criticschoice|F|en|Critics' Choice Movie Award for Best Actress in a Comedy|Migliore attrice in una commedia
+criticschoice|F|en|Critics' Choice Movie Award for Best Documentary Feature|Miglior documentario
+criticschoice|F|en|Critics' Choice Movie Award for Best Sci-Fi/Horror Movie|Miglior film di fantascienza o horror
+criticschoice|F|en|Critics' Choice Movie Award for Best Casting and Ensemble|Miglior cast
+sag|F|en|Actor Award for Outstanding Performance by a Cast in a Motion Picture|Miglior cast
+sag|F|en|Actor Award for Outstanding Performance by a Male Actor in a Leading Role|Migliore attore
+sag|F|en|Actor Award for Outstanding Performance by a Female Actor in a Leading Role|Migliore attrice
+sag|F|en|Actor Award for Outstanding Performance by a Male Actor in a Supporting Role|Migliore attore non protagonista
+sag|F|en|Actor Award for Outstanding Performance by a Female Actor in a Supporting Role|Migliore attrice non protagonista
+sag|F|en|Actor Award for Outstanding Action Performance by a Stunt Ensemble in a Motion Picture|Migliori controfigure
+dga|F|en|Directors Guild of America Lifetime Achievement Award – Feature Film|Premio alla carriera|pers=1
+dga|F|en|Directors Guild of America Award for Outstanding Directorial Achievement in Theatrical Feature Film|Migliore regia
+dga|F|en|Directors Guild of America Award for Outstanding Directorial Achievement in Documentary|Migliore regia di documentario
+dga|F|en|Directors Guild of America Award for Outstanding Directorial Achievement in First-Time Theatrical Feature Film|Migliore regia esordiente
+pga|F|en|Producers Guild of America Award for Best Theatrical Motion Picture|Miglior film
+pga|F|en|Producers Guild of America Award for Best Animated Motion Picture|Miglior film d'animazione
+pga|F|en|Producers Guild of America Award for Best Documentary Motion Picture|Miglior documentario
+pga|F|en|Producers Guild Stanley Kramer Award|Premio speciale
+wga|F|en|Writers Guild of America Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+wga|F|en|Writers Guild of America Award for Best Original Screenplay|Migliore sceneggiatura originale
+wga|F|en|Writers Guild of America Award for Best Documentary Screenplay|Migliore sceneggiatura di documentario
+wga|F|en|Writers Guild of America Award for Best Written Musical|Migliore sceneggiatura di musical
+wga|F|en|Writers Guild of America Award for Best Written Drama|Migliore sceneggiatura drammatica
+wga|F|en|Writers Guild of America Award for Best Written Comedy|Migliore sceneggiatura di commedia
+spirit|F|en|Independent Spirit Award for Best Male Lead|Migliore attore
+spirit|F|en|Independent Spirit Award for Best Female Lead|Migliore attrice
+spirit|F|en|Independent Spirit Award for Best Supporting Male|Migliore attore non protagonista
+spirit|F|en|Independent Spirit Award for Best Supporting Female|Migliore attrice non protagonista
+spirit|F|en|Independent Spirit Award for Best Breakthrough Performance|Migliore esordiente|yf=lambda t: anni(t)+(anni(t)>2010)
+spirit|F|en|Independent Spirit Robert Altman Award|Premio Robert Altman (cast e regia)
+spirit|F|en|Independent Spirit Award for Best Film|Miglior film
+spirit|F|en|Independent Spirit Award for Best Director|Migliore regia
+spirit|F|en|Independent Spirit Award for Best First Feature|Miglior opera prima
+spirit|F|en|Independent Spirit Award for Best Lead Performance|Migliore interpretazione
+spirit|F|en|Independent Spirit Award for Best Supporting Performance|Migliore interpretazione non protagonista
+spirit|F|en|Independent Spirit Award for Best Screenplay|Migliore sceneggiatura
+spirit|F|en|Independent Spirit Award for Best First Screenplay|Migliore sceneggiatura d'esordio
+spirit|F|en|Independent Spirit Award for Best International Film|Miglior film straniero|dy=-1
+spirit|F|en|Independent Spirit Award for Best Documentary Feature|Miglior documentario
+spirit|F|en|Independent Spirit Award for Best Cinematography|Migliore fotografia
+spirit|F|en|Independent Spirit Award for Best Editing|Miglior montaggio
+spirit|F|en|Independent Spirit John Cassavetes Award|Premio John Cassavetes (film a basso costo)
+gotham|F|en|Gotham Independent Film Award for Breakthrough Director|Miglior regista esordiente
+gotham|F|en|Gotham Independent Film Award for Breakthrough Performer|Migliore esordiente
+gotham|F|en|Gotham Independent Film Award for Best Feature|Miglior film
+gotham|F|en|Gotham Independent Film Award for Best Documentary|Miglior documentario
+gotham|F|en|Gotham Independent Film Award for Best International Feature|Miglior film straniero
+gotham|F|en|Gotham Independent Film Award for Outstanding Lead Performance|Migliore interpretazione
+gotham|F|en|Gotham Independent Film Award for Outstanding Supporting Performance|Migliore interpretazione non protagonista
+gotham|F|en|Gotham Independent Film Award for Best Director|Migliore regia
+gotham|F|en|Gotham Independent Film Award for Best Original Screenplay|Migliore sceneggiatura originale
+gotham|F|en|Gotham Independent Film Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+gotham|F|en|Gotham Independent Film Award for Best Ensemble Cast|Miglior cast
+gotham|F|en|Gotham Independent Film Award for Best Actor|Migliore attore
+gotham|F|en|Gotham Independent Film Award for Best Actress|Migliore attrice
+gotham|F|en|Gotham Independent Film Audience Award|Premio del pubblico
+gotham|F|en|Gotham Independent Film Award for Best Screenplay|Migliore sceneggiatura
+nyfcc|F|en|New York Film Critics Circle Award for Best Actor|Migliore attore
+nyfcc|F|en|New York Film Critics Circle Award for Best Actress|Migliore attrice
+nyfcc|F|en|New York Film Critics Circle Award for Best Animated Film|Miglior film d'animazione
+nyfcc|F|en|New York Film Critics Circle Award for Best Director|Migliore regia
+nyfcc|F|en|New York Film Critics Circle Award for Best First Film|Miglior opera prima
+nyfcc|F|en|New York Film Critics Circle Award for Best Foreign Language Film|Miglior film straniero
+nyfcc|F|en|New York Film Critics Circle Award for Best Non-Fiction Film|Miglior documentario
+nyfcc|F|en|New York Film Critics Circle Award for Best Screenplay|Migliore sceneggiatura
+nyfcc|F|en|New York Film Critics Circle Award for Best Supporting Actor|Migliore attore non protagonista
+nyfcc|F|en|New York Film Critics Circle Award for Best Supporting Actress|Migliore attrice non protagonista
+nyfcc|F|en|New York Film Critics Circle Award for Best Film|Miglior film
+nyfcc|F|en|New York Film Critics Circle Award for Best Cinematographer|Migliore fotografia
+lafca|F|en|Los Angeles Film Critics Association Award for Best Film|Miglior film
+lafca|F|en|Los Angeles Film Critics Association Award for Best Director|Migliore regia
+lafca|F|en|Los Angeles Film Critics Association Award for Best Lead Performance|Migliore interpretazione
+lafca|F|en|Los Angeles Film Critics Association Award for Best Supporting Performance|Migliore interpretazione non protagonista
+lafca|F|en|Los Angeles Film Critics Association Award for Best Screenplay|Migliore sceneggiatura
+lafca|F|en|Los Angeles Film Critics Association Award for Best Cinematography|Migliore fotografia
+lafca|F|en|Los Angeles Film Critics Association Award for Best Editing|Miglior montaggio
+lafca|F|en|Los Angeles Film Critics Association Award for Best Music|Migliore colonna sonora
+lafca|F|en|Los Angeles Film Critics Association Award for Best Production Design|Migliore scenografia
+lafca|F|en|Los Angeles Film Critics Association Award for Best Foreign Language Film|Miglior film straniero
+lafca|F|en|Los Angeles Film Critics Association Award for Best Documentary Film|Miglior documentario
+lafca|F|en|Los Angeles Film Critics Association Award for Best Animated Film|Miglior film d'animazione
+lafca|F|en|Los Angeles Film Critics Association Award for Best Actor|Migliore attore
+lafca|F|en|Los Angeles Film Critics Association Award for Best Actress|Migliore attrice
+lafca|F|en|Los Angeles Film Critics Association Award for Best Supporting Actor|Migliore attore non protagonista
+lafca|F|en|Los Angeles Film Critics Association Award for Best Supporting Actress|Migliore attrice non protagonista
+nsfc|F|en|National Society of Film Critics Award for Best Picture|Miglior film
+nsfc|F|en|National Society of Film Critics Award for Best Director|Migliore regia
+nsfc|F|en|National Society of Film Critics Award for Best Actor|Migliore attore
+nsfc|F|en|National Society of Film Critics Award for Best Actress|Migliore attrice
+nsfc|F|en|National Society of Film Critics Award for Best Supporting Actor|Migliore attore non protagonista
+nsfc|F|en|National Society of Film Critics Award for Best Supporting Actress|Migliore attrice non protagonista
+nsfc|F|en|National Society of Film Critics Award for Best Screenplay|Migliore sceneggiatura
+nsfc|F|en|National Society of Film Critics Award for Best Cinematography|Migliore fotografia
+nsfc|F|en|National Society of Film Critics Award for Best Foreign Language Film|Miglior film straniero
+nsfc|F|en|National Society of Film Critics Award for Best Non-Fiction Film|Miglior documentario
+nbr|F|en|National Board of Review Award for Best Film|Miglior film
+nbr|F|en|National Board of Review Award for Best Director|Migliore regia
+nbr|F|en|National Board of Review Award for Best Actor|Migliore attore
+nbr|F|en|National Board of Review Award for Best Actress|Migliore attrice
+nbr|F|en|National Board of Review Award for Best Supporting Actor|Migliore attore non protagonista
+nbr|F|en|National Board of Review Award for Best Supporting Actress|Migliore attrice non protagonista
+nbr|F|en|National Board of Review Award for Best Cast|Miglior cast
+nbr|F|en|National Board of Review Award for Breakthrough Performance|Migliore esordiente
+nbr|F|en|National Board of Review Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+nbr|F|en|National Board of Review Award for Best Original Screenplay|Migliore sceneggiatura originale
+nbr|F|en|National Board of Review Award for Best Animated Film|Miglior film d'animazione
+nbr|F|en|National Board of Review Award for Best Documentary Film|Miglior documentario
+nbr|F|en|National Board of Review Award for Best International Film|Miglior film straniero
+nbr|F|en|National Board of Review Award for Best Directorial Debut|Miglior regista esordiente
+saturn|F|en|Saturn Award for Best Science Fiction Film|Miglior film di fantascienza
+saturn|F|en|Saturn Award for Best Horror Film|Miglior film horror
+saturn|F|en|Saturn Award for Best Fantasy Film|Miglior film fantasy
+saturn|F|en|Saturn Award for Best Animated Film|Miglior film d'animazione|sel='Winners'
+saturn|F|en|Saturn Award for Best Animated Film|Miglior film d'animazione straniero|sel='International'
+saturn|F|en|Saturn Award for Best International Film|Miglior film straniero
+saturn|F|en|Saturn Award for Best Action or Adventure Film|Miglior film d'azione
+saturn|F|en|Saturn Award for Best Independent Film|Miglior film indipendente
+saturn|F|en|Saturn Award for Best Thriller Film|Miglior thriller
+saturn|F|en|Saturn Award for Best Director|Migliore regia
+saturn|F|en|Saturn Award for Best Writing|Migliore sceneggiatura
+saturn|F|en|Saturn Award for Best Actor|Migliore attore
+saturn|F|en|Saturn Award for Best Actress|Migliore attrice
+saturn|F|en|Saturn Award for Best Supporting Actor|Migliore attore non protagonista
+saturn|F|en|Saturn Award for Best Supporting Actress|Migliore attrice non protagonista
+saturn|F|en|Saturn Award for Best Performance by a Younger Actor|Miglior giovane interprete
+saturn|F|en|Saturn Award for Best Music|Migliore colonna sonora
+saturn|F|en|Saturn Award for Best Editing|Miglior montaggio
+saturn|F|en|Saturn Award for Best Production Design|Migliore scenografia
+saturn|F|en|Saturn Award for Best Costume Design|Migliori costumi
+saturn|F|en|Saturn Award for Best Make-up|Miglior trucco
+saturn|F|en|Saturn Award for Best Special Effects|Migliori effetti visivi
+saturn|F|en|Saturn Award for Best Comic-to-Film Motion Picture|Miglior film da fumetto
+razzie|F|en|Golden Raspberry Award for Worst Actor|Peggior attore
+razzie|F|en|Golden Raspberry Award for Worst Actress|Peggiore attrice
+razzie|F|en|Golden Raspberry Award for Worst Supporting Actor|Peggior attore non protagonista
+razzie|F|en|Golden Raspberry Award for Worst Supporting Actress|Peggiore attrice non protagonista
+razzie|F|en|Golden Raspberry Award for Worst Picture|Peggior film
+razzie|F|en|Golden Raspberry Award for Worst Director|Peggior regista
+razzie|F|en|Golden Raspberry Award for Worst Screenplay|Peggiore sceneggiatura
+razzie|F|en|Golden Raspberry Award for Worst Original Song|Peggiore canzone
+razzie|F|en|Golden Raspberry Award for Worst New Star|Peggior esordiente
+razzie|F|en|Golden Raspberry Award for Worst Musical Score|Peggiore colonna sonora
+razzie|F|en|Golden Raspberry Award for Worst Screen Combo|Peggiore coppia
+razzie|F|en|Golden Raspberry Award for Worst Remake, Rip-off or Sequel|Peggior remake, scopiazzatura o seguito
+mtv|F|en|MTV Movie Award for Movie of the Year|Miglior film
+mtv|F|en|MTV Movie Award for Best Actor in a Movie|Migliore attore
+mtv|F|en|MTV Movie Award for Best Musical Moment|Miglior momento musicale
+mtv|F|en|MTV Movie Award for Best Breakthrough Performance|Migliore esordiente
+mtv|F|en|MTV Movie Award for Best Comedic Performance|Migliore interpretazione comica
+mtv|F|en|MTV Movie Award for Best Scared-As-Shit Performance|Migliore interpretazione di terrore
+mtv|F|en|MTV Movie Award for Best Hero|Miglior eroe
+mtv|F|en|MTV Movie Award for Best Villain|Miglior cattivo
+mtv|F|en|MTV Movie Award for Best Kiss|Miglior bacio
+mtv|F|en|MTV Movie Award for Best Fight|Miglior combattimento
+mtv|F|en|MTV Movie Award for Best On-Screen Duo|Miglior coppia
+mtv|F|en|MTV Movie Award for Best New Filmmaker|Miglior regista esordiente
+mtv|F|en|MTV Movie Award for Most Desirable Male|Uomo più desiderabile
+mtv|F|en|MTV Movie Award for Most Desirable Female|Donna più desiderabile
+mtv|F|en|MTV Movie Award for Best Action Sequence|Migliore scena d'azione
+mtv|F|en|MTV Movie Award for Best Dance Sequence|Miglior ballo
+mtv|F|en|MTV Movie Award for Best Cameo|Miglior cameo
+mtv|F|en|MTV Movie Award for Best Dressed|Miglior look
+mtv|F|en|MTV Movie Award for Best Shirtless Performance|Migliore interpretazione a torso nudo
+mtv|F|en|MTV Movie Award for Best On-Screen Transformation|Migliore trasformazione
+mtv|F|en|MTV Movie Award for Best Gut-Wrenching Performance|Interpretazione più straziante
+empire|F|en|Empire Award for Best Actor|Migliore attore
+empire|F|en|Empire Award for Best Actress|Migliore attrice
+empire|F|en|Empire Award for Best Director|Migliore regia
+empire|F|en|Empire Award for Best Male Newcomer|Migliore attore esordiente
+empire|F|en|Empire Award for Best Female Newcomer|Migliore attrice esordiente
+empire|F|en|Empire Award for Best Film|Miglior film
+empire|F|en|Empire Award for Best British Film|Miglior film britannico
+empire|F|en|Empire Award for Best Comedy|Migliore commedia
+empire|F|en|Empire Award for Best Horror|Miglior film horror
+empire|F|en|Empire Award for Best Sci-Fi/Fantasy|Miglior film di fantascienza o fantasy
+empire|F|en|Empire Award for Best Thriller|Miglior thriller
+empire|F|en|Empire Award for Best Soundtrack|Migliore colonna sonora
+empire|F|en|Empire Award for Best British Actor|Migliore attore britannico
+empire|F|en|Empire Award for Best British Actress|Migliore attrice britannica
+empire|F|en|Empire Award for Best British Director|Miglior regista britannico
+empire|F|en|Empire Award for Best Supporting Actor|Migliore attore non protagonista
+empire|F|en|Empire Award for Best Supporting Actress|Migliore attrice non protagonista
+empire|F|en|Empire Award for Best Newcomer|Migliore esordiente
+empire|F|en|Empire Award for Scene of the Year|Scena dell'anno
+empire|F|en|Empire Award for The Art of 3D|Miglior uso del 3D
+annie|F|en|Annie Award for Best Animated Feature|Miglior film d'animazione
+annie|F|en|Annie Award for Best Animated Feature – Independent|Miglior film d'animazione indipendente
+annie|F|en|Annie Award for Best Animated Short Subject|Miglior cortometraggio d'animazione
+annie|F|en|Annie Award for Outstanding Achievement for Animated Effects in an Animated Production|Migliori effetti visivi
+annie|F|en|Annie Award for Outstanding Achievement for Character Animation in a Feature Production|Migliore animazione dei personaggi
+annie|F|en|Annie Award for Outstanding Achievement for Character Animation in a Live Action Production|Migliore animazione dei personaggi in un film dal vivo
+annie|F|en|Annie Award for Outstanding Achievement for Character Design in a Feature Production|Miglior disegno dei personaggi
+annie|F|en|Annie Award for Outstanding Achievement for Directing in a Feature Production|Migliore regia
+annie|F|en|Annie Award for Outstanding Achievement for Editorial in a Feature Production|Miglior montaggio
+annie|F|en|Annie Award for Outstanding Achievement for Music in a Feature Production|Migliore colonna sonora
+annie|F|en|Annie Award for Outstanding Achievement for Production Design in an Animated Feature Production|Migliore scenografia
+annie|F|en|Annie Award for Outstanding Achievement for Voice Acting in a Feature Production|Miglior doppiaggio
+annie|F|en|Annie Award for Outstanding Achievement for Writing in a Feature Production|Migliore sceneggiatura
+annie|F|en|Annie Award for Best Animated Home Entertainment Production|Miglior film per l'home video
+lumieres|F|en|Lumière Award for Best Film|Miglior film
+lumieres|F|en|Lumière Award for Best Director|Migliore regia
+lumieres|F|en|Lumière Award for Best Actor|Migliore attore
+lumieres|F|en|Lumière Award for Best Actress|Migliore attrice
+lumieres|F|en|Lumière Award for Best Screenplay|Migliore sceneggiatura
+lumieres|F|en|Lumière Award for Best Male Revelation|Migliore attore esordiente
+lumieres|F|en|Lumière Award for Best Female Revelation|Migliore attrice esordiente
+lumieres|F|en|Lumière Award for Best First Film|Miglior opera prima
+lumieres|F|en|Lumière Award for Best Cinematography|Migliore fotografia
+lumieres|F|en|Lumière Award for Best Music|Migliore colonna sonora
+lumieres|F|en|Lumière Award for Best Documentary|Miglior documentario
+lumieres|F|en|Lumière Award for Best Animated Film|Miglior film d'animazione
+lumieres|F|en|Lumière Award for Best International Co-Production|Miglior coproduzione
+lumieres|F|en|Lumière Award for Best Foreign Film|Miglior film straniero
+lumieres|F|en|Lumière Award for Best French-Language Film|Miglior film in francese
+magritte|F|en|Magritte Award for Best First Feature Film|Miglior opera prima
+magritte|F|en|Magritte Award for Best Film|Miglior film
+magritte|F|en|Magritte Award for Best Director|Migliore regia
+magritte|F|en|Magritte Award for Best Actor|Migliore attore
+magritte|F|en|Magritte Award for Best Actress|Migliore attrice
+magritte|F|en|Magritte Award for Best Supporting Actor|Migliore attore non protagonista
+magritte|F|en|Magritte Award for Best Supporting Actress|Migliore attrice non protagonista
+magritte|F|en|Magritte Award for Most Promising Actor|Migliore attore esordiente
+magritte|F|en|Magritte Award for Most Promising Actress|Migliore attrice esordiente
+magritte|F|en|Magritte Award for Best Cinematography|Migliore fotografia
+magritte|F|en|Magritte Award for Best Costume Design|Migliori costumi
+magritte|F|en|Magritte Award for Best Editing|Miglior montaggio
+magritte|F|en|Magritte Award for Best Flemish Film|Miglior film fiammingo
+magritte|F|en|Magritte Award for Best Original Score|Migliore colonna sonora
+magritte|F|en|Magritte Award for Best Production Design|Migliore scenografia
+magritte|F|en|Magritte Award for Best Screenplay|Migliore sceneggiatura
+magritte|F|en|Magritte Award for Best Sound|Miglior sonoro
+lola|F|en|German Film Award for Best Fiction Film|Miglior film di finzione
+lola|F|en|German Film Award for Best Documentary Film|Miglior documentario
+lola|F|en|German Film Award for Best Director|Migliore regia
+lola|F|en|German Film Award for Best Actress in a Leading Role|Migliore attrice
+guldbagge|F|en|Guldbagge Award for Best Director|Migliore regia
+guldbagge|F|en|Guldbagge Award for Best Screenplay|Migliore sceneggiatura
+guldbagge|F|en|Guldbagge Award for Best Actress in a Leading Role|Migliore attrice
+guldbagge|F|en|Guldbagge Award for Best Actor in a Leading Role|Migliore attore
+guldbagge|F|en|Guldbagge Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+guldbagge|F|en|Guldbagge Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+guldbagge|F|en|Guldbagge Award for Best Film|Miglior film
+guldbagge|F|en|Guldbagge Award for Best Cinematography|Migliore fotografia
+guldbagge|F|en|Guldbagge Award for Best Costume Design|Migliori costumi
+guldbagge|F|en|Guldbagge Award for Best Makeup and Hair|Miglior trucco e acconciatura
+guldbagge|F|en|Guldbagge Award for Best Original Score|Migliore colonna sonora
+guldbagge|F|en|Guldbagge Award for Best Art Direction|Migliore scenografia
+guldbagge|F|en|Guldbagge Award for Best Foreign Film|Miglior film straniero
+guldbagge|F|en|Guldbagge Award for Best Documentary Feature|Miglior documentario|sel='Winners'
+guldbagge|F|en|Guldbagge Honorary Award|Premio alla carriera
+guldbagge|F|en|Guldbagge Newcomer Award|Migliore esordiente
+bodil|F|en|Bodil Award for Best Danish Film|Miglior film danese
+bodil|F|en|Bodil Award for Best Actor in a Leading Role|Migliore attore
+bodil|F|en|Bodil Award for Best Actress in a Leading Role|Migliore attrice
+bodil|F|en|Bodil Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+bodil|F|en|Bodil Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+bodil|F|en|Bodil Award for Best English Language Film|Miglior film straniero in lingua inglese
+bodil|F|en|Bodil Award for Best Non-English Language Film|Miglior film straniero
+bodil|F|en|Bodil Award for Best Documentary|Miglior documentario
+bodil|F|en|Bodil Award for Best Cinematographer|Migliore fotografia
+bodil|F|en|Bodil Award for Best Screenplay|Migliore sceneggiatura
+bodil|F|en|Bodil Honorary Award|Premio alla carriera
+bodil|F|en|Bodil Special Award|Premio speciale
+robert|F|en|Robert Award for Best Danish Film|Miglior film danese
+robert|F|en|Robert Award for Best Director|Migliore regia
+robert|F|en|Robert Award for Best Actor in a Leading Role|Migliore attore
+robert|F|en|Robert Award for Best Actress in a Leading Role|Migliore attrice
+robert|F|en|Robert Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+robert|F|en|Robert Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+robert|F|en|Robert Award for Best Cinematography|Migliore fotografia
+robert|F|en|Robert Award for Best Costume Design|Migliori costumi
+robert|F|en|Robert Award for Best Editing|Miglior montaggio
+robert|F|en|Robert Award for Best Makeup|Miglior trucco
+robert|F|en|Robert Award for Best Production Design|Migliore scenografia
+robert|F|en|Robert Award for Best Score|Migliore colonna sonora
+robert|F|en|Robert Award for Best Screenplay|Migliore sceneggiatura
+robert|F|en|Robert Award for Best Song|Migliore canzone
+robert|F|en|Robert Award for Best Sound Design|Miglior sonoro
+robert|F|en|Robert Award for Best Visual Effects|Migliori effetti visivi
+robert|F|en|Robert Award for Best Children's Film|Miglior film per ragazzi
+robert|F|en|Robert Award for Best Documentary Feature|Miglior documentario
+robert|F|en|Robert Award for Best Documentary Short|Miglior cortometraggio documentario
+robert|F|en|Robert Award for Best Long Fiction/Animation|Miglior film d'animazione
+robert|F|en|Robert Award for Best Short Fiction/Animation|Miglior cortometraggio
+robert|F|en|Robert Award for Best Non-English Language Film|Miglior film straniero
+robert|F|en|Robert Award for Best English Language Film|Miglior film straniero in lingua inglese
+robert|F|en|Robert Award for Best Foreign Film|Miglior film straniero
+robert|F|en|Robert Award for Best Long Featurette|Miglior mediometraggio
+robert|F|en|Robert Award for Best Short Featurette|Miglior mediometraggio
+jussi|F|en|Jussi Award for Best Film|Miglior film
+jussi|F|en|Jussi Award for Best Director|Migliore regia
+jussi|F|en|Jussi Award for Best Actor|Migliore attore
+jussi|F|en|Jussi Award for Best Actress|Migliore attrice
+calf|F|en|Golden Calf for Best Feature Film|Miglior film
+calf|F|en|Golden Calf Culture Prize|Premio della cultura
+calf|A|en|Golden Calf for Best Cinematography|Migliore fotografia
+calf|A|en|Golden Calf for Best Editing|Miglior montaggio
+calf|A|en|Golden Calf for Best Music|Migliore colonna sonora
+calf|A|en|Golden Calf for Best Production Design|Migliore scenografia
+calf|A|en|Golden Calf for Best Sound Design|Miglior sonoro
+calf|A|en|Golden Calf for Best Director|Migliore regia
+calf|F|en|Golden Calf for Best Script|Migliore sceneggiatura
+calf|A|en|Golden Calf for Best Leading Role|Migliore attore o attrice protagonista
+calf|F|en|Golden Calf for Best Supporting Role|Migliore interpretazione non protagonista
+calf|A|en|Golden Calf for Best Long Documentary|Miglior documentario
+calf|A|en|Golden Calf for Best Short Documentary|Miglior cortometraggio documentario
+calf|F|en|Golden Calf Special Jury Prize|Premio della giuria
+orly|F|en|Polish Academy Award for Best Film|Miglior film
+orly|F|en|Polish Academy Award for Best Actor|Migliore attore
+orly|F|en|Polish Academy Award for Best Actress|Migliore attrice
+orly|F|en|Polish Academy Award for Best Supporting Actor|Migliore attore non protagonista
+orly|F|en|Polish Academy Award for Best Supporting Actress|Migliore attrice non protagonista
+orly|F|en|Polish Academy Award for Best Documentary|Miglior documentario
+orly|F|en|Polish Academy Award for Best Film Score|Migliore colonna sonora
+orly|F|en|Polish Academy Award for Best Director|Migliore regia
+orly|F|en|Polish Academy Award for Best Screenplay|Migliore sceneggiatura
+orly|F|en|Polish Academy Award for Best Cinematography|Migliore fotografia|yf=lambda t:anni(t)+(anni(t)>2017)
+orly|F|en|Polish Academy Award for Best Costume Design|Migliori costumi
+orly|F|en|Polish Academy Award for Best Sound|Miglior sonoro
+orly|F|en|Polish Academy Award for Best Editing|Miglior montaggio
+orly|F|en|Polish Academy Award for Best Production Design|Migliore scenografia
+orly|F|en|Polish Academy Award for Best European Film|Miglior film europeo
+orly|F|en|Polish Academy Award for Best Producer|Miglior produttore
+orly|F|en|Polish Academy Award for Discovery of the Year|Rivelazione dell'anno
+orly|F|en|Polish Academy Audience Award|Premio del pubblico
+orly|F|en|Polish Academy Special Award|Premio speciale
+orly|F|en|Polish Academy Life Achievement Award|Premio alla carriera
+leonececo|F|en|Czech Lion Award for Best Film|Miglior film
+leonececo|F|en|Czech Lion Award for Best Director|Migliore regia
+leonececo|F|en|Czech Lion Award for Best Screenplay|Migliore sceneggiatura
+leonececo|F|en|Czech Lion Award for Best Cinematography|Migliore fotografia
+leonececo|F|en|Czech Lion Award for Best Editing|Miglior montaggio
+leonececo|F|en|Czech Lion Award for Best Sound|Miglior sonoro
+leonececo|F|en|Czech Lion Award for Best Music|Migliore colonna sonora
+leonececo|F|en|Czech Lion Award for Best Actor in Leading Role|Migliore attore
+leonececo|F|en|Czech Lion Award for Best Actress in Leading Role|Migliore attrice
+leonececo|F|en|Czech Lion Award for Best Supporting Actor|Migliore attore non protagonista
+leonececo|F|en|Czech Lion Award for Best Supporting Actress|Migliore attrice non protagonista
+leonececo|F|en|Czech Lion Award for Unique Contribution to Czech Film|Premio alla carriera
+leonececo|F|en|Czech Lion Award for Best Documentary|Miglior documentario
+leonececo|F|en|Czech Lion Award for Best Short Film|Miglior cortometraggio
+leonececo|F|en|Czech Lion Award for Best Animated Film|Miglior film d'animazione
+leonececo|F|en|Czech Lion Award for Best Costume Design|Migliori costumi
+leonececo|F|en|Czech Lion Award for Best Makeup and Hairstyling|Miglior trucco e acconciatura
+leonececo|F|en|Czech Lion Award for Best Stage Design|Migliore scenografia
+leonececo|F|en|Czech Lion Award for Best Film Poster|Miglior manifesto
+leonececo|F|en|Czech Lion Award for Best Foreign Film|Miglior film straniero
+goldenhorse|F|en|Golden Horse Award for Best Narrative Feature|Miglior film di finzione
+goldenhorse|F|en|Golden Horse Award for Best Documentary Feature|Miglior documentario
+goldenhorse|F|en|Golden Horse Award for Best Live Action Short Film|Miglior cortometraggio di finzione
+goldenhorse|F|en|Golden Horse Award for Best Documentary Short Film|Miglior cortometraggio documentario
+goldenhorse|F|en|Golden Horse Award for Best Director|Migliore regia
+goldenhorse|F|en|Golden Horse Award for Best Leading Actor|Migliore attore
+goldenhorse|F|en|Golden Horse Award for Best Leading Actress|Migliore attrice
+goldenhorse|F|en|Golden Horse Award for Best Supporting Actor|Migliore attore non protagonista
+goldenhorse|F|en|Golden Horse Award for Best Supporting Actress|Migliore attrice non protagonista
+goldenhorse|F|en|Golden Horse Award for Best New Director|Miglior regista esordiente
+goldenhorse|F|en|Golden Horse Award for Best New Performer|Migliore esordiente
+goldenhorse|F|en|Golden Horse Award for Best Original Screenplay|Migliore sceneggiatura originale
+goldenhorse|F|en|Golden Horse Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+goldenhorse|F|en|Golden Horse Award for Best Cinematography|Migliore fotografia
+goldenhorse|F|en|Golden Horse Award for Best Action Choreography|Migliore coreografia d'azione
+goldenhorse|F|en|Golden Horse Award for Best Original Film Score|Migliore colonna sonora
+goldenhorse|F|en|Golden Horse Award for Best Original Film Song|Migliore canzone
+goldenhorse|F|en|Golden Horse Award for Best Film Editing|Miglior montaggio
+goldenhorse|F|en|Golden Horse Lifetime Achievement Award|Premio alla carriera
+goldenhorse|F|en|Golden Horse Audience Choice Award|Premio del pubblico
+rooster|F|en|Golden Rooster Award for Best Picture|Miglior film
+rooster|F|en|Golden Rooster Award for Best Director|Migliore regia
+rooster|F|en|Golden Rooster Award for Best Actor|Migliore attore
+rooster|F|en|Golden Rooster Award for Best Actress|Migliore attrice
+rooster|F|en|Golden Rooster Award for Best Supporting Actor|Migliore attore non protagonista
+rooster|F|en|Golden Rooster Award for Best Supporting Actress|Migliore attrice non protagonista
+rooster|F|en|Golden Rooster Award for Best Writing|Migliore sceneggiatura
+rooster|F|en|Golden Rooster Award for Best Directorial Debut|Miglior regista esordiente
+rooster|F|en|Golden Rooster Award for Best Animation|Miglior film d'animazione
+rooster|F|en|Golden Rooster Award for Best Foreign Language Film|Miglior film straniero
+rooster|F|en|Golden Rooster Award for Lifetime Achievement|Premio alla carriera
+hundred|F|en|Hundred Flowers Award for Best Picture|Miglior film
+hundred|F|en|Hundred Flowers Award for Best Director|Migliore regia
+hundred|F|en|Hundred Flowers Award for Best Actor|Migliore attore
+hundred|F|en|Hundred Flowers Award for Best Actress|Migliore attrice
+hundred|F|en|Hundred Flowers Award for Best Supporting Actor|Migliore attore non protagonista
+hundred|F|en|Hundred Flowers Award for Best Supporting Actress|Migliore attrice non protagonista
+hundred|F|en|Hundred Flowers Award for Best Co-produced Film|Miglior coproduzione
+hundred|F|en|Hundred Flowers Award for Best Chinese Opera Film|Miglior film d'opera cinese
+hundred|F|en|Hundred Flowers Award for Best Animation|Miglior film d'animazione
+hundred|F|en|Hundred Flowers Award for Best Cinematography|Migliore fotografia
+hundred|F|en|Hundred Flowers Award for Best Original Score|Migliore colonna sonora
+hundred|F|en|Hundred Flowers Award for Best Art Direction|Migliore scenografia
+hkfa|F|en|Hong Kong Film Award for Best Film|Miglior film
+hkfa|F|en|Hong Kong Film Award for Best Director|Migliore regia
+hkfa|F|en|Hong Kong Film Award for Best Screenplay|Migliore sceneggiatura
+hkfa|F|en|Hong Kong Film Award for Best Actor|Migliore attore
+hkfa|F|en|Hong Kong Film Award for Best Actress|Migliore attrice
+hkfa|F|en|Hong Kong Film Award for Best Supporting Actor|Migliore attore non protagonista
+hkfa|F|en|Hong Kong Film Award for Best Supporting Actress|Migliore attrice non protagonista
+hkfa|F|en|Hong Kong Film Award for Best New Performer|Migliore esordiente
+hkfa|F|en|Hong Kong Film Award for Best New Director|Miglior regista esordiente
+hkfa|F|en|Hong Kong Film Award for Best Cinematography|Migliore fotografia
+hkfa|F|en|Hong Kong Film Award for Best Editing|Miglior montaggio
+hkfa|F|en|Hong Kong Film Award for Best Art Direction|Migliore scenografia
+hkfa|F|en|Hong Kong Film Award for Best Costume Make Up Design|Migliori costumi e trucco
+hkfa|F|en|Hong Kong Film Award for Best Action Choreography|Migliore coreografia d'azione
+hkfa|F|en|Hong Kong Film Award for Best Original Film Score|Migliore colonna sonora
+hkfa|F|en|Hong Kong Film Award for Best Sound Design|Miglior sonoro
+hkfa|F|en|Hong Kong Film Award for Best Original Film Song|Migliore canzone
+hkfa|F|en|Hong Kong Film Award for Best Visual Effects|Migliori effetti visivi
+hkfa|F|en|Hong Kong Film Award for Best Asian Chinese Language Film|Miglior film asiatico in lingua cinese
+hkfa|F|en|Hong Kong Film Award for Lifetime Achievement|Premio alla carriera
+hkfa|F|en|Hong Kong Film Award for Best Film from Mainland and Taiwan|Miglior film di Cina e Taiwan
+japanacademy|F|en|Japan Academy Film Prize for Picture of the Year|Miglior film
+japanacademy|F|en|Japan Academy Film Prize for Director of the Year|Migliore regia
+japanacademy|F|en|Japan Academy Film Prize for Screenplay of the Year|Migliore sceneggiatura
+japanacademy|F|en|Japan Academy Film Prize for Outstanding Performance by an Actor in a Leading Role|Migliore attore
+japanacademy|F|en|Japan Academy Film Prize for Outstanding Performance by an Actress in a Leading Role|Migliore attrice
+japanacademy|F|en|Japan Academy Film Prize for Outstanding Performance by an Actor in a Supporting Role|Migliore attore non protagonista
+japanacademy|F|en|Japan Academy Film Prize for Outstanding Performance by an Actress in a Supporting Role|Migliore attrice non protagonista
+japanacademy|F|en|Japan Academy Film Prize for Outstanding Foreign Language Film|Miglior film straniero
+bluedragon|F|en|Blue Dragon Film Award for Best Film|Miglior film
+bluedragon|F|en|Blue Dragon Film Award for Best Director|Migliore regia
+bluedragon|F|en|Blue Dragon Film Award for Best Actor|Migliore attore
+bluedragon|F|en|Blue Dragon Film Award for Best Supporting Actor|Migliore attore non protagonista
+bluedragon|F|en|Blue Dragon Film Award for Best Supporting Actress|Migliore attrice non protagonista
+bluedragon|F|en|Blue Dragon Film Award for Best New Director|Miglior regista esordiente
+bluedragon|F|en|Blue Dragon Film Award for Best New Actor|Migliore attore esordiente
+bluedragon|F|en|Blue Dragon Film Award for Best New Actress|Migliore attrice esordiente
+bluedragon|F|en|Blue Dragon Film Award for Best Screenplay|Migliore sceneggiatura
+bluedragon|F|en|Blue Dragon Film Award for Best Short Film|Miglior cortometraggio
+bluedragon|F|en|Blue Dragon Film Award for Best Art Direction|Migliore scenografia
+bluedragon|F|en|Blue Dragon Film Award for Best Cinematography and Lighting|Migliore fotografia
+bluedragon|F|en|Blue Dragon Film Award for Best Editing|Miglior montaggio
+bluedragon|F|en|Blue Dragon Film Award for Best Music|Migliore colonna sonora
+bluedragon|F|en|Blue Dragon Film Award for Technical Award|Premio tecnico
+bluedragon|F|en|Blue Dragon Film Award for Best Actress|Migliore attrice
+baeksang|F|en|Baeksang Arts Award Grand Prize – Film|Gran premio (Daesang)
+baeksang|F|en|Baeksang Arts Award for Best Film|Miglior film
+baeksang|F|en|Baeksang Arts Award for Best Director – Film|Migliore regia
+baeksang|F|en|Baeksang Arts Award for Best New Director – Film|Miglior regista esordiente
+baeksang|F|en|Baeksang Arts Award for Best Screenplay – Film|Migliore sceneggiatura
+baeksang|F|en|Baeksang Arts Award for Best Actor – Film|Migliore attore
+baeksang|F|en|Baeksang Arts Award for Best Actress – Film|Migliore attrice
+baeksang|F|en|Baeksang Arts Award for Best Supporting Actor – Film|Migliore attore non protagonista
+baeksang|F|en|Baeksang Arts Award for Best Supporting Actress – Film|Migliore attrice non protagonista
+baeksang|F|en|Baeksang Arts Award for Best New Actor – Film|Migliore attore esordiente
+baeksang|F|en|Baeksang Arts Award for Best New Actress – Film|Migliore attrice esordiente
+baeksang|F|en|Baeksang Arts Award for Best Drama|Miglior film drammatico
+baeksang|F|en|Baeksang Arts Award for Most Popular Actor|Attore più amato|pers=1,col={'a':2}
+baeksang|F|en|Baeksang Arts Award for Most Popular Actress|Attrice più amata|pers=1,col={'a':2}
+nfaindia|F|en|National Film Award for Best Feature Film|Miglior film
+nfaindia|F|en|National Film Award for Best Children's Film|Miglior film per ragazzi
+nfaindia|F|en|National Film Award for Best Direction|Migliore regia
+nfaindia|F|en|National Film Award for Best Popular Film Providing Wholesome Entertainment|Miglior film popolare
+nfaindia|F|en|National Film Award for Best Debut Film of a Director|Miglior regista esordiente
+nfaindia|F|en|National Film Award for Best Bengali Feature Film|Miglior film in bengalese
+nfaindia|F|en|National Film Award for Best Hindi Feature Film|Miglior film in hindi
+nfaindia|F|en|National Film Award for Best Kannada Feature Film|Miglior film in kannada
+nfaindia|F|en|National Film Award for Best Malayalam Feature Film|Miglior film in malayalam
+nfaindia|F|en|National Film Award for Best Marathi Feature Film|Miglior film in marathi
+nfaindia|F|en|National Film Award for Best Tamil Feature Film|Miglior film in tamil
+nfaindia|F|en|National Film Award for Best Telugu Feature Film|Miglior film in telugu
+nfaindia|F|en|National Film Award for Best Actor in a Leading Role|Migliore attore
+nfaindia|F|en|National Film Award for Best Actress in a Leading Role|Migliore attrice
+nfaindia|F|en|National Film Award for Best Music Direction|Migliore colonna sonora
+nfaindia|F|en|National Film Award for Best Male Playback Singer|Migliore cantante di playback, uomini
+nfaindia|F|en|National Film Award for Best Screenplay|Migliore sceneggiatura
+nfaindia|F|en|National Film Award for Best Cinematography|Migliore fotografia
+nfaindia|F|en|National Film Award for Best Female Playback Singer|Migliore cantante di playback, donne
+nfaindia|F|en|National Film Award for Best Lyrics|Migliori testi delle canzoni
+nfaindia|F|en|National Film Award for Best Child Artist|Miglior interprete bambino
+nfaindia|F|en|National Film Award for Best Sound Design|Miglior sonoro
+nfaindia|F|en|National Film Award for Best Editing|Miglior montaggio
+nfaindia|F|en|National Film Award for Best Production Design|Migliore scenografia
+nfaindia|F|en|National Film Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+nfaindia|F|en|National Film Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+nfaindia|F|en|National Film Award for Best Costume Design|Migliori costumi
+nfaindia|F|en|National Film Award for Best Choreography|Migliore coreografia
+nfaindia|F|en|National Film Award for Best Make-up|Miglior trucco
+nfaindia|F|en|National Film Award for Best Stunt Choreography|Migliori controfigure
+nfaindia|F|en|National Film Award for Best Animation Film|Miglior film d'animazione
+nfaindia|F|en|National Film Award for Best Documentary|Miglior documentario
+nfaindia|F|en|National Film Award for Best Script|Migliore sceneggiatura
+nfaindia|F|en|National Film Award for Second Best Feature Film|Secondo miglior film
+nfaindia|F|en|National Film Award – Special Jury Award (feature film)|Premio speciale
+nfaindia|F|en|National Film Award for Best Animated Film|Miglior film d'animazione
+nfaindia|F|en|National Film Award for Best VFX Supervisor|Migliori effetti visivi
+nfaindia|F|en|National Film Award for Best Short Film (Up to 30 Min)|Miglior cortometraggio
+filmfare|F|en|Filmfare Award for Best Film|Miglior film
+filmfare|F|en|Filmfare Award for Best Director|Migliore regia
+filmfare|F|en|Filmfare Award for Best Actor|Migliore attore
+filmfare|F|en|Filmfare Award for Best Actress|Migliore attrice
+filmfare|F|en|Filmfare Award for Best Music Director|Migliore colonna sonora
+filmfare|F|en|Filmfare Award for Best Supporting Actor|Migliore attore non protagonista
+filmfare|F|en|Filmfare Award for Best Supporting Actress|Migliore attrice non protagonista
+filmfare|F|en|Filmfare Award for Best Male Debut|Migliore attore esordiente
+filmfare|F|en|Filmfare Award for Best Female Debut|Migliore attrice esordiente
+filmfare|F|en|Filmfare Award for Best Debut Director|Miglior regista esordiente
+filmfare|F|en|Filmfare Award for Best Lyricist|Migliori testi delle canzoni
+filmfare|F|en|Filmfare Award for Best Male Playback Singer|Migliore cantante di playback, uomini
+filmfare|F|en|Filmfare Award for Best Female Playback Singer|Migliore cantante di playback, donne
+filmfare|F|en|Filmfare Award for Best Performance in a Comic Role|Migliore interpretazione comica
+filmfare|F|en|Filmfare Award for Best Performance in a Negative Role|Miglior cattivo
+filmfare|F|en|Filmfare Award for Best Documentary|Miglior documentario
+filmfare|F|en|Filmfare Award for Best Story|Miglior soggetto
+filmfare|F|en|Filmfare Award for Best Screenplay|Migliore sceneggiatura
+filmfare|F|en|Filmfare Award for Best Dialogue|Migliori dialoghi
+filmfare|F|en|Filmfare Award for Best Action|Migliore scena d'azione
+filmfare|F|en|Filmfare Award for Best Art Direction|Migliore scenografia
+filmfare|F|en|Filmfare Award for Best Background Score|Miglior commento musicale
+filmfare|F|en|Filmfare Award for Best Editing|Miglior montaggio
+filmfare|F|en|Filmfare Award for Best Choreography|Migliore coreografia
+filmfare|F|en|Filmfare Award for Best Costume Design|Migliori costumi
+filmfare|F|en|Filmfare Award for Best Scene of the Year|Scena dell'anno
+filmfare|F|en|Filmfare Award for Best Cinematography|Migliore fotografia
+filmfare|F|en|Filmfare Award for Best Sound Design|Miglior sonoro
+aacta|F|en|AACTA Award for Best Film|Miglior film
+aacta|F|en|AACTA Award for Best Short Animation|Miglior cortometraggio d'animazione
+aacta|F|en|AACTA International Award for Best Film|Miglior film (premi internazionali)
+aacta|F|en|AACTA Award for Best Feature Length Documentary|Miglior documentario
+aacta|F|en|AACTA Award for Best Direction|Migliore regia
+aacta|F|en|AACTA Award for Best Actress in a Leading Role|Migliore attrice
+aacta|F|en|AACTA Award for Best Actor in a Leading Role|Migliore attore
+aacta|F|en|AACTA Award for Best Supporting Actress in Film|Migliore attrice non protagonista
+aacta|F|en|AACTA Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+aacta|F|en|AACTA Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+aacta|F|en|AACTA Award for Best Original Screenplay|Migliore sceneggiatura originale
+aacta|F|en|AACTA Award for Best Original Music Score|Migliore colonna sonora
+aacta|F|en|AACTA Award for Best Costume Design|Migliori costumi
+aacta|F|en|AACTA Award for Best Documentary Under One Hour|Miglior documentario breve
+aacta|F|en|AACTA Award for Best Direction in a Documentary|Migliore regia di documentario
+aacta|F|en|AACTA Award for Best Young Actor|Miglior giovane interprete
+aacta|F|en|AACTA International Award for Best Actor|Migliore attore (premi internazionali)
+aacta|F|en|AACTA International Award for Best Actress|Migliore attrice (premi internazionali)
+aacta|F|en|AACTA International Award for Best Supporting Actor|Migliore attore non protagonista (premi internazionali)
+aacta|F|en|AACTA International Award for Best Supporting Actress|Migliore attrice non protagonista (premi internazionali)
+aacta|F|en|AACTA International Award for Best Direction|Migliore regia (premi internazionali)
+aacta|F|en|AACTA International Award for Best Screenplay|Migliore sceneggiatura (premi internazionali)
+aacta|F|en|AACTA Award for Outstanding Achievement in Short Film Screen Craft|Miglior cortometraggio
+aacta|F|en|AACTA Award for Best Screenplay, Original or Adapted|Migliore sceneggiatura
+aacta|F|en|AACTA Award for Best Cinematography|Migliore fotografia
+aacta|F|en|AACTA Award for Best Editing|Miglior montaggio
+aacta|F|en|AACTA Award for Best Production Design|Migliore scenografia
+aacta|F|en|AACTA Award for Best Sound|Miglior sonoro
+aacta|F|en|AACTA Award for Best Visual Effects or Animation|Migliori effetti visivi o animazione
+aacta|F|en|AACTA Award for Best Hair and Makeup|Migliori acconciature
+csa|F|en|Canadian Screen Award for Best Feature Length Documentary|Miglior documentario
+csa|F|en|Canadian Screen Award for Best Motion Picture|Miglior film
+csa|F|en|Canadian Screen Award for Best Short Documentary|Miglior cortometraggio documentario
+csa|F|en|Canadian Screen Award for Best Live Action Short Drama|Miglior cortometraggio di finzione
+csa|F|en|Canadian Screen Award for Best Animated Short|Miglior cortometraggio d'animazione
+csa|F|en|Canadian Screen Award for Best Director|Migliore regia
+csa|F|en|Canadian Screen Award for Best Screenplay|Migliore sceneggiatura
+csa|F|en|Canadian Screen Award for Best Lead Performance in a Comedy Film|Migliore interpretazione in una commedia
+csa|F|en|Canadian Screen Award for Best Lead Performance in a Drama Film|Migliore interpretazione in un film drammatico
+csa|F|en|Canadian Screen Award for Best Supporting Performance in a Comedy Film|Migliore interpretazione non protagonista in una commedia
+csa|F|en|Canadian Screen Award for Best Supporting Performance in a Drama Film|Migliore interpretazione non protagonista in un film drammatico
+csa|F|en|Canadian Screen Award for Best Performance in a Live Action Short Drama|Migliore interpretazione in un cortometraggio
+csa|F|en|Canadian Screen Award for Best Art Direction/Production Design|Migliore scenografia
+csa|F|en|Canadian Screen Award for Best Casting in a Film|Miglior casting
+csa|F|en|Canadian Screen Award for Best Cinematography|Migliore fotografia
+csa|F|en|Canadian Screen Award for Best Cinematography in a Documentary|Migliore fotografia di documentario
+csa|F|en|Canadian Screen Award for Best Editing|Miglior montaggio
+csa|F|en|Canadian Screen Award for Best Editing in a Documentary|Miglior montaggio di documentario
+csa|F|en|Canadian Screen Award for Best Costume Design|Migliori costumi
+csa|F|en|Canadian Screen Award for Best Makeup|Miglior trucco
+csa|F|en|Canadian Screen Award for Best Hair|Migliori acconciature
+csa|F|en|Canadian Screen Award for Best Original Score|Migliore colonna sonora
+csa|F|en|Canadian Screen Award for Best Original Song|Migliore canzone
+csa|F|en|Canadian Screen Award for Best Original Music in a Documentary|Migliore colonna sonora di documentario
+csa|F|en|Canadian Screen Award for Best Visual Effects|Migliori effetti visivi
+csa|F|en|Canadian Screen Award for Best Sound Mixing|Miglior sonoro
+csa|F|en|Canadian Screen Award for Best Sound Design in a Documentary|Miglior sonoro di documentario
+csa|F|en|Canadian Screen Award for Best Stunt Coordination|Migliori controfigure
+csa|F|en|Canadian Screen Award for Best Lead Performance in a Film|Migliore interpretazione
+csa|F|en|Canadian Screen Award for Best Actor|Migliore attore
+csa|F|en|Canadian Screen Award for Best Actress|Migliore attrice
+csa|F|en|Canadian Screen Award for Best Supporting Performance in a Film|Migliore interpretazione non protagonista
+csa|F|en|Canadian Screen Award for Best Supporting Actor|Migliore attore non protagonista
+csa|F|en|Canadian Screen Award for Best Supporting Actress|Migliore attrice non protagonista
+csa|F|en|John Dunning Best First Feature Award|Miglior opera prima
+csa|F|en|Genie Award for Best Performance by a Foreign Actor|Migliore attore straniero
+csa|F|en|Genie Award for Best Performance by a Foreign Actress|Migliore attrice straniera
+csa|F|en|Genie Award for Best Theatrical Short Film|Miglior cortometraggio
+nika|F|en|Nika Award for Best Picture|Miglior film
+nika|F|en|Nika Award for Best Film of the CIS and Baltic States|Miglior film della CSI e del Baltico
+nika|F|en|Nika Award for Best Director|Migliore regia
+nika|F|en|Nika Award for Discovery of the Year|Rivelazione dell'anno
+nika|F|en|Nika Award for Best Supporting Performance|Migliore interpretazione non protagonista
+goldeneagle|F|en|Golden Eagle Award for Best Nonfiction Film (Russia)|Miglior film di finzione
+goldeneagle|F|en|Golden Eagle Award for Best Leading Actress (Russia)|Migliore attrice
+goldeneagle|F|en|Golden Eagle Award for Best Leading Actor (Russia)|Migliore attore
+goldeneagle|F|en|Golden Eagle Award for Best Cinematography|Migliore fotografia
+goldeneagle|F|en|Golden Eagle Award for Best Motion Picture|Miglior film
+goldeneagle|F|en|Golden Eagle Award for Best Original Score|Migliore colonna sonora
+goldeneagle|F|en|Golden Eagle Award for Best Animation|Miglior film d'animazione
+goldeneagle|F|en|Golden Eagle Award for Best Foreign Language Film|Miglior film straniero
+ariel|F|en|Ariel Award for Best Picture|Miglior film|yf=lambda t:{1945:1947,1946:1947,1950:1952}.get(anni(t),anni(t)+(anni(t)<1950))
+ariel|F|en|Ariel Award for Best Director|Migliore regia
+ariel|F|en|Ariel Award for Best Actress|Migliore attrice
+ariel|F|en|Ariel Award for Best Actor|Migliore attore
+ariel|F|en|Ariel Award for Best Supporting Actor|Migliore attore non protagonista
+ariel|F|en|Ariel Award for Best Supporting Actress|Migliore attrice non protagonista
+ariel|F|en|Ariel Award for Best Breakthrough Performance|Migliore esordiente
+ariel|F|en|Ariel Award for Best Ibero-American Film|Miglior film iberoamericano
+platino|F|en|Platino Award for Best Ibero-American Film|Miglior film iberoamericano
+platino|F|en|Platino Award for Best Ibero-American Comedy Film|Migliore commedia iberoamericana
+platino|F|en|Platino Award for Best Director|Migliore regia
+platino|F|en|Platino Award for Best Actor|Migliore attore
+platino|F|en|Platino Award for Best Actress|Migliore attrice
+platino|F|en|Platino Award for Best Supporting Actor|Migliore attore non protagonista
+platino|F|en|Platino Award for Best Supporting Actress|Migliore attrice non protagonista
+platino|F|en|Platino Award for Best Screenplay|Migliore sceneggiatura
+platino|F|en|Platino Award for Best Original Score|Migliore colonna sonora
+platino|F|en|Platino Award for Best Animated Film|Miglior film d'animazione
+platino|F|en|Platino Award for Best Documentary|Miglior documentario
+platino|F|en|Platino Award for Best First Feature Film|Miglior opera prima
+platino|F|en|Platino Award for Best Film Editing|Miglior montaggio
+platino|F|en|Platino Award for Best Art Direction|Migliore scenografia
+platino|F|en|Platino Award for Best Cinematography|Migliore fotografia
+platino|F|en|Platino Award for Best Sound|Miglior sonoro
+platino|F|en|Platino Honorary Award|Premio alla carriera
+platino|F|en|Platino Award for Film and Values Education|Premio cinema ed educazione ai valori
+gaudi|F|en|Gaudí Award for Best Actor|Migliore attore
+gaudi|F|en|Gaudí Award for Best Actress|Migliore attrice
+feroz|F|en|Feroz Award for Best Drama Film|Miglior film drammatico
+feroz|F|en|Feroz Award for Best Comedy Film|Migliore commedia
+feroz|F|en|Feroz Award for Best Director|Migliore regia
+feroz|F|en|Feroz Award for Best Main Actor in a Film|Migliore attore
+feroz|F|en|Feroz Award for Best Main Actress in a Film|Migliore attrice
+feroz|F|en|Feroz Award for Best Supporting Actor in a Film|Migliore attore non protagonista
+feroz|F|en|Feroz Award for Best Supporting Actress in a Film|Migliore attrice non protagonista
+feroz|F|en|Feroz Award for Best Screenplay|Migliore sceneggiatura
+feroz|F|en|Feroz Award for Best Original Soundtrack|Migliore colonna sonora
+feroz|F|en|Feroz Award for Best Trailer|Miglior trailer
+feroz|F|en|Feroz Award for Best Film Poster|Miglior manifesto
+afa|F|en|Asian Film Award for Best Film|Miglior film
+afa|F|en|Asian Film Award for Best Director|Migliore regia
+afa|F|en|Asian Film Award for Best Actor|Migliore attore
+afa|F|en|Asian Film Award for Best Actress|Migliore attrice
+afa|F|en|Asian Film Award for Best Screenplay|Migliore sceneggiatura
+afa|F|en|Asian Film Award for Best Supporting Actor|Migliore attore non protagonista
+afa|F|en|Asian Film Award for Best Supporting Actress|Migliore attrice non protagonista
+afa|F|en|Asian Film Award for Best New Director|Miglior regista esordiente
+afa|F|en|Asian Film Award for Best Newcomer|Migliore esordiente
+afa|F|en|Asian Film Award for Best Costume Design|Migliori costumi
+lfcc|F|en|London Film Critics' Circle Award for Film of the Year|Miglior film
+lfcc|F|en|London Film Critics' Circle Award for Foreign Language Film of the Year|Miglior film straniero
+lfcc|F|en|London Film Critics' Circle Award for Director of the Year|Migliore regia
+lfcc|F|en|London Film Critics' Circle Award for Screenwriter of the Year|Migliore sceneggiatura
+lfcc|F|en|London Film Critics' Circle Award for Actor of the Year|Migliore attore
+lfcc|F|en|London Film Critics' Circle Award for Actress of the Year|Migliore attrice
+lfcc|F|en|London Film Critics' Circle Award for Supporting Actor of the Year|Migliore attore non protagonista
+lfcc|F|en|London Film Critics' Circle Award for Supporting Actress of the Year|Migliore attrice non protagonista
+lfcc|F|en|London Film Critics' Circle Award for Technical Achievement|Premio tecnico
+lfcc|F|en|London Film Critics' Circle Award for British Actor of the Year|Migliore attore britannico
+lfcc|F|en|London Film Critics' Circle Award for British Actress of the Year|Migliore attrice britannica
+lfcc|F|en|London Film Critics' Circle Award for British or Irish Film of the Year|Miglior film britannico
+lfcc|F|en|London Film Critics' Circle Award for British Performer of the Year|Migliore interprete britannico
+lfcc|F|en|London Film Critics' Circle Award for British Supporting Actor of the Year|Migliore attore britannico non protagonista
+lfcc|F|en|London Film Critics' Circle Award for British Supporting Actress of the Year|Migliore attrice britannica non protagonista
+satellite|F|en|Satellite Award for Best Animated or Mixed Media Feature|Miglior film d'animazione
+satellite|F|en|Satellite Award for Best Art Direction and Production Design|Migliore scenografia
+satellite|F|en|Satellite Award for Best Cast – Motion Picture|Miglior cast
+satellite|F|en|Satellite Award for Best Cinematography|Migliore fotografia
+satellite|F|en|Satellite Award for Best Costume Design|Migliori costumi
+satellite|F|en|Satellite Award for Best Director|Migliore regia
+satellite|F|en|Satellite Award for Best Documentary Film|Miglior documentario
+satellite|F|en|Satellite Award for Best Editing|Miglior montaggio
+satellite|F|en|Satellite Award for Best Foreign Language Film|Miglior film straniero
+satellite|F|en|Satellite Award for Best Original Score|Migliore colonna sonora
+satellite|F|en|Satellite Award for Best Original Song|Migliore canzone
+satellite|F|en|Satellite Award for Best Adapted Screenplay|Migliore sceneggiatura non originale
+satellite|F|en|Satellite Award for Best Original Screenplay|Migliore sceneggiatura originale
+satellite|F|en|Satellite Award for Best Sound|Miglior sonoro
+satellite|F|en|Satellite Award for Best Visual Effects|Migliori effetti visivi
+satellite|F|en|Satellite Award for Best Motion Picture|Miglior film
+satellite|F|en|Satellite Award for Best Actor in a Motion Picture|Migliore attore
+satellite|F|en|Satellite Award for Best Actress in a Motion Picture|Migliore attrice
+satellite|F|en|Satellite Award for Best Actor in a Supporting Role|Migliore attore non protagonista
+satellite|F|en|Satellite Award for Best Actress in a Supporting Role|Migliore attrice non protagonista
+kinema|F|en|Kinema Junpo Award for Best Actress|Migliore attrice
+kinema|F|en|Kinema Junpo Award for Best Film of the Year|Miglior film|dy=1
+mainichi|F|en|Mainichi Film Award for Best Animation Film|Miglior film d'animazione
+mainichi|F|en|Mainichi Film Award for Best Film|Miglior film
+mainichi|F|en|Mainichi Film Award for Excellence Film|Film d'eccellenza
+mainichi|F|en|Mainichi Film Award for Best Director|Migliore regia
+mainichi|F|en|Mainichi Film Award for Best Cinematography|Migliore fotografia
+mainichi|F|en|Mainichi Film Award for Best Art Direction|Migliore scenografia
+mainichi|F|en|Mainichi Film Award for Best Lead Performance|Migliore interpretazione
+mainichi|F|en|Mainichi Film Award for Best Supporting Performance|Migliore interpretazione non protagonista
+mainichi|F|en|Mainichi Film Award for Best Actor|Migliore attore
+mainichi|F|en|Mainichi Film Award for Best Supporting Actor|Migliore attore non protagonista
+mainichi|F|en|Mainichi Film Award for Best Actress|Migliore attrice
+mainichi|F|en|Mainichi Film Award for Best Supporting Actress|Migliore attrice non protagonista
+mainichi|F|en|Mainichi Film Award for Foreign Film Best One Award|Miglior film straniero
+mainichi|F|en|Mainichi Film Award for Best Screenplay|Migliore sceneggiatura
+mainichi|F|en|Mainichi Film Award for Best Music|Migliore colonna sonora
+mainichi|F|en|Mainichi Film Award for Best Sound Recording|Miglior sonoro
+blueribbon|F|en|Blue Ribbon Award for Best Newcomer|Migliore esordiente
+blueribbon|F|en|Blue Ribbon Award for Best Actor|Migliore attore
+blueribbon|F|en|Blue Ribbon Award for Best Actress|Migliore attrice
+blueribbon|F|en|Blue Ribbon Award for Best Film|Miglior film
+blueribbon|F|en|Blue Ribbon Award for Best Supporting Actor|Migliore attore non protagonista
+blueribbon|F|en|Blue Ribbon Award for Best Supporting Actress|Migliore attrice non protagonista
+blueribbon|F|en|Blue Ribbon Award for Best Director|Migliore regia
+blueribbon|F|en|Blue Ribbon Award for Best Foreign Film|Miglior film straniero
+blueribbon|F|en|Blue Ribbon Award for Best Screenplay|Migliore sceneggiatura
+blueribbon|F|en|Blue Ribbon Award for Best Cinematography|Migliore fotografia
+blueribbon|F|en|Blue Ribbon Awards Special Award|Premio speciale
+ifta|F|en|IFTA Award for Best Lead Actor – Film|Migliore attore
+ifta|F|en|IFTA Award for Best Lead Actress – Film|Migliore attrice
+ifta|F|en|IFTA Award for Best Supporting Actor – Film|Migliore attore non protagonista
+ifta|F|en|IFTA Award for Best Supporting Actress – Film|Migliore attrice non protagonista
+ifta|F|en|IFTA Award for Best International Actor|Migliore attore internazionale
+ifta|F|en|IFTA Award for Best International Actress|Migliore attrice internazionale
+ifta|F|en|IFTA Award for Best International Film|Miglior film straniero
+bifa|F|en|British Independent Film Award for Best Director|Migliore regia
+bifa|F|en|British Independent Film Award for Best Screenplay|Migliore sceneggiatura
+bifa|F|en|British Independent Film Award for Best Lead Performance|Migliore interpretazione
+bifa|F|en|British Independent Film Award for Best Supporting Performance|Migliore interpretazione non protagonista
+bifa|F|en|British Independent Film Award for Best Joint Lead Performance|Migliore interpretazione
+bifa|F|en|British Independent Film Award for Breakthrough Performance|Migliore esordiente
+bifa|F|en|British Independent Film Award for Best Documentary|Miglior documentario
+bifa|F|en|British Independent Film Award for Best British Short Film|Miglior cortometraggio britannico
+bifa|F|en|British Independent Film Award for Best International Independent Film|Miglior film indipendente
+bifa|F|en|British Independent Film Award for Best Casting|Miglior casting
+bifa|F|en|British Independent Film Award for Best Cinematography|Migliore fotografia
+bifa|F|en|British Independent Film Award for Best Costume Design|Migliori costumi
+bifa|F|en|British Independent Film Award for Best Editing|Miglior montaggio
+bifa|F|en|British Independent Film Award for Best Effects|Migliori effetti visivi
+bifa|F|en|British Independent Film Award for Best Make-Up & Hair Design|Miglior trucco
+bifa|F|en|British Independent Film Award for Best Music|Migliore colonna sonora
+bifa|F|en|British Independent Film Award for Best Production Design|Migliore scenografia
+bifa|F|en|British Independent Film Award for Best Sound|Miglior sonoro
+bifa|F|en|British Independent Film Award – The Douglas Hickox Award|Miglior regista esordiente
+bifa|F|en|British Independent Film Award for Best Debut Screenwriter|Migliore sceneggiatura d'esordio
+bifa|F|en|British Independent Film Award for Breakthrough Producer|Miglior produttore esordiente
+bifa|F|en|British Independent Film Award – The Raindance Maverick Award|Miglior film a basso budget
+bifa|F|en|British Independent Film Award – The Richard Harris Award|Premio alla carriera
+bifa|F|en|British Independent Film Award for Best Technical Achievement|Premio tecnico
+bifa|F|en|British Independent Film Award for Best British Independent Film|Miglior film
+bifa|F|en|British Independent Film Award for Best Performance by an Actor in a British Independent Film|Migliore attore
+bifa|F|en|British Independent Film Award for Best Performance by an Actress in a British Independent Film|Migliore attrice
+bifa|F|en|British Independent Film Award for Best Supporting Actor|Migliore attore non protagonista
+bifa|F|en|British Independent Film Award for Best Supporting Actress|Migliore attrice non protagonista
+cannes|F|en|Palme d'Or|Palma d'oro|m=1
+cannes|F|en|Grand Prix (Cannes Film Festival)|Grand Prix
+cannes|F|en|Jury Prize (Cannes Film Festival)|Premio della giuria
+cannes|F|en|Caméra d'Or|Caméra d'or (miglior opera prima)
+cannes|F|en|Un Certain Regard|Premio Un Certain Regard
+cannes|F|en|Short Film Palme d'Or|Palma d'oro del cortometraggio
+cannes|F|en|Cannes Film Festival Award for Best Director|Migliore regia
+cannes|F|en|Cannes Film Festival Award for Best Actor|Migliore attore
+cannes|F|en|Cannes Film Festival Award for Best Actress|Migliore attrice
+cannes|F|en|Cannes Film Festival Award for Best Screenplay|Migliore sceneggiatura
+cannes|F|en|CST Award for Best Artist-Technician|Premio tecnico
+cannes|F|en|Prize of the Ecumenical Jury|Premio della giuria ecumenica|sel='Cannes'
+cannes|F|en|François Chalais Prize|Premio François Chalais
+cannes|F|en|L'Œil d'or|L'Œil d'or (miglior documentario)
+cannes|F|en|Queer Palm|Queer Palm
+cannes|F|en|Cannes Soundtrack Award|Migliore colonna sonora|sel='^Winners'
+cannes|F|en|Honorary Palme d'Or|Palma d'oro onoraria|pers=1
+cannes|F|en|Palm Dog Award|Palm Dog|win='tutte',piu_=True
+venezia|F|en|Golden Lion|Leone d'oro|m=1
+venezia|F|en|Silver Lion|Leone d'argento, migliore regia|sel='Best Direction'
+venezia|F|en|Silver Lion|Leone d'argento, miglior opera prima|sel='Best First'
+venezia|F|en|Silver Lion|Leone d'argento, migliore sceneggiatura|sel='Best Screenplay'
+venezia|F|en|Silver Lion|Leone d'argento, miglior cortometraggio|sel='Best Short'
+venezia|F|en|Silver Lion|Leone d'argento per la rivelazione|sel='Revelation'
+venezia|F|en|Orizzonti|Premio Orizzonti, miglior film|sel='Best Film'
+venezia|F|en|Orizzonti|Premio Orizzonti, premio speciale della giuria|sel='Special Jury'
+venezia|F|en|Orizzonti|Premio Orizzonti, migliore regia|sel='Best Director'
+venezia|F|en|Orizzonti|Premio Orizzonti, migliore attrice|sel='Best Actress'
+venezia|F|en|Orizzonti|Premio Orizzonti, migliore attore|sel='Best Actor'
+venezia|F|en|Orizzonti|Premio Orizzonti, migliore sceneggiatura|sel='Best Screenplay'
+venezia|F|en|Orizzonti|Premio Orizzonti, miglior cortometraggio|sel='Best Short'
+venezia|F|en|Orizzonti|Premio Orizzonti, miglior documentario|sel='Best Documentary'
+venezia|F|en|Orizzonti|Premio Orizzonti, miglior mediometraggio|sel='Medium'
+venezia|F|en|Volpi Cup for Best Actress|Coppa Volpi, migliore attrice
+venezia|F|en|Volpi Cup for Best Actor|Coppa Volpi, migliore attore
+venezia|F|en|Marcello Mastroianni Award|Premio Marcello Mastroianni (attore emergente)
+venezia|F|en|Grand Jury Prize (Venice Film Festival)|Gran premio della giuria
+venezia|F|en|Special Jury Prize (Venice Film Festival)|Premio speciale della giuria
+venezia|F|en|Venice Film Festival Award for Best Screenplay|Migliore sceneggiatura
+venezia|F|en|Golden Lion for Lifetime Achievement|Leone d'oro alla carriera|pers=1
+venezia|F|en|Lion of the Future|Leone del futuro (miglior opera prima)
+venezia|F|en|Glory to the Filmmaker Award|Premio Glory to the Filmmaker|pers=1
+venezia|F|en|Golden Osella|Osella d'oro
+venezia|F|en|Queer Lion|Queer Lion
+berlino|F|en|Golden Bear|Orso d'oro|m=1
+berlino|F|en|Silver Bear Grand Jury Prize|Gran premio della giuria
+berlino|F|en|Silver Bear Jury Prize|Premio della giuria
+berlino|F|en|Silver Bear for Best Director|Migliore regia
+berlino|F|en|Silver Bear for Best Leading Performance|Migliore interpretazione
+berlino|F|en|Silver Bear for Best Supporting Performance|Migliore interpretazione non protagonista
+berlino|F|en|Silver Bear for Best Screenplay|Migliore sceneggiatura
+berlino|F|en|Silver Bear for Outstanding Artistic Contribution|Contributo artistico
+berlino|F|en|Honorary Golden Bear|Orso d'oro alla carriera|pers=1
+berlino|F|en|Short Film Golden Bear|Orso d'oro del cortometraggio
+berlino|F|en|Silver Bear for Best Short Film|Orso d'argento del cortometraggio
+berlino|F|en|Heiner Carow Prize|Premio Heiner Carow
+berlino|F|en|Teddy Award|Teddy Award
+berlino|F|en|Prize of the Ecumenical Jury|Premio della giuria ecumenica|sel='Berlin'
+berlino|F|en|Silver Bear for Best Actor|Migliore attore
+berlino|F|en|Silver Bear for Best Actress|Migliore attrice
+berlino|F|en|Alfred Bauer Prize|Premio Alfred Bauer
+locarno|F|en|Golden Leopard|Pardo d'oro|m=1
+locarno|F|en|Leopard of Honour|Pardo d'onore|pers=1
+locarno|F|en|Best Actor Award (Locarno International Film Festival)|Migliore attore
+locarno|F|en|Best Actress Award (Locarno International Film Festival)|Migliore attrice
+locarno|F|en|Best Performance Award (Locarno International Film Festival)|Migliore interpretazione
+locarno|F|en|Special Jury Prize (Locarno International Film Festival)|Premio speciale della giuria
+locarno|F|en|Golden Leopard – Filmmakers of the Present|Pardo d'oro, Cineasti del presente
+locarno|F|en|Prize of the Ecumenical Jury|Premio della giuria ecumenica|sel='Locarno'
+locarno|F|en|Vision Award (Locarno Film Festival)|Vision Award|pers=1
+sansebastian|F|en|Golden Shell|Concha de Oro|m=1
+sansebastian|F|en|Donostia Award|Premio Donostia alla carriera|pers=1
+sansebastian|F|en|Sebastiane Award|Premio Sebastiane
+sansebastian|F|en|Silver Shell for Best Director|Migliore regia
+sansebastian|F|en|Silver Shell for Best Leading Performance|Migliore interpretazione
+sansebastian|F|en|Silver Shell for Best Supporting Performance|Migliore interpretazione non protagonista
+sansebastian|F|en|Silver Shell for Best Actor|Migliore attore
+sansebastian|F|en|Silver Shell for Best Actress|Migliore attrice
+toronto|F|en|Toronto International Film Festival People's Choice Award|Premio del pubblico|m=1
+toronto|F|en|Toronto International Film Festival People's Choice Award: Documentaries|Premio del pubblico, documentari
+toronto|F|en|Toronto International Film Festival People's Choice Award: Midnight Madness|Premio del pubblico, Midnight Madness
+toronto|F|en|Toronto International Film Festival International People's Choice Award|Premio del pubblico, film internazionale
+toronto|F|en|Toronto International Film Festival Award for Best Canadian Film|Miglior film canadese
+toronto|F|en|Toronto International Film Festival Award for Best Canadian First Feature Film|Miglior opera prima canadese
+toronto|F|en|Toronto International Film Festival Award for Best Canadian Short Film|Miglior cortometraggio canadese
+toronto|F|en|Toronto International Film Festival Award for Best International Short Film|Miglior cortometraggio internazionale
+toronto|F|en|Toronto International Film Festival International Critics' Prizes|Premio della critica internazionale
+toronto|F|en|Toronto International Film Festival NETPAC Prize|Premio NETPAC
+toronto|F|en|Platform Prize|Premio Platform
+sundance|F|en|Grand Jury Prize Dramatic|Gran premio della giuria, film di finzione|m=1
+sundance|F|en|Grand Jury Prize Documentary|Gran premio della giuria, documentari|m=1
+sundance|F|en|Audience Award Dramatic|Premio del pubblico, film di finzione
+sundance|F|en|Audience Award Documentary|Premio del pubblico, documentari
+sundance|F|en|Alfred P. Sloan Prize|Premio Alfred P. Sloan (scienza)
+sundance|F|en|Directing Award Documentary|Migliore regia di documentario
+sundance|F|en|Directing Award Dramatic|Migliore regia, film di finzione
+sundance|F|en|Jonathan Oppenheim Editing Award|Miglior montaggio di documentario
+sundance|F|en|Waldo Salt Screenwriting Award|Migliore sceneggiatura
+karlovy|F|en|Crystal Globe (Karlovy Vary International Film Festival)|Globo di cristallo|m=1
+karlovy|F|en|Special Jury Prize (Karlovy Vary IFF)|Premio speciale della giuria
+karlovy|F|en|Best Director Award (Karlovy Vary IFF)|Migliore regia
+karlovy|F|en|Best Actress Award (Karlovy Vary IFF)|Migliore attrice
+karlovy|F|en|Best Actor Award (Karlovy Vary IFF)|Migliore attore
+ciak|L|it|Ciak d'oro alla carriera|Premio alla carriera|pers=1,tutte=1
+ciak|L|it|Ciak d'oro per i migliori costumi|Migliori costumi|
+ciak|L|it|Ciak d'oro per il miglior film|Miglior film|
+ciak|L|it|Ciak d'oro per il miglior regista|Migliore regia|
+ciak|L|it|Ciak d'oro per il migliore attore non protagonista|Migliore attore non protagonista|
+ciak|L|it|Ciak d'oro per il migliore attore protagonista|Migliore attore|
+ciak|L|it|Ciak d'oro per il migliore film straniero|Miglior film straniero|
+ciak|L|it|Ciak d'oro per il migliore manifesto|Miglior manifesto|
+ciak|L|it|Ciak d'oro per il migliore montaggio|Miglior montaggio|
+ciak|L|it|Ciak d'oro per il migliore produttore|Miglior produttore|
+ciak|L|it|Ciak d'oro per il migliore sonoro in presa diretta|Miglior sonoro|
+ciak|L|it|Ciak d'oro per la migliore attrice non protagonista|Migliore attrice non protagonista|
+ciak|L|it|Ciak d'oro per la migliore attrice protagonista|Migliore attrice|
+ciak|L|it|Ciak d'oro per la migliore colonna sonora|Migliore colonna sonora|
+ciak|L|it|Ciak d'oro per la migliore fotografia|Migliore fotografia|
+ciak|L|it|Ciak d'oro per la migliore opera prima|Miglior opera prima|
+ciak|L|it|Ciak d'oro per la migliore sceneggiatura|Migliore sceneggiatura|
+ciak|L|it|Ciak d'oro per la migliore scenografia|Migliore scenografia|
+david|L|it|David di Donatello alla carriera|Premio alla carriera|pers=1,tutte=1
+david|L|it|David di Donatello per i migliori costumi|Migliori costumi|
+david|L|it|David di Donatello per i migliori effetti speciali visivi|Migliori effetti visivi|
+david|L|it|David di Donatello per il miglior attore esordiente|Migliore attore esordiente|
+david|L|it|David di Donatello per il miglior attore non protagonista|Migliore attore non protagonista|
+david|L|it|David di Donatello per il miglior attore protagonista|Migliore attore|
+david|L|it|David di Donatello per il miglior attore straniero|Migliore attore straniero|
+david|L|it|David di Donatello per il miglior compositore|Migliore colonna sonora|
+david|L|it|David di Donatello per il miglior cortometraggio|Miglior cortometraggio|
+david|L|it|David di Donatello per il miglior documentario di lungometraggio|Miglior documentario|
+david|L|it|David di Donatello per il miglior film|Miglior film|
+david|L|it|David di Donatello per il miglior film dell'Unione europea|Miglior film dell'Unione europea|
+david|L|it|David di Donatello per il miglior film straniero|Miglior film straniero|
+david|L|it|David di Donatello per il miglior montatore|Miglior montaggio|
+david|L|it|David di Donatello per il miglior produttore|Miglior produttore|
+david|L|it|David di Donatello per il miglior produttore straniero|Miglior produttore straniero|
+david|L|it|David di Donatello per il miglior regista|Migliore regia|
+david|L|it|David di Donatello per il miglior regista esordiente|Miglior regista esordiente|
+david|L|it|David di Donatello per il miglior regista straniero|Miglior regista straniero|
+david|L|it|David di Donatello per il miglior suono|Miglior sonoro|
+david|L|it|David di Donatello per il miglior trucco|Miglior trucco|
+david|L|it|David di Donatello per la migliore acconciatura|Migliori acconciature|
+david|L|it|David di Donatello per la migliore attrice esordiente|Migliore attrice esordiente|
+david|L|it|David di Donatello per la migliore attrice non protagonista|Migliore attrice non protagonista|
+david|L|it|David di Donatello per la migliore attrice protagonista|Migliore attrice|storia=1
+david|L|it|David di Donatello per la migliore attrice straniera|Migliore attrice straniera|
+david|L|it|David di Donatello per la migliore canzone originale|Migliore canzone|canz=1
+david|L|it|David di Donatello per la migliore colonna musicale straniera|Migliore colonna sonora straniera|
+david|L|it|David di Donatello per la migliore sceneggiatura|Migliore sceneggiatura|
+david|L|it|David di Donatello per la migliore sceneggiatura non originale|Migliore sceneggiatura non originale|
+david|L|it|David di Donatello per la migliore sceneggiatura originale|Migliore sceneggiatura originale|
+david|L|it|David di Donatello per la migliore sceneggiatura straniera|Migliore sceneggiatura straniera|
+david|L|it|David di Donatello per la migliore scenografia|Migliore scenografia|
+globo|L|it|Globo d'oro al miglior attore|Migliore attore|
+globo|L|it|Globo d'oro al miglior attore rivelazione|Migliore attore esordiente|
+globo|L|it|Globo d'oro al miglior cortometraggio|Miglior cortometraggio|
+globo|L|it|Globo d'oro al miglior documentario|Miglior documentario|
+globo|L|it|Globo d'oro al miglior film|Miglior film|
+globo|L|it|Globo d'oro al miglior regista|Migliore regia|
+globo|L|it|Globo d'oro alla carriera|Premio alla carriera|pers=1,tutte=1
+globo|L|it|Globo d'oro alla miglior attrice|Migliore attrice|
+globo|L|it|Globo d'oro alla miglior attrice rivelazione|Migliore attrice esordiente|
+globo|L|it|Globo d'oro alla miglior commedia|Migliore commedia|
+globo|L|it|Globo d'oro alla miglior fotografia|Migliore fotografia|
+globo|L|it|Globo d'oro alla miglior musica|Migliore colonna sonora|
+globo|L|it|Globo d'oro alla miglior opera prima|Miglior opera prima|
+globo|L|it|Globo d'oro alla miglior sceneggiatura|Migliore sceneggiatura|
+nastri|L|it|Nastro d'argento ai migliori costumi|Migliori costumi|
+nastri|L|it|Nastro d'argento al miglior casting director|Miglior casting|
+nastri|L|it|Nastro d'argento al miglior cortometraggio|Miglior cortometraggio|
+nastri|L|it|Nastro d'argento al miglior documentario|Miglior documentario|
+nastri|L|it|Nastro d'argento al miglior documentario sul cinema|Miglior documentario sul cinema|
+nastri|L|it|Nastro d'argento al miglior doppiaggio|Miglior doppiaggio|
+nastri|L|it|Nastro d'argento al miglior film|Miglior film|
+nastri|L|it|Nastro d'argento al miglior produttore|Miglior produttore|
+nastri|L|it|Nastro d'argento al miglior regista|Migliore regia|
+nastri|L|it|Nastro d'argento al miglior regista esordiente|Miglior regista esordiente|
+nastri|L|it|Nastro d'argento al migliore attore esordiente|Migliore attore esordiente|
+nastri|L|it|Nastro d'argento al migliore attore in un film commedia|Migliore attore in una commedia|
+nastri|L|it|Nastro d'argento al migliore attore non protagonista|Migliore attore non protagonista|
+nastri|L|it|Nastro d'argento al migliore attore protagonista|Migliore attore|
+nastri|L|it|Nastro d'argento al migliore montaggio|Miglior montaggio|
+nastri|L|it|Nastro d'argento al migliore soggetto|Miglior soggetto|
+nastri|L|it|Nastro d'argento al migliore sonoro in presa diretta|Miglior sonoro|
+nastri|L|it|Nastro d'argento al regista del miglior film|Miglior film (premio al regista)|m=1
+nastri|L|it|Nastro d'argento al regista del miglior film straniero|Miglior film straniero|
+nastri|L|it|Nastro d'argento alla carriera|Premio alla carriera|pers=1,tutte=1
+nastri|L|it|Nastro d'argento alla migliore attrice esordiente|Migliore attrice esordiente|
+nastri|L|it|Nastro d'argento alla migliore attrice in un film commedia|Migliore attrice in una commedia|
+nastri|L|it|Nastro d'argento alla migliore attrice non protagonista|Migliore attrice non protagonista|
+nastri|L|it|Nastro d'argento alla migliore attrice protagonista|Migliore attrice|
+nastri|L|it|Nastro d'argento alla migliore canzone originale|Migliore canzone|canz=1
+nastri|L|it|Nastro d'argento alla migliore colonna sonora|Migliore colonna sonora|
+nastri|L|it|Nastro d'argento alla migliore commedia|Migliore commedia|
+nastri|L|it|Nastro d'argento alla migliore fotografia|Migliore fotografia|
+nastri|L|it|Nastro d'argento alla migliore sceneggiatura|Migliore sceneggiatura|
+nastri|L|it|Nastro d'argento alla migliore scenografia|Migliore scenografia|
+nastri|L|it|Nastro d'argento europeo|Nastro europeo|pers=1,tutte=1
+nastri|L|it|Nastro d'argento speciale|Premio speciale|pers=1,tutte=1
+david|L|it|David dello spettatore|David dello spettatore (film più visto)|tutte=1
+david|L|it|David Giovani|David Giovani (votato dagli studenti)
+david|L|it|David Europeo|David europeo
+david|L|it|David Franco Cristaldi|David Franco Cristaldi (produttore)|pers=1
+david|L|it|David Luchino Visconti|David Luchino Visconti|pers=1
+david|L|it|David René Clair|David René Clair|pers=1
+david|L|it|David Rivelazioni Italiane|David Rivelazioni italiane|pers=1,tutte=1
+pca|X|en|1st People's Choice Awards||anno=1975,cat_=preferiti
+pca|X|en|2nd People's Choice Awards||anno=1976,cat_=preferiti
+pca|X|en|3rd People's Choice Awards||anno=1977,cat_=preferiti
+pca|X|en|4th People's Choice Awards||anno=1978,cat_=preferiti
+pca|X|en|5th People's Choice Awards||anno=1979,cat_=preferiti
+pca|X|en|6th People's Choice Awards||anno=1980,cat_=preferiti
+pca|X|en|7th People's Choice Awards||anno=1981,cat_=preferiti
+pca|X|en|8th People's Choice Awards||anno=1982,cat_=preferiti
+pca|X|en|9th People's Choice Awards||anno=1983,cat_=preferiti
+pca|X|en|10th People's Choice Awards||anno=1984,cat_=preferiti
+pca|X|en|11th People's Choice Awards||anno=1985,cat_=preferiti
+pca|X|en|12th People's Choice Awards||anno=1986,cat_=preferiti
+pca|X|en|13th People's Choice Awards||anno=1987,cat_=preferiti
+pca|X|en|14th People's Choice Awards||anno=1988,cat_=preferiti
+pca|X|en|15th People's Choice Awards||anno=1989,cat_=preferiti
+pca|X|en|16th People's Choice Awards||anno=1990,cat_=preferiti
+pca|X|en|17th People's Choice Awards||anno=1991,cat_=preferiti
+pca|X|en|18th People's Choice Awards||anno=1992,cat_=preferiti
+pca|X|en|19th People's Choice Awards||anno=1993,cat_=preferiti
+pca|X|en|20th People's Choice Awards||anno=1994,cat_=preferiti
+pca|X|en|21st People's Choice Awards||anno=1995,cat_=preferiti
+pca|X|en|22nd People's Choice Awards||anno=1996,cat_=preferiti
+pca|X|en|23rd People's Choice Awards||anno=1997,cat_=preferiti
+pca|X|en|24th People's Choice Awards||anno=1998,cat_=preferiti
+pca|X|en|25th People's Choice Awards||anno=1999,cat_=preferiti
+pca|X|en|26th People's Choice Awards||anno=2000,cat_=preferiti
+pca|X|en|27th People's Choice Awards||anno=2001,cat_=preferiti
+pca|X|en|28th People's Choice Awards||anno=2002,cat_=preferiti
+pca|X|en|29th People's Choice Awards||anno=2003,cat_=preferiti
+pca|X|en|30th People's Choice Awards||anno=2004,cat_=preferiti
+pca|X|en|31st People's Choice Awards||anno=2005,cat_=preferiti
+pca|X|en|32nd People's Choice Awards||anno=2006,cat_=preferiti
+pca|X|en|33rd People's Choice Awards||anno=2007,cat_=preferiti
+pca|X|en|34th People's Choice Awards||anno=2008,cat_=preferiti
+pca|X|en|35th People's Choice Awards||anno=2009,cat_=preferiti
+pca|X|en|36th People's Choice Awards||anno=2010,cat_=preferiti
+pca|X|en|37th People's Choice Awards||anno=2011,cat_=preferiti
+pca|X|en|38th People's Choice Awards||anno=2012,cat_=preferiti
+pca|X|en|39th People's Choice Awards||anno=2013,cat_=preferiti
+pca|X|en|40th People's Choice Awards||anno=2014,cat_=preferiti
+pca|X|en|41st People's Choice Awards||anno=2015,cat_=preferiti
+pca|X|en|42nd People's Choice Awards||anno=2016,cat_=preferiti
+pca|X|en|43rd People's Choice Awards||anno=2017,cat_=preferiti
+pca|X|en|44th People's Choice Awards||anno=2018,cat_=preferiti
+pca|X|en|45th People's Choice Awards||anno=2019,cat_=preferiti
+pca|X|en|46th People's Choice Awards||anno=2020,cat_=preferiti
+pca|X|en|47th People's Choice Awards||anno=2021,cat_=preferiti
+pca|X|en|48th People's Choice Awards||anno=2022,cat_=preferiti
+pca|X|en|49th People's Choice Awards||anno=2024,cat_=preferiti
+kca|X|en|1987 Kids' Choice Awards||anno=1987,cat_=preferiti
+kca|X|en|1988 Kids' Choice Awards||anno=1988,cat_=preferiti
+kca|X|en|1989 Kids' Choice Awards||anno=1989,cat_=preferiti
+kca|X|en|1990 Kids' Choice Awards||anno=1990,cat_=preferiti
+kca|X|en|1991 Kids' Choice Awards||anno=1991,cat_=preferiti
+kca|X|en|1992 Kids' Choice Awards||anno=1992,cat_=preferiti
+kca|X|en|1994 Kids' Choice Awards||anno=1994,cat_=preferiti
+kca|X|en|1995 Kids' Choice Awards||anno=1995,cat_=preferiti
+kca|X|en|1996 Kids' Choice Awards||anno=1996,cat_=preferiti
+kca|X|en|1997 Kids' Choice Awards||anno=1997,cat_=preferiti
+kca|X|en|1998 Kids' Choice Awards||anno=1998,cat_=preferiti
+kca|X|en|1999 Kids' Choice Awards||anno=1999,cat_=preferiti
+kca|X|en|2000 Kids' Choice Awards||anno=2000,cat_=preferiti
+kca|X|en|2001 Kids' Choice Awards||anno=2001,cat_=preferiti
+kca|X|en|2002 Kids' Choice Awards||anno=2002,cat_=preferiti
+kca|X|en|2003 Kids' Choice Awards||anno=2003,cat_=preferiti
+kca|X|en|2004 Kids' Choice Awards||anno=2004,cat_=preferiti
+kca|X|en|2005 Kids' Choice Awards||anno=2005,cat_=preferiti
+kca|X|en|2006 Kids' Choice Awards||anno=2006,cat_=preferiti
+kca|X|en|2007 Kids' Choice Awards||anno=2007,cat_=preferiti
+kca|X|en|2008 Kids' Choice Awards||anno=2008,cat_=preferiti
+kca|X|en|2009 Kids' Choice Awards||anno=2009,cat_=preferiti
+kca|X|en|2010 Kids' Choice Awards||anno=2010,cat_=preferiti
+kca|X|en|2011 Kids' Choice Awards||anno=2011,cat_=preferiti
+kca|X|en|2012 Kids' Choice Awards||anno=2012,cat_=preferiti
+kca|X|en|2013 Kids' Choice Awards||anno=2013,cat_=preferiti
+kca|X|en|2014 Kids' Choice Awards||anno=2014,cat_=preferiti
+kca|X|en|2015 Kids' Choice Awards||anno=2015,cat_=preferiti
+kca|X|en|2016 Kids' Choice Awards||anno=2016,cat_=preferiti
+kca|X|en|2017 Kids' Choice Awards||anno=2017,cat_=preferiti
+kca|X|en|2018 Kids' Choice Awards||anno=2018,cat_=preferiti
+kca|X|en|2019 Kids' Choice Awards||anno=2019,cat_=preferiti
+kca|X|en|2020 Kids' Choice Awards||anno=2020,cat_=preferiti
+kca|X|en|2021 Kids' Choice Awards||anno=2021,cat_=preferiti
+kca|X|en|2022 Kids' Choice Awards||anno=2022,cat_=preferiti
+kca|X|en|2023 Kids' Choice Awards||anno=2023,cat_=preferiti
+kca|X|en|2024 Kids' Choice Awards||anno=2024,cat_=preferiti
+kca|X|en|2025 Kids' Choice Awards||anno=2025,cat_=preferiti
+kca|X|en|2026 Kids' Choice Awards||anno=2026,cat_=preferiti
+delluc|F|en|Louis Delluc Prize|Premio Louis-Delluc|m=1,sel='Best Film'
+delluc|F|en|Louis Delluc Prize|Premio Louis-Delluc per l'opera prima|sel='First Film'
+vigo|F|en|Prix Jean Vigo|Prix Jean-Vigo|m=1,sel='Winners'
+vigo|F|en|Prix Jean Vigo|Prix Jean-Vigo d'onore|pers=1,sel='honneur'
+sncritica|L|fr|Prix du Syndicat français de la critique de cinéma|Miglior opera prima francese|sez='premier film'
+sncritica|L|en|French Syndicate of Cinema Critics|Miglior film francese|m=1,sez='Best French Film'
+sncritica|L|en|French Syndicate of Cinema Critics|Miglior film straniero|sez='Best Foreign Film'
+grandprixcf|L|fr|Grand prix du cinéma français|Gran premio del cinema francese|m=1
+schneider|F|en|Prix Romy Schneider|Premio Romy Schneider (attrice emergente)|m=1,pers=1
+bianchetti|L|en|Prix Suzanne Bianchetti|Premio Suzanne Bianchetti (attrice emergente)|m=1,pers=1
+chopard|M|en|Trophée Chopard||cols=[('Male','Rivelazione maschile','P',1),('Female','Rivelazione femminile','P',1)]
+avoriaz|L|fr|Festival international du film fantastique d'Avoriaz|Grand prix|m=1,sez='palmar|grand prix|lauréat|prix'
+gerardmer|F|fr|Festival international du film fantastique de Gérardmer|Grand Prix|m=1,sel='grand prix(?!.*court)'
+gerardmer|F|fr|Festival international du film fantastique de Gérardmer|Premio della giuria|sel='jury'
+gerardmer|F|fr|Festival international du film fantastique de Gérardmer|Premio della critica|sel='critique'
+gerardmer|F|fr|Festival international du film fantastique de Gérardmer|Premio del pubblico|sel='public'
+annecy|F|en|Annecy International Animation Film Festival|Cristallo per il lungometraggio|m=1,sel='feature films in'
+annecy|F|en|Annecy International Animation Film Festival|Premio Contrechamp per il lungometraggio|sel='contrechamp'
+annecy|F|en|Annecy International Animation Film Festival|Cristallo per il cortometraggio|sel='short'
+angouleme_f|K|fr|Festival du film francophone d'Angoulême||cat_=nomicat.fr
+fipresci|L|en|FIPRESCI Grand Prix|Gran premio FIPRESCI (film dell'anno)|m=1,sez='Grand Prix'
+lux|F|en|Lux Prize|Premio LUX del Parlamento europeo|m=1
+dublinfcc|E|en|Dublin Film Critics' Circle||cat_=nomicat.en
+eveningstd|E|en|Evening Standard British Film Awards||cat_=nomicat.en
+wsa|E|en|World Soundtrack Awards||cat_=lambda t: ('Premio del pubblico',0,None) if 'Public Choice' in t else ('Compositore dell\'anno',1,'P') if 'Composer of the Year' in t else ('Colonna sonora dell\'anno',1,None) if 'Score' in t else ('Canzone dell\'anno',0,None) if 'Song' in t else ('Scoperta dell\'anno',0,'P') if 'Discovery' in t else ('Premio alla carriera',0,'P') if 'Lifetime' in t else None
+afilife|F|en|AFI Life Achievement Award|Premio alla carriera AFI|m=1,pers=1
+asc|F|en|American Society of Cinematographers Award for Outstanding Achievement in Cinematography in Theatrical Releases|Migliore fotografia|m=1
+ace|F|en|American Cinema Editors Award for Best Edited Feature Film – Dramatic|Miglior montaggio, film drammatico|m=1
+naacp|F|en|NAACP Image Award for Outstanding Motion Picture|Miglior film|m=1
+glaad|F|en|GLAAD Media Award for Outstanding Film – Wide Release|Miglior film a grande distribuzione|m=1
+teenchoice|F|en|Teen Choice Award for Choice Movie – Drama|Miglior film drammatico|m=1
+hugo_c|F|en|Hugo Award for Best Dramatic Presentation|Migliore opera drammatica|m=1,salta='Short Form'
+hugo_c|F|en|Hugo Award for Best Dramatic Presentation|Migliore opera drammatica, forma breve (episodi)|sel='Short Form'
+stoker_c|F|en|Bram Stoker Award for Best Screenplay|Migliore sceneggiatura horror|m=1
+nfadphalke|F|en|Dadasaheb Phalke Award|Premio Dadasaheb Phalke alla carriera|m=1,pers=1
+cairo|F|en|Golden Pyramid Award|Piramide d'oro|m=1
+apsa|F|en|Asia Pacific Screen Award for Best Film|Miglior film|m=1
+iffi|F|en|IFFI Best Film Award|Pavone d'oro, miglior film|m=1,salta='Discontinued'
+mardelplata|F|es|Festival Internacional de Cine de Mar del Plata|Miglior film|m=1,sel='ganadoras'
+sitges|M|en|Sitges Film Festival||cols=[('Best Film','Miglior film','f',1),('Best Director','Migliore regia','p',0),('Best Actor','Migliore attore','p',0),('Best Actress','Migliore attrice','p',0)]
+bifff|F|en|Brussels International Fantastic Film Festival|Corvo d'oro|m=1
+chicago|F|en|Chicago International Film Festival|Gold Hugo|m=1
+siff|M|en|Golden Space Needle||cols=[('Best Film','Miglior film (voto del pubblico)','f',1),('Best Documentary','Miglior documentario (voto del pubblico)','f',0),('Best Director','Migliore regia (voto del pubblico)','p',0),('Best Actress','Migliore attrice (voto del pubblico)','p',0),('Best Actor','Migliore attore (voto del pubblico)','p',0)]
+gdynia|F|en|Gdynia Film Festival|Leoni d'oro|m=1
+salonicco|F|en|Thessaloniki International Film Festival|Alessandro d'oro|m=1
+istanbul|F|en|Istanbul International Film Festival|Tulipano d'oro|m=1,sel='Golden Tulip'
+istanbul|F|en|Istanbul International Film Festival|Miglior film turco|sel='National Competition'
+avana|F|en|Havana Film Festival|Gran Coral|m=1
+cartagena|F|en|Cartagena Film Festival|Miglior film|m=1
+stoccolma|F|en|Stockholm International Film Festival|Cavallo di bronzo|m=1,sel='Bronze Horse'
+stoccolma|F|en|Stockholm International Film Festival|Premio del pubblico|sel='Audience'
+goteborg|F|en|Göteborg Film Festival|Dragon Award, miglior film nordico|m=1,sel='Nordic Film'
+goteborg|F|en|Göteborg Film Festival|Dragon Award, miglior documentario nordico|sel='Nordic Documentary'
+tallinn|F|en|Tallinn Black Nights Film Festival|Miglior film|m=1,sel='Grand Prix'
+tallinn|F|en|Tallinn Black Nights Film Festival|Miglior opera prima|sel='First Feature'
+tallinn|F|en|Tallinn Black Nights Film Festival|Miglior film baltico|sel='Baltic'
+marrakech|M|en|Marrakech International Film Festival||cols=[('Best Film','Stella d\'oro','f',1)]
+edda|M|en|Edda Awards||cols=[('Best Film','Miglior film','f',1)]
+ifaaustria|M|en|Austrian Film Awards||cols=[('Best Film','Miglior film','f',1)]
+sfpsvizzero|M|en|Swiss Film Award||cols=[('Best Film','Miglior film','f',1)]
+iris|F|en|Prix Iris for Best Film|Miglior film|m=1
+sunnet|F|en|Sun in a Net Awards|Miglior film|m=1
+fangoria|M|en|Fangoria Chainsaw Awards||cols=[('Wide Re','Miglior film a grande distribuzione','f',1),('Limited','Miglior film a distribuzione limitata','f',0),('Internat','Miglior film straniero','f',0),('Streaming','Miglior film in streaming','f',0)]
+superawards|M|en|Critics' Choice Super Awards||cols=[('Best Action','Miglior film d\'azione','f',1),('Science','Miglior film di fantascienza','f',1),('Best Horror','Miglior film horror','f',1),('Superhe','Miglior film di supereroi','f',1)]
+bauhinia|M|en|Golden Bauhinia Awards||cols=[('Best Film','Miglior film','f',1),('Best Director','Migliore regia','p',0),('Best Actor','Migliore attore','p',0),('Best Actress','Migliore attrice','p',0)]
+cairo|M|en|Cairo International Film Festival||cols=[('Best Director','Migliore regia','p',0),('Best Actor','Migliore attore','p',0),('Best Actress','Migliore attrice','p',0)]
+buil|F|en|Buil Film Awards|Miglior film|m=1,sel='Best Film|Grand|Picture'
+mosca|L|en|Moscow International Film Festival|San Giorgio d'oro (gran premio)|m=1,sez='Grand Prix|Golden'
+robertbresson|L|en|Robert Bresson Prize|Premio Robert Bresson|m=1,pers=1
+jupiter|E|de|Jupiter (Filmpreis)||cat_=nomicat.jupiter
+leinwand|L|de|Goldene Leinwand|Goldene Leinwand (3 milioni di spettatori)|m=1,sez='^Goldene Leinwand$'
+baviera|K|de|Bayerischer Filmpreis||cat_=nomicat.bavarese
+espiga|F|es|Espiga de Oro|Espiga de Oro|m=1
+efebo|L|it|Efebo d'oro|Efebo d'oro (film da un'opera letteraria)|m=1,prima=1
+fareast|L|it|Far East Film Festival|Miglior film (voto del pubblico)|m=1
+solinas|L|it|Premio Solinas|Premio Franco Solinas (sceneggiatura)|m=1,sez='Premio Franco Solinas'
+pasinetti|P|it|Premio Pasinetti|
+trento|L|it|Trento Film Festival|Gran premio Città di Trento|m=1,sez='gran premio'
+torino|L|it|Torino Film Festival|Miglior film|m=1,sez='Miglior film'
+bnl|F|it|Premio del pubblico BNL|Premio del pubblico|m=1
+cahiers|C|en|Cahiers du Cinéma's Annual Top 10 Lists|Film dell'anno|m=1
+fantasporto|F|en|Fantasporto|Miglior film|m=1,sel='Grand Prix'
+yennenga|M|en|Étalon de Yennenga||cols=[('Winner','Stallone d\'oro di Yennenga','f',1)]
+afiawards|L|en|American Film Institute Awards|I dieci film dell'anno|m=1,tutte=True,sez='Top 10 Films|Movies'
+sxsw|K|en|SXSW Film Awards||cat_=nomicat.sxsw,cc='award',cv='winner'
+rembrandt|E|en|Rembrandt Award||cat_=nomicat.rembrandt,inv=True
+rotterdam|F|en|International Film Festival Rotterdam|Tiger Award|m=1,piu_=True,sel='Tiger Award winners'
+rotterdam|F|en|International Film Festival Rotterdam|Tiger Award per i cortometraggi|piu_=True,sel='Tiger Short'
+rotterdam|F|en|International Film Festival Rotterdam|Premio speciale della giuria|piu_=True,sel='Special Jury'
+rotterdam|F|en|International Film Festival Rotterdam|Premio del pubblico|sel='Audience'
+hkfcs|M|en|Hong Kong Film Critics Society Award||cols=[('Best Film','Miglior film','f',1),('Best Director','Migliore regia','p',0),('Best Screen','Migliore sceneggiatura','f',0),('Best Actor','Migliore attore','p',0),('Best Actress','Migliore attrice','p',0)]
+ophir|L|en|Ophir Award|Miglior film|m=1
+quinzaine|F|en|Directors' Fortnight|Label Europa Cinemas|m=1,sel='Europa Cinemas'
+quinzaine|F|en|Directors' Fortnight|Premio del pubblico|sel='Audience'
+quinzaine|F|en|Directors' Fortnight|Coup de Cœur della SACD|sel='SACD'
+quinzaine|F|en|Directors' Fortnight|Premio Art Cinéma|sel='Art Cinema'
+quinzaine|F|en|Directors' Fortnight|Carrosse d'or alla carriera|pers=1,sel='Carrosse'
+semaine|F|en|Critics' Week|Gran premio della Semaine|m=1
+cesarlyceens|L|fr|César des lycéens|César des lycéens|m=1
+simorgh|F|en|Crystal Simorgh for Best Film|Miglior film|m=1
+simorgh|F|en|Crystal Simorgh for Best Director|Migliore regia|pers=1
+simorgh|F|en|Crystal Simorgh for Best Actor|Migliore attore|pers=1
+simorgh|F|en|Crystal Simorgh for Best Actress|Migliore attrice|pers=1
+bafta|F|en|BAFTA Fellowship|Premio alla carriera (Fellowship)|pers=1,dy=-1
+bafta|F|en|BAFTA Outstanding British Contribution to Cinema Award|Contributo eccezionale al cinema britannico|pers=1
+bafta|F|en|EE Rising Star Award|Stella emergente (voto del pubblico)|pers=1
+nebulacine|F|en|Nebula Award for Best Script|Migliore sceneggiatura|m=1
+nebulacine|F|en|Ray Bradbury Award|Premio Ray Bradbury|m=1
+cas|F|en|Cinema Audio Society Award for Outstanding Achievement in Sound Mixing for a Motion Picture – Live Action|Miglior missaggio sonoro|m=1
+ves|F|en|Visual Effects Society Award for Outstanding Visual Effects in a Photoreal Feature|Migliori effetti visivi|m=1
+scripter|F|en|USC Scripter Award|Miglior adattamento da un'opera letteraria|m=1,sel='^(?!.*tele)'
+blackreel|F|en|Black Reel Award for Outstanding Film|Miglior film|m=1
+bet|F|en|BET Award for Best Movie|Miglior film|m=1
+astra|M|en|Astra Film Awards||cols=[('Best Picture','Miglior film','f',1)],sel='> Film Awards'
+criticsdoc|M|en|Critics' Choice Documentary Awards||cols=[('Best Documen','Miglior documentario','f',1),('Best Director','Migliore regia','p',0),('Best First','Migliore opera prima','f',0)]
+tokyo|M|en|Tokyo Sakura Grand Prix||cols=[('Award winner','Gran premio di Tokyo','f',1)]
+tribeca|L|en|Tribeca Film Festival|Miglior film|m=1,sez='^Best Narrative Feature'
+tribeca|L|en|Tribeca Film Festival|Miglior film americano|m=1,sez='^Best U.S. Narrative Feature'
+tribeca|L|en|Tribeca Film Festival|Miglior film internazionale|m=1,sez='^Best International Narrative Feature'
+tribeca|L|en|Tribeca Film Festival|Miglior documentario|sez='^Best Documentary Feature'
+tribeca|L|en|Tribeca Film Festival|Premio Nora Ephron|sez='^Nora Ephron'
+tribeca|L|en|Tribeca Film Festival|Premio del pubblico, film narrativi|sez='^Narrative Award'
+tribeca|L|en|Tribeca Film Festival|Premio del pubblico, documentari|sez='^Documentary Award'
+efa|M|en|European Film Academy Lifetime Achievement Award||cols=[('^Lifetime','Premio alla carriera','P',0)]
+nbr|L|en|National Board of Review: Top Ten Films|I dieci film dell'anno|tutte=True
+japanacademy|F|en|Japan Academy Film Prize for Animation of the Year|Miglior film d'animazione|col=dict(y=0,f=1,o=None,a=None,s=None,r=None),win='tutte'
+aacta|L|en|AACTA Award for Best Indie Film|Miglior film indipendente|
+venezia|F|en|Silver Lion|Leone d'argento (miglior film)|sel='Silver Lion Prize',win='tutte'
+cannes|F|en|Palme d'Or|Grand Prix (massimo premio fino al 1954)|m=1,sel='1940s',win='tutte',piu_=True
+cannes|F|en|Un Certain Regard|Un Certain Regard, altri premi|sel='Other awards',win='tutte',piu_=True
+cannes|F|en|Cannes Film Festival Award for Best Actor|Migliore attore|pers=0,sel='1950s',win='tutte',piu_=True
+locarno|F|en|Best Performance Award (Locarno International Film Festival)|Migliore interpretazione|win='tutte',piu_=True
+globe|F|en|Golden Globe Award for Best Motion Picture – Non-English Language|Miglior film straniero|sel='1950s',win='tutte'
+hundred|F|en|Hundred Flowers Award for Best Picture|Miglior film|m=1,sel='1980',win='tutte',piu_=True

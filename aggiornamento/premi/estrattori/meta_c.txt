@@ -1,0 +1,158 @@
+oscar|Premi Oscar|Stati Uniti|1929||3|3|Circa 10.000 membri dell'Academy: le candidature le sceglie ogni categoria professionale, il voto finale è di tutti|Il premio di cinema più seguito al mondo. È un premio dell'industria americana, con una sola categoria per i film in altre lingue. L'anno è quello della cerimonia.|en:Academy Awards
+cannes|Festival di Cannes|Francia|1946||2|3|Giuria internazionale di registi, attori e autori, diversa ogni anno|Il festival più prestigioso: la Palma d'oro è il premio più ambito dal cinema d'autore. In archivio anche Un Certain Regard, i premi collaterali e il Palm Dog.|en:Cannes Film Festival
+venezia|Mostra del cinema di Venezia|Italia|1932||2|3|Giuria internazionale diversa ogni anno|Il festival di cinema più antico del mondo. Dal 1969 al 1979 la Mostra non assegnò premi. Negli ultimi anni è la porta d'ingresso agli Oscar.|en:Venice Film Festival
+berlino|Festival di Berlino|Germania|1951||2|3|Giuria internazionale diversa ogni anno; il premio Panorama è del pubblico|Con Cannes e Venezia è uno dei tre grandi festival, il più attento ai temi politici. Dal 2021 i premi per gli attori non distinguono uomini e donne.|en:Berlin International Film Festival
+bafta_c|BAFTA|Regno Unito|1949||3|2|Circa 8.000 membri della British Academy|I premi dell'accademia britannica, l'anticipazione più attendibile degli Oscar. Il premio alla stella emergente è votato dal pubblico.|en:British Academy Film Awards
+globe|Golden Globe|Stati Uniti|1944||2|2|Giornalisti e critici stranieri, fino al 2023 i soci della Hollywood Foreign Press Association|Dividono drammi e commedie. Peso mediatico superiore a quello critico, con uno scandalo sulla composizione dei votanti nel 2021. In archivio solo il cinema.|en:Golden Globe Awards
+cesar|Premi César|Francia|1976||3|2|Circa 4.700 professionisti dell'accademia francese|I premi nazionali francesi, gli Oscar del cinema europeo più ricco. C'è anche una sezione votata dai liceali, che qui è una voce a parte.|en:César Awards
+david|David di Donatello|Italia|1956||3|2|Circa 1.700 professionisti e figure della cultura nella giuria dell'Accademia del cinema italiano|Il premio nazionale del cinema italiano. Il David dello spettatore va al film italiano più visto, il David giovani lo votano gli studenti.|en:David di Donatello
+nastri|Nastri d'argento|Italia|1946||2|2|Giornalisti cinematografici del sindacato SNGCI|Il più antico premio italiano di cinema, nato dieci anni prima dei David: è il punto di vista della stampa.|en:Nastro d'Argento
+goya|Premi Goya|Spagna|1987||3|2|Circa 2.000 professionisti dell'accademia spagnola|I premi nazionali del cinema spagnolo. In archivio anche il Goya onorario.|en:Goya Awards
+efa|European Film Awards|Europa|1988||3|2|Oltre 5.000 membri della European Film Academy|Il tentativo di dare all'Europa i suoi Oscar: prestigio alto, seguito popolare scarso. Dal 2026 si consegnano a gennaio. Il People's Choice è votato dal pubblico.|en:European Film Awards
+locarno|Festival di Locarno|Svizzera|1946||2|2|Giuria internazionale; il Prix du public è del pubblico|Il festival della scoperta: Pardo d'oro a opere prime e autori ancora fuori dai circuiti maggiori.|en:Locarno Film Festival
+sansebastian|Festival di San Sebastián|Spagna|1953||2|2|Giuria internazionale|Il principale festival del mondo di lingua spagnola. In archivio anche il premio Donostia alla carriera.|en:San Sebastián International Film Festival
+karlovy|Festival di Karlovy Vary|Repubblica Ceca|1948||2|2|Giuria internazionale|Il principale festival dell'Europa centro-orientale. Per decenni si è alternato con quello di Mosca.|en:Karlovy Vary International Film Festival
+toronto|Toronto International Film Festival|Canada|1978||1|2|Il pubblico del festival; le altre sezioni hanno giurie|È il festival in cui conta il voto degli spettatori: il People's Choice Award anticipa spesso il miglior film agli Oscar.|en:Toronto International Film Festival
+sundance|Sundance Film Festival|Stati Uniti|1978||2|2|Giurie di sezione; gli Audience Award li vota il pubblico|La vetrina del cinema indipendente americano. In archivio i premi della giuria e quelli del pubblico.|en:Sundance Film Festival
+rotterdam|Tiger Award, Festival di Rotterdam|Paesi Bassi|1995||2|1|Giuria internazionale|Per opere prime e seconde. In archivio il solo Tiger Award.|en:International Film Festival Rotterdam
+quinzaine|Quinzaine des cinéastes|Francia|2002||2|1|Giurie di partner e associazioni di categoria|Sezione parallela di Cannes, senza concorso ufficiale: i premi li danno esercenti, autori e sponsor.|en:Directors' Fortnight
+semaine|Semaine de la critique|Francia|2001||2|1|Giuria di critici e cineasti|Sezione parallela di Cannes per opere prime e seconde, curata dal sindacato dei critici francesi.|en:Critics' Week
+torino|Torino Film Festival|Italia|1993||2|1|Giuria internazionale|Il principale festival italiano per i giovani autori. Le edizioni prima del 1993 non sono in archivio.|en:Torino Film Festival
+trento|Trento Film Festival|Italia|1952||2|1|Giuria internazionale|Il più antico festival al mondo sul cinema di montagna. In archivio il Gran premio.|it:Trento Film Festival
+fareast|Far East Film Festival di Udine|Italia|1999||1|1|Il pubblico del festival|Il principale festival europeo di cinema popolare asiatico: il primo premio è un voto degli spettatori.|en:Far East Film Festival
+bnl|Premio del pubblico BNL, Festa di Roma|Italia|2008|2021|1|0|Il pubblico della Festa del cinema di Roma|Per anni è stato l'unico premio della Festa di Roma.|it:Festa del Cinema di Roma
+tribeca|Tribeca Festival|Stati Uniti|2002||2|1|Giurie di sezione; due premi sono del pubblico|Nato a New York dopo l'11 settembre. In archivio film, documentari, premio Nora Ephron e premi del pubblico.|en:Tribeca Festival
+sxsw_c|SXSW Film Festival|Stati Uniti|2019||1|1|Il pubblico del festival e giurie di sezione|In archivio dal 2019: le edizioni precedenti non hanno un elenco completo in rete.|en:South by Southwest
+siff|Golden Space Needle, Festival di Seattle|Stati Uniti|1985||1|1|Il pubblico del festival|Tutti i premi sono votati dagli spettatori.|en:Seattle International Film Festival
+chicago|Gold Hugo, Festival di Chicago|Stati Uniti|1965||2|1|Giuria internazionale|Il più longevo festival competitivo del Nord America.|en:Chicago International Film Festival
+mosca|Festival di Mosca|Russia|1959||2|1|Giuria internazionale|Festival di stato, spesso usato come strumento diplomatico. Dal 2022 l'accredito internazionale è sospeso.|en:Moscow International Film Festival
+tokyo|Festival di Tokyo|Giappone|1985||2|1|Giuria internazionale|In archivio il gran premio, l'ex Sakura Grand Prix.|en:Tokyo International Film Festival
+cairo|Festival del Cairo|Egitto|1991||2|1|Giuria internazionale|Il principale festival del mondo arabo e africano. Il gran premio è la Piramide d'oro.|en:Cairo International Film Festival;en:Golden Pyramid Award
+yennenga|Étalon de Yennenga, FESPACO|Burkina Faso|1972||2|2|Giuria panafricana|Il premio più importante del cinema africano, assegnato ogni due anni a Ouagadougou.|en:Panafrican Film and Television Festival of Ouagadougou
+iffi|Pavone d'oro, Festival dell'India|India|1965||2|1|Giuria internazionale|Il gran premio del festival internazionale di Goa.|en:International Film Festival of India
+mardelplata|Festival di Mar del Plata|Argentina|1959||2|1|Giuria internazionale|L'unico festival latinoamericano di categoria A. Sospeso dal 1971 al 1995.|en:Mar del Plata International Film Festival
+avana|Festival dell'Avana|Cuba|1979||2|1|Giuria internazionale|Il Gran Coral è il riferimento storico del nuovo cinema latinoamericano.|en:Havana Film Festival
+cartagena|Festival di Cartagena|Colombia|1961||2|1|Giuria internazionale|Il più antico festival dell'America Latina.|en:Cartagena Film Festival
+istanbul|Tulipano d'oro, Festival di Istanbul|Turchia|1985||2|1|Giuria internazionale e giuria nazionale|Un premio internazionale e uno per il cinema turco.|en:Istanbul International Film Festival
+salonicco|Alessandro d'oro, Festival di Salonicco|Grecia|1992||2|1|Giuria internazionale|Per opere prime e seconde: è il principale festival dei Balcani.|en:Thessaloniki International Film Festival
+gdynia|Leoni d'oro, Festival di Gdynia|Polonia|1974||2|1|Giuria di professionisti|Il festival nazionale del cinema polacco.|en:Gdynia Film Festival
+stoccolma|Cavallo di bronzo, Festival di Stoccolma|Svezia|1990||2|1|Giuria internazionale|La statuetta pesa più di sette chili. Concorso per registi agli inizi.|en:Stockholm International Film Festival
+goteborg|Festival di Göteborg|Svezia|1989||2|1|Giuria nordica|Il maggiore festival scandinavo: in archivio il premio al miglior film nordico.|en:Göteborg Film Festival
+tallinn|Tallinn Black Nights|Estonia|2004||2|1|Giuria internazionale|Il principale festival del Nord-Est europeo, di categoria A dal 2014.|en:Tallinn Black Nights Film Festival
+marrakech|Stella d'oro, Festival di Marrakech|Marocco|2001||2|1|Giuria internazionale|Il gran premio del principale festival marocchino.|en:Marrakech International Film Festival
+espiga|Espiga de Oro, Festival di Valladolid|Spagna|1956||2|1|Giuria internazionale|La Seminci di Valladolid è il più antico festival spagnolo dopo San Sebastián.|en:Seminci
+angouleme_f|Festival du film francophone d'Angoulême|Francia|2008||2|0|Giuria di artisti; un premio è del pubblico|I Valois vanno al cinema in lingua francese.|en:Angoulême Francophone Film Festival
+annecy|Festival di Annecy|Francia|1960||2|3|Giuria internazionale|Il festival di animazione più importante al mondo. In archivio i Cristalli per lungometraggi e cortometraggi.|en:Annecy International Animation Film Festival
+sitges|Festival di Sitges|Spagna|1971||2|2|Giuria internazionale|Il principale festival al mondo di cinema fantastico e horror.|en:Sitges Film Festival
+bifff|Corvo d'oro, Festival di Bruxelles|Belgio|1983||2|1|Giuria internazionale|Festival del cinema fantastico, celebre per il pubblico rumoroso.|en:Brussels International Fantastic Film Festival
+fantasporto|Fantasporto|Portogallo|1982||2|1|Giuria internazionale|Festival di Porto, dedicato al cinema fantastico.|en:Fantasporto
+avoriaz|Festival di Avoriaz|Francia|1973|1993|2|1|Giuria internazionale|Il festival che lanciò Duel di Spielberg. Chiuso nel 1993, l'eredità è passata a Gérardmer.|en:Avoriaz International Fantastic Film Festival
+gerardmer|Festival di Gérardmer|Francia|1994||2|1|Giurie di cineasti e critici; un premio è del pubblico|L'erede di Avoriaz per il cinema fantastico.|en:Festival international du film fantastique de Gérardmer
+pasinetti|Premio Pasinetti|Italia|1958||2|1|Giornalisti cinematografici italiani|Premio collaterale di Venezia, dato dal sindacato dei giornalisti che assegna anche i Nastri d'argento.|it:Premio Pasinetti
+robertbresson|Premio Robert Bresson|Italia|2000||2|1|Ente dello spettacolo, con il patrocinio dei dicasteri vaticani|A registi la cui opera cerca un senso spirituale. Si consegna durante la Mostra di Venezia.|en:Robert Bresson Prize
+solinas|Premio Solinas|Italia|1986||2|1|Giuria di sceneggiatori, registi e produttori|Il principale premio italiano per sceneggiature inedite: il titolo è quello del copione, non del film che ne è nato.|it:Premio Solinas
+efebo|Efebo d'oro|Italia|1979||2|0|Giuria di critici e letterati|Premio siciliano al miglior film tratto da un romanzo.|it:Efebo d'oro
+globo|Globi d'oro|Italia|1960||2|1|Giornalisti della stampa estera in Italia|Il cinema italiano visto dai corrispondenti stranieri.|en:Italian Golden Globe
+ciak|Ciak d'oro|Italia|1986|2024|1|1|I lettori della rivista Ciak, con una parte dei premi affidata a una giuria di critici|Il principale premio del pubblico in Italia: all'inizio votavano i lettori per posta.|en:Ciak d'oro
+sag|Screen Actors Guild Awards|Stati Uniti|1995||3|1|Gli iscritti al sindacato americano degli attori|Dal 2026 si chiamano Actor Awards. Gli attori sono il gruppo più numeroso anche fra i votanti degli Oscar. In archivio solo il cinema.|en:Screen Actors Guild Awards
+dga|Directors Guild of America Awards|Stati Uniti|1949||3|1|Gli iscritti al sindacato americano dei registi|Chi vince qui vince quasi sempre l'Oscar per la regia.|en:Directors Guild of America Awards
+pga|Producers Guild of America Awards|Stati Uniti|1990||3|1|Gli iscritti al sindacato americano dei produttori|È l'indicatore statisticamente più vicino all'Oscar per il miglior film, con cui condivide il voto a preferenze.|en:Producers Guild of America Awards
+wga|Writers Guild of America Awards|Stati Uniti|1949||3|1|Gli iscritti ai sindacati americani degli sceneggiatori|Ammettono solo copioni scritti secondo il contratto di categoria: spesso mancano film che poi vincono l'Oscar.|en:Writers Guild of America Award
+asc|American Society of Cinematographers Awards|Stati Uniti|1987||3|1|I membri dell'associazione dei direttori della fotografia|In archivio il premio al lungometraggio per il cinema.|en:American Society of Cinematographers
+ace|ACE Eddie Awards|Stati Uniti|2000||3|0|I membri dell'associazione dei montatori|In archivio il premio al miglior film drammatico, dal 2000.|en:American Cinema Editors
+cas|Cinema Audio Society Awards|Stati Uniti|1994||3|0|I membri dell'associazione dei fonici|In archivio il missaggio dei film dal vivo.|en:Cinema Audio Society
+ves|Visual Effects Society Awards|Stati Uniti|2003||3|0|I membri dell'associazione degli effetti visivi|In archivio il premio principale, per i film fotorealistici.|en:Visual Effects Society Awards
+scripter|USC Scripter Award|Stati Uniti|1989||2|0|Giuria di accademici, sceneggiatori e critici della University of Southern California|Premia insieme lo sceneggiatore e l'autore del libro da cui il film è tratto.|en:USC Scripter Award
+criticschoice|Critics' Choice Awards|Stati Uniti|1996||2|1|Circa 600 critici e giornalisti nordamericani|Il più grande premio della critica americana. Le categorie ricalcano quelle degli Oscar.|en:Critics' Choice Movie Awards
+superawards|Critics' Choice Super Awards|Stati Uniti|2021||2|0|Critici nordamericani|La versione per film di genere: azione, supereroi, horror e fantascienza.|en:Critics' Choice Super Awards
+criticsdoc|Critics' Choice Documentary Awards|Stati Uniti|2016||2|0|Critici nordamericani|La versione per i documentari.|en:Critics' Choice Documentary Awards
+nyfcc|New York Film Critics Circle|Stati Uniti|1935||2|2|Una cinquantina di critici dei giornali di New York|Il più antico premio della critica americana, nato in polemica con gli Oscar.|en:New York Film Critics Circle
+lafca|Los Angeles Film Critics Association|Stati Uniti|1975||2|1|Critici di Los Angeles|Più attenta degli altri circoli al cinema straniero. Dal 2022 i premi per gli attori non distinguono uomini e donne.|en:Los Angeles Film Critics Association
+nsfc|National Society of Film Critics|Stati Uniti|1967||2|1|Una sessantina di critici americani|Il circolo più cinefilo, nato in polemica con quello di New York.|en:National Society of Film Critics
+nbr|National Board of Review|Stati Uniti|1929||2|1|Cinefili, accademici e professionisti di New York|Apre la stagione dei premi a dicembre. In archivio anche i dieci film dell'anno.|en:National Board of Review
+afiawards|AFI Awards, i dieci film dell'anno|Stati Uniti|2000||2|1|Giuria di critici, accademici e professionisti dell'American Film Institute|Una lista senza classifica. In archivio solo i film, non le serie.|en:American Film Institute Awards
+afilife|AFI Life Achievement Award|Stati Uniti|1973||2|1|Il consiglio dell'American Film Institute|Il più noto premio americano alla carriera.|en:AFI Life Achievement Award
+spirit|Independent Spirit Awards|Stati Uniti|1986||1|1|I soci di Film Independent: professionisti e semplici appassionati|Gli Oscar del cinema indipendente, con un tetto di costo per i film ammessi.|en:Independent Spirit Awards
+gotham|Gotham Awards|Stati Uniti|1991||2|1|Giurie ristrette di critici e professionisti|Aprono la stagione dei premi a New York. In archivio anche il premio del pubblico.|en:Gotham Awards
+satellite|Satellite Awards|Stati Uniti|1997||2|0|I giornalisti della International Press Academy|Nati da una scissione dei Golden Globe. Nel 2005 ci furono due cerimonie. In archivio solo il cinema.|en:Satellite Awards
+saturn|Saturn Awards|Stati Uniti|1973||1|1|I soci dell'accademia della fantascienza, dell'horror e del fantasy, aperta agli appassionati|Il principale premio americano per il cinema di genere.|en:Saturn Awards
+annie_c|Annie Awards|Stati Uniti|1992||3|2|I soci di ASIFA-Hollywood, professionisti dell'animazione|Gli Oscar dell'animazione. In archivio il cinema dal 1992, non le serie.|en:Annie Awards
+razzie|Razzie Awards|Stati Uniti|1981||1|1|I soci della Golden Raspberry Foundation, circa 1.200, basta pagare la quota|I premi al peggio dell'anno: ogni voce qui è un demerito. Si consegnano alla vigilia degli Oscar.|en:Golden Raspberry Awards
+mtv|MTV Movie & TV Awards|Stati Uniti|1992|2023|1|1|Il pubblico di MTV|Categorie volutamente poco serie, dal miglior bacio al miglior combattimento. Fermi dopo il 2023.|en:MTV Movie & TV Awards
+pca|People's Choice Awards|Stati Uniti|1975|2024|1|1|Il pubblico americano: in origine sondaggi Gallup, poi voto in rete|Il più antico premio popolare americano. In archivio le sole categorie di cinema.|en:People's Choice Awards
+kca|Kids' Choice Awards|Stati Uniti|1987||1|1|Bambini e ragazzi, col voto sul sito di Nickelodeon|In archivio le sole categorie di cinema.|en:Nickelodeon Kids' Choice Awards
+teenchoice|Teen Choice Awards|Stati Uniti|1999|2019|1|0|Adolescenti, con voto in rete|In archivio il miglior film drammatico.|en:Teen Choice Awards
+empire_c|Empire Awards|Regno Unito|1996|2018|1|1|I lettori della rivista Empire|Il principale premio del pubblico britannico, chiuso nel 2018.|en:Empire Awards
+jupiter|Jupiter|Germania|1992|2025|1|1|I lettori di Cinema e TV Spielfilm|Il principale premio del pubblico tedesco.|de:Jupiter (Filmpreis)
+rembrandt|Rembrandt Award|Paesi Bassi|2007|2015|1|0|Il pubblico olandese, con voto in rete|Il premio del pubblico olandese.|en:Rembrandt Award
+leinwand|Goldene Leinwand|Germania|1964||1|1|Gli spettatori, contando i biglietti: va ai film che superano i tre milioni di ingressi in Germania in diciotto mesi|Non è un voto ma un risultato di sala.|en:Goldene Leinwand
+fangoria|Fangoria Chainsaw Awards|Stati Uniti|1992||1|1|I lettori della rivista Fangoria|Il principale premio del pubblico per l'horror. In archivio i film.|en:Fangoria Chainsaw Awards
+astra|Astra Film Awards|Stati Uniti|2018||2|0|Critici e giornalisti della Hollywood Creative Alliance|Già Hollywood Critics Association Awards. In archivio il miglior film.|en:Astra Film Awards
+naacp|NAACP Image Awards|Stati Uniti|1972||1|1|I soci della NAACP|Premio della principale organizzazione per i diritti degli afroamericani. In archivio il miglior film.|en:NAACP Image Awards
+blackreel|Black Reel Awards|Stati Uniti|2000||2|0|Critici e professionisti afroamericani|In archivio il miglior film.|en:Black Reel Awards
+bet|BET Award per il miglior film|Stati Uniti|2010|2025|2|0|L'accademia di voto della rete BET|Premio della televisione afroamericana.|en:BET Awards
+glaad_c|GLAAD Media Awards|Stati Uniti|1991||2|1|L'organizzazione GLAAD, con una giuria|Per la rappresentazione delle persone LGBT. In archivio il film a grande distribuzione.|en:GLAAD Media Award
+hugo_c|Premio Hugo, cinema|Stati Uniti|1939||1|2|Gli iscritti alla World Science Fiction Convention|La categoria audiovisiva degli Hugo, serie comprese. Gli anni prima del 1958 sono premi retroattivi.|en:Hugo Award for Best Dramatic Presentation
+nebulacine|Premio Nebula, cinema|Stati Uniti|1973||3|1|I soci della Science Fiction and Fantasy Writers Association|Sceneggiatura e premio Ray Bradbury, serie comprese. L'anno è quello delle opere: la consegna è l'anno dopo.|en:Ray Bradbury Award
+stoker_c|Premio Bram Stoker, sceneggiatura|Stati Uniti|1998||3|0|I soci della Horror Writers Association|La categoria per il cinema del principale premio horror. L'anno è quello delle opere: la consegna è l'anno dopo.|en:Bram Stoker Award for Best Screenplay
+bifa|British Independent Film Awards|Regno Unito|1998||2|1|Professionisti e giurie di settore|Il contraltare indipendente dei BAFTA.|en:British Independent Film Awards
+lfcc|London Film Critics' Circle|Regno Unito|1981||2|1|Circa 200 critici britannici|Il principale premio della critica britannica.|en:London Film Critics' Circle
+eveningstd|Evening Standard British Film Awards|Regno Unito|1973|2017|2|1|Critici scelti dal quotidiano Evening Standard|Solo cinema britannico e irlandese. L'anno è quello indicato dalla fonte, di solito quello dei film.|en:Evening Standard British Film Awards
+ifta|Irish Film & Television Awards|Irlanda|2003||3|1|I professionisti dell'accademia irlandese|I premi nazionali irlandesi. In archivio il cinema.|en:Irish Film & Television Awards
+dublinfcc|Dublin Film Critics' Circle|Irlanda|2006||2|0|Critici irlandesi|Votazione annuale di dicembre.|en:Dublin Film Critics' Circle
+lumieres|Prix Lumières|Francia|1996||2|1|I corrispondenti della stampa estera a Parigi|L'equivalente francese dei Golden Globe, anticipano i César.|en:Lumière Awards
+delluc|Premio Louis-Delluc|Francia|1937||2|2|Una ventina di critici e personalità, presidente storico Gilles Jacob|Il Goncourt del cinema: il più prestigioso premio della critica francese.|en:Louis Delluc Prize
+vigo|Premio Jean-Vigo|Francia|1951||2|1|Giuria di critici e cineasti|Va all'indipendenza di spirito di un regista, quasi sempre agli esordi.|en:Prix Jean Vigo
+sncritica|Premi del sindacato della critica francese|Francia|1947||2|1|I critici iscritti al sindacato|Miglior film francese, miglior film straniero e miglior opera prima.|en:French Syndicate of Cinema Critics
+grandprixcf|Grand prix du cinéma français|Francia|1934|1986|2|1|La Société d'encouragement à l'art et à l'industrie|Il principale premio francese prima dei César.|fr:Grand prix du cinéma français
+schneider|Premio Romy Schneider|Francia|1984|2019|2|0|Giuria di giornalisti|All'attrice emergente del cinema francese.|en:Prix Romy Schneider
+bianchetti|Premio Suzanne Bianchetti|Francia|1937||3|0|La società degli autori SACD|All'attrice più promettente.|en:Prix Suzanne Bianchetti
+chopard|Trophée Chopard|Francia|2001||2|0|Giuria di professionisti|Le rivelazioni dell'anno, premiate a Cannes.|en:Trophée Chopard
+cesarlyceens|César des lycéens|Francia|2019||1|0|Circa 2.000 studenti dell'ultimo anno|I liceali scelgono fra i candidati al César per il miglior film.|fr:César des lycéens
+cahiers|Cahiers du cinéma, film dell'anno|Francia|1951||1|2|Redazione della rivista|In archivio il primo posto della classifica annuale della rivista che ha inventato la politica degli autori. Nessuna classifica dal 1969 al 1980.|en:Cahiers du Cinéma's Annual Top 10 Lists
+fipresci|Gran premio FIPRESCI|Internazionale|1999||2|2|Centinaia di critici di tutto il mondo|Il film dell'anno secondo la federazione internazionale della critica. Si consegna a San Sebastián.|en:FIPRESCI
+lux|Premio LUX|Europa|2007|2019|2|1|I membri del Parlamento europeo|Dal 2020 il voto è diviso a metà col pubblico: quelle edizioni non sono ancora in archivio.|en:Lux Prize
+magritte|Premi Magritte|Belgio|2011||3|1|Professionisti dell'accademia belga|I premi nazionali del cinema belga francofono.|en:Magritte Awards
+lola|Deutscher Filmpreis (Lola)|Germania|1951||3|2|Circa 2.000 professionisti dell'accademia tedesca; fino al 2004 una commissione ministeriale|Il premio nazionale tedesco, il più ricco d'Europa. In archivio le categorie con un elenco completo.|en:German Film Award
+baviera|Bayerischer Filmpreis|Germania|1997||2|1|Giuria nominata dal governo bavarese|Dotato di fondi importanti, è il secondo premio tedesco. Le edizioni prima del 1997 non sono in archivio.|en:Bavarian Film Awards
+ifaaustria|Österreichischer Filmpreis|Austria|2011||3|0|Professionisti dell'accademia austriaca|In archivio il miglior film.|en:Austrian Film Awards
+sfpsvizzero|Premio del cinema svizzero|Svizzera|1998||3|0|Professionisti dell'accademia svizzera|In archivio il miglior film.|en:Swiss Film Award
+guldbagge|Guldbagge|Svezia|1964||2|2|Giuria di professionisti dello Svenska Filminstitutet|I premi nazionali svedesi.|en:Guldbagge Awards
+bodil|Premi Bodil|Danimarca|1948||2|2|I critici di Copenaghen|Tra i più antichi premi di cinema in Europa, sono il punto di vista della critica danese.|en:Bodil Awards
+robert|Premi Robert|Danimarca|1984||3|1|Professionisti dell'accademia danese|I premi nazionali danesi.|en:Robert Awards
+jussi|Premi Jussi|Finlandia|1943|2025|3|1|Professionisti dell'associazione Filmiaura|I premi nazionali finlandesi, fra i più antichi d'Europa.|en:Jussi Awards
+edda|Premi Edda|Islanda|1999|2025|3|0|Professionisti dell'accademia islandese|In archivio il miglior film.|en:Edda Awards
+calf|Gouden Kalf|Paesi Bassi|1981||2|1|Professionisti e giurie del Nederlands Film Festival|I premi nazionali olandesi, consegnati a Utrecht.|en:Golden Calf (award)
+orly|Orły, premi dell'accademia polacca|Polonia|1999||3|1|Professionisti dell'accademia polacca|I premi nazionali polacchi. Uno è votato dal pubblico.|en:Polish Film Awards
+leonececo|Leoni cechi|Repubblica Ceca|1994||3|1|Professionisti dell'accademia ceca|I premi nazionali cechi.|en:Czech Lion Awards
+sunnet|Slnko v sieti|Slovacchia|2006||3|0|Professionisti dell'accademia slovacca|I premi nazionali slovacchi. In archivio il miglior film.|en:Sun in a Net Awards
+nika|Premio Nika|Russia|1988||3|1|Professionisti dell'accademia russa|Il premio nato con la perestrojka, vicino al cinema d'autore e spesso critico col potere.|en:Nika Award
+goldeneagle|Aquila d'oro|Russia|2003||3|0|Professionisti dell'accademia voluta da Nikita Michalkov|Nata per opporsi al Nika, è vicina al governo.|en:Golden Eagle Award (Russia)
+gaudi|Premis Gaudí|Spagna|2009||3|0|Professionisti dell'accademia catalana|I premi del cinema catalano. In archivio i due premi al miglior film.|en:Gaudí Awards
+feroz|Premi Feroz|Spagna|2014||2|1|Giornalisti e critici spagnoli|L'equivalente spagnolo dei Golden Globe, prima dei Goya.|en:Feroz Awards
+platino|Premi Platino|America Latina e penisola iberica|2014||3|1|Professionisti dei ventitré paesi iberoamericani|Il premio comune del cinema in spagnolo e portoghese.|en:Platino Awards
+ariel|Premi Ariel|Messico|1947||3|2|Professionisti dell'accademia messicana|I premi nazionali messicani, sospesi dal 1959 al 1971. L'anno è quello indicato dalla fonte.|en:Ariel Award
+csa|Canadian Screen Awards|Canada|1949||3|1|Professionisti dell'accademia canadese|Riuniscono i Canadian Film Awards (1949-1978), i Genie (1980-2012) e i Canadian Screen Awards. In archivio il cinema.|en:Canadian Screen Awards
+iris|Prix Iris|Canada|1999|2025|3|1|Professionisti del cinema del Québec|Già Prix Jutra. In archivio il miglior film.|en:Prix Iris
+aacta|AACTA Awards|Australia|1967||3|1|Professionisti dell'accademia australiana|Fino al 2010 Australian Film Institute Awards. Nel 2015 ci furono due cerimonie. I premi internazionali sono categorie a parte.|en:AACTA Awards
+japanacademy|Japan Academy Film Prize|Giappone|1978||3|2|Circa 4.000 professionisti dell'accademia giapponese|I premi nazionali giapponesi.|en:Japan Academy Film Prize
+kinema|Kinema Junpo|Giappone|1927||2|2|Critici scelti dalla rivista Kinema Junpo|La classifica della più antica rivista giapponese di cinema: in Giappone conta quanto il premio dell'accademia.|en:Kinema Junpo
+mainichi|Mainichi Film Awards|Giappone|1947||2|1|Critici scelti dal quotidiano Mainichi|Il più antico premio giapponese con categorie.|en:Mainichi Film Awards
+blueribbon|Blue Ribbon Awards|Giappone|1951||2|1|I giornalisti di cinema dei quotidiani sportivi di Tokyo|Sospesi dal 1968 al 1975.|en:Blue Ribbon Awards
+goldenhorse|Golden Horse Awards|Taiwan|1962||2|3|Giuria di professionisti|Il premio più prestigioso per il cinema in lingua cinese. Dal 2019 la Cina popolare lo boicotta.|en:Golden Horse Awards
+rooster|Golden Rooster Awards|Cina|1981||2|2|Giuria di professionisti e accademici|Il premio ufficiale dell'industria cinese.|en:Golden Rooster Awards
+hundred|Premi Cento fiori|Cina|1962||1|1|I lettori della rivista Dazhong Dianying, oggi una giuria di spettatori|Il premio del pubblico cinese. Sospeso dal 1964 al 1979 per la Rivoluzione culturale.|en:Hundred Flowers Awards
+hkfa|Hong Kong Film Awards|Hong Kong|1982||3|2|Professionisti e critici di Hong Kong|I premi nazionali del cinema di Hong Kong.|en:Hong Kong Film Awards
+hkfcs|Hong Kong Film Critics Society|Hong Kong|1995||2|1|Critici di Hong Kong|Il punto di vista della critica, spesso diverso dagli Hong Kong Film Awards.|en:Hong Kong Film Critics Society Award
+bauhinia|Golden Bauhinia Awards|Hong Kong|1996|2007|2|0|Giornalisti e critici di Hong Kong|Premio della stampa, chiuso dopo il 2007.|en:Golden Bauhinia Awards
+afa|Asian Film Awards|Asia|2007||2|1|Giuria di professionisti, dal 2013 guidata dai festival di Hong Kong, Busan e Tokyo|Il principale premio panasiatico.|en:Asian Film Awards
+apsa|Asia Pacific Screen Awards|Asia e Pacifico|2007|2019|2|1|Giuria internazionale, con il patrocinio dell'UNESCO|Per settanta paesi dell'area. In archivio il miglior film fino al 2019.|en:Asia Pacific Screen Awards
+bluedragon|Blue Dragon Film Awards|Corea del Sud|1963||2|2|Giuria di esperti con una quota di voto del pubblico|Il premio coreano più autorevole. Sospeso dal 1974 al 1989.|en:Blue Dragon Film Awards
+baeksang|Baeksang Arts Awards|Corea del Sud|1965||2|1|Giuria di professionisti e critici|Premiano cinema, televisione e teatro: in archivio il cinema.|en:Baeksang Arts Awards
+buil|Buil Film Awards|Corea del Sud|1958||2|1|Critici ed esperti scelti dal quotidiano Busan Ilbo|Il più antico premio coreano. In archivio il miglior film.|en:Buil Film Awards
+nfaindia|National Film Awards|India|1954||2|3|Giurie nominate dal governo|Il premio più autorevole del cinema indiano, in tutte le lingue del paese. L'anno è quello dei film: la consegna può arrivare due anni dopo.|en:National Film Awards
+nfadphalke|Premio Dadasaheb Phalke|India|1969||2|2|Comitato nominato dal governo|Il massimo riconoscimento indiano alla carriera.|en:Dadasaheb Phalke Award
+filmfare|Filmfare Awards|India|1954||1|2|I lettori della rivista Filmfare e una giuria di esperti|Il premio più popolare di Bollywood.|en:Filmfare Awards
+simorgh|Simorgh di cristallo, Festival Fajr|Iran|1984||2|1|Giuria nominata dalle autorità culturali|Il principale premio iraniano, legato al festival statale di Teheran. In archivio film e regia.|en:Fajr International Film Festival
+ophir|Premi Ophir|Israele|1990||3|1|Professionisti dell'accademia israeliana|Il vincitore è candidato d'ufficio all'Oscar per Israele. In archivio il miglior film.|en:Ophir Award
+wsa|World Soundtrack Awards|Belgio|2001||3|1|Compositori e professionisti della musica per film|Si consegnano al festival di Gand. Uno dei premi è votato dal pubblico.|en:World Soundtrack Awards

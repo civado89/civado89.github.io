@@ -5,7 +5,7 @@
    gli anni già chiusi restano come sono, e un premio la cui pagina ha cambiato forma non viene toccato.
 3. Riscrive premi/dati.js, i numeri nella home e rapporto.md con le novità e i casi da guardare.
 """
-import collections, datetime, json, os, re, subprocess, sys, unicodedata, urllib.parse
+import collections, json, os, re, subprocess, sys, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -14,11 +14,12 @@ EST = os.path.join(DIR, 'estrattori')
 sys.path[:0] = [EST, os.path.dirname(DIR)]
 from comune import oggi
 from scarica import CART, ANNO
+import collega
 
 DATI = os.path.join(ROOT, 'premi', 'dati.js')
-AMBITI = 'bvfl'
-GRUPPI = [['bg2.py'], ['vg.py', 'vg2.py'], ['fu1.py', 'fu2.py', 'fu3.py'], ['li1.py'], ['li2.py'], ['li3.py'], ['li4.py']]
-USCITE = ['r_bg', 'r_vg2', 'r_fu1', 'r_fu2', 'r_fu3', 'r_li1', 'r_li2', 'r_li3', 'r_li4']
+AMBITI = 'bvflc'
+GRUPPI = [['bg2.py'], ['vg.py', 'vg2.py'], ['fu1.py', 'fu2.py', 'fu3.py'], ['li1.py'], ['li2.py'], ['li3.py'], ['li4.py'], ['giro_cinema.py']]
+USCITE = ['r_bg', 'r_vg2', 'r_fu1', 'r_fu2', 'r_fu3', 'r_li1', 'r_li2', 'r_li3', 'r_li4', 'r_cinema']
 PROVVISORI = re.compile(r'\b(tba|tbd|to be (announced|determined)|da (assegnare|definire|annunciare)|in attesa|on hold|a ser def\w*|à venir|por anunciar|steht noch aus)\b|^\W*$', re.I)
 
 
@@ -32,8 +33,10 @@ def leggi():
     d = json.JSONDecoder().raw_decode(t, t.index('const DATI=') + len('const DATI='))[0]
     out = []
     for c, y, t, au, ed, n, o, *resto in d['R']:
-        pi, cat, a, _, m = d['C'][c]
-        z, l = (resto + [0, ''])[:2] if len(resto) < 2 else resto[:2]
+        pi, cat, a, _, m, *_ = d['C'][c]
+        z, l = resto if len(resto) == 2 else ((resto + [0])[0], '')  # in coda alla riga gli zeri e i vuoti non si scrivono
+        if len(l) == 3:  # «en:» da solo: la pagina ha lo stesso titolo dell'opera
+            l += t
         out.append(dict(p=d['P'][pi]['id'], y=y, c=cat, t=t, au=au, ed=ed, n=n, z=z, l=l or None, a=AMBITI[a], m=m))
     return d, out
 
@@ -42,7 +45,9 @@ def passi(gruppo):
     """Fa girare in fila gli estrattori di un gruppo e restituisce i guasti."""
     guasti = []
     for f in gruppo:
-        r = subprocess.run([sys.executable, os.path.join(EST, 'passi.py'), f], cwd=CART, env=dict(os.environ, PYTHONHASHSEED='0'), capture_output=True, text=True)
+        # il giro del cinema isola da sé le pagine che non si leggono, gli altri estrattori vanno un'istruzione alla volta
+        script = [f] if f == 'giro_cinema.py' else ['passi.py', f]
+        r = subprocess.run([sys.executable, os.path.join(EST, script[0]), *script[1:]], cwd=CART, env=dict(os.environ, PYTHONHASHSEED='0'), capture_output=True, text=True)
         guasti += [q for q in r.stdout.splitlines() if q.startswith(('GUASTO', 'NON SCARICATA'))]
         if r.returncode:
             guasti.append(f'{f} interrotto: ' + ' '.join(r.stderr.strip().splitlines()[-1:]))
@@ -58,7 +63,7 @@ def estrai():
             json.dump([], open(f'{CART}{u}.json', 'w'))
             guasti.append(f'{u}: nessun risultato')
     guasti += passi(['fix.py', 'libri.py'])
-    return json.load(open(CART + 'tutto.json')) + json.load(open(CART + 'r_libri.json')), guasti
+    return [r for f in ('tutto', 'r_libri', 'r_cinema') for r in json.load(open(f'{CART}{f}.json'))], guasti
 
 
 def unisci(vecchi, letti):
@@ -113,29 +118,12 @@ def unisci(vecchi, letti):
 
 
 def wikidata(righe):
-    """Aggiunge a wikidata.json le voci dei nuovi vincitori: servono a riconoscere la stessa opera in più lingue."""
-    f = os.path.join(DIR, 'wikidata.json')
-    W = json.load(open(f, encoding='utf-8'))
-    manca = sorted({r['l'] for r in righe if r['l'] and not r['z']} - set(W))
-    for i in range(0, len(manca), 100):
-        v = ' '.join('<https://%s.wikipedia.org/wiki/%s>' % (x[:2], urllib.parse.quote(x[3:].replace(' ', '_'), safe="()!,;:@$*~'/-_.")) for x in manca[i:i + 100])
-        q = ('SELECT ?a ?i (GROUP_CONCAT(DISTINCT ?t;separator=" ") AS ?ts) (SAMPLE(?en) AS ?e) (SAMPLE(?it) AS ?s) (GROUP_CONCAT(DISTINCT ?x;separator="|") AS ?al) '
-             'WHERE { VALUES ?a {%s} ?a schema:about ?i. OPTIONAL{?i wdt:P31 ?t} OPTIONAL{?i rdfs:label ?en FILTER(LANG(?en)="en")} OPTIONAL{?i rdfs:label ?it FILTER(LANG(?it)="it")} '
-             'OPTIONAL{?i rdfs:label ?x FILTER(LANG(?x) IN ("fr","es","de","pt","nl","sv"))} } GROUP BY ?a ?i') % v
-        r = subprocess.run(['curl', '-s', '-m', '60', '--retry', '3', '-A', 'archivio-premi/1.0', '-H', 'Accept: application/sparql-results+json',
-                            '--data-urlencode', 'query=' + q, 'https://query.wikidata.org/sparql'], capture_output=True, text=True).stdout
-        try:
-            B = json.loads(r)['results']['bindings']
-        except ValueError:
-            print('Wikidata non risponde: i collegamenti si completano al prossimo giro')
-            break
-        g = lambda b, k: b.get(k, {}).get('value', '')
-        for b in B:
-            m = re.match(r'https://(\w+)\.wikipedia\.org/wiki/(.+)', urllib.parse.unquote(g(b, 'a')))
-            W[m[1] + ':' + m[2].replace('_', ' ')] = [g(b, 'i').split('/')[-1], ' '.join(x.split('/')[-1] for x in g(b, 'ts').split()), g(b, 'e'), g(b, 's'), g(b, 'al').split('|')]
-        for x in manca[i:i + 100]:
-            W.setdefault(x, ['', '', '', '', []])
-    open(f, 'w', encoding='utf-8').write('{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in sorted(W.items())) + '\n}\n')
+    """Aggiunge le voci di Wikidata dei nuovi vincitori. Il cinema ha un archivio a parte, con anno di uscita e registi."""
+    for nome, cinema in (('wikidata.json', False), ('wikidata_c.json', True)):
+        f = os.path.join(DIR, nome)
+        W = collega.leggi(f)
+        collega.collega({r['l'] for r in righe if r['l'] and not r['z'] and (r['a'] == 'c') == cinema}, W, cinema)
+        collega.scrivi(f, W)
 
 
 def pubblica(d, righe):
