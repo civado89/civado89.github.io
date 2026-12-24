@@ -45,6 +45,7 @@ TF=[('Premi alla carriera e hall of fame',RX(r"hall of fame|lifetime|career|lebe
 VID=RX(r'video ?game|computer game|board game app|electronic game|^best software$|game app')
 from tl import tipolibro
 from tipicinema import tipocinema,PERSONE
+import voto as VOTO
 def tipo(a,r):
     c=r['c']
     if a=='l': return tipolibro(r)
@@ -58,7 +59,6 @@ def tipo(a,r):
     if a=='b' and re.search(r'reprint|decenn|classic',c,re.I): return 'Ristampe e classici'
     if a=='b' and re.search(r'fiction|novel|short work|periodical|publication|fan site|fan product|regalia|software|reviews|related writ',c,re.I): return 'Editoria e prodotti collegati'
     if a=='b' and re.search(r'abstract|sci-fi|fantasy|constructible|constructable|euro|gateway|filler|puzzle|1900|collect|huvudbry|tematyczn|d’Or du jeu|nouveau',c,re.I): return 'Per genere'
-    if re.search(r'audience|public|player|gracz|gamer.?s.? choice|fan|people|voters|lecteurs|user|choice',c,re.I): return 'Premi del pubblico'
     if a=='v' and re.search(r'remake|remaster|dlc|expansion|adapt|based on|still playing|adattament',c,re.I): return 'Remake, espansioni e adattamenti'
     if a=='v' and re.search(r'world|spielewelt|universe|inszenierung|environment|interactiv|moving|cast|ruolo',c,re.I): return 'Design e regia'
     if a=='v' and re.search(r'browser|wireless|cellular|konsolen|ios|deck|gamecube|hand-held|system|download|app\b|web|software|network',c,re.I): return 'Per piattaforma'
@@ -68,7 +68,7 @@ def tipo(a,r):
     if a=='f' and re.search(r'autore unico|autor/a|autore/|scenario|dialogue|creator',c,re.I): return 'Autori'
     if a=='f' and re.search(r'avenir|graine|stipend|yale|break',c,re.I): return 'Esordienti'
     if a=='f' and re.search(r'serialized|full-length|fic[cç]',c,re.I): return 'Serie'
-    return 'Premi speciali, giuria e menzioni' if a=='f' or re.search(r'spec|jur|sonder|excellence|award|prix|sales|achiev|side|wyró|förder|spezial|vanguard|joker|bizkaia',c,re.I) else 'Altri riconoscimenti'
+    return 'Premi speciali e menzioni' if a=='f' or re.search(r'spec|jur|sonder|excellence|award|prix|sales|achiev|side|wyró|förder|spezial|vanguard|joker|bizkaia',c,re.I) else 'Altri riconoscimenti'
 # --- premi: punteggio
 def langs(pp):
     n=0
@@ -234,12 +234,14 @@ def nomeop(k,v):
         return it or en or piu(c)
     c=Counter(re.sub(r',? (vol\.?|volume|tome|t\.) ?\d.*$','',r['t'],flags=re.I) for r in v); return piu(c)
 # --- uscita compatta
+CD={p['id']:p['cd'] for p in P}
+for p in P: p['g']=VOTO.base(p['id'],p['cd'])
 cats={};C=[];ops={};T=[];righe=[]
 TIPI=sorted({tipo(r['a'],r) for r in R}); 
 R.sort(key=lambda r:(-r['y'],P[PI[r['p']]]['lv'],PI[r['p']],-r['m'],r['c'],r['t'],r['au']))
 for r in R:
-    ck=(r['p'],r['c'],r['a'],tipo(r['a'],r),r['m'])
-    if ck not in cats: cats[ck]=len(C); C.append([PI[r['p']],r['c'] or 'Premio speciale','bvflc'.index(r['a']),TIPI.index(ck[3]),r['m']])
+    g=VOTO.voto(r['p'],r['c'],r['y'],CD[r['p']]); ck=(r['p'],r['c'],r['a'],tipo(r['a'],r),r['m'],g)
+    if ck not in cats: cats[ck]=len(C); C.append([PI[r['p']],r['c'] or 'Premio speciale','bvflc'.index(r['a']),TIPI.index(ck[3]),r['m'],g])
     ko=-1
     if r['k'] and len(grp[r['k']])>1:
         if r['k'] not in ops:

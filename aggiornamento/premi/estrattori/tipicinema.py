@@ -2,7 +2,7 @@
 import re
 RX=lambda s: re.compile(s,re.I)
 T=[('Razzie, i peggiori',RX(r'^pegg')),
- ('Premi del pubblico',RX(r'pubblico|preferit|tifosi|spettator|online|giovani$|studenti|lycéens|liceali|david giovani|biglietto|milioni')),
+ ('Altri riconoscimenti',RX(r'^premio (del pubblico( giovane)?|degli studenti( universitari)?)$|^david (giovani|dello spett)')), # chi ha votato è un filtro a parte
  ('Carriera e onorari',RX(r'carriera|onorari|onore|phalke|bresson|fellowship|donostia|visionary|contributo|europeo al cinema|humanitarian|umanitar|thalberg|icona|glory|generazione|maestr|career|life|hersholt|premio speciale$|visconti|clair|cristaldi')),
  ('Cortometraggi',RX(r'cortometragg|mediometragg')),
  ('Documentario',RX(r'documentar')),
@@ -18,7 +18,7 @@ T=[('Razzie, i peggiori',RX(r'^pegg')),
  ('Film straniero e internazionale',RX(r'stranier|internazional|europe|iberoameric|asiatic|non americ|non in lingua|americano|lingua inglese|giappon|continent|mondo')),
  ('Per genere, lingua e tema',RX(r'commedia|horror|fantas|azione|thriller|supereroi|western|musical|ragazzi|famigli|dramm|popolar| in [a-z]+$|poliz|avventur|storic|indipendent|sociale|ambient|integrazione|nazional')),
  ('Produzione',RX(r'produtt|produzion|casa di|coproduz|distribu|manifest|locandin|casting|poster')),
- ('Giuria, critica e premi collaterali',RX(r'.'))]
+ ('Altri riconoscimenti',RX(r'.'))]
 NONFILM=RX(r'attric|attor|carriera|fotograf|montagg|sonor|missagg|sceneggi|compositor|rivelazion|adattament|effetti|bresson|peggior|razzie')
 PERSONE={'Attrici e attori','Carriera e onorari','Regia','Opera prima, esordi e rivelazioni','Sceneggiatura e soggetto','Musica e sonoro','Fotografia, montaggio ed effetti','Scene, costumi e trucco','Razzie, i peggiori','Produzione'}
 def tipocinema(r):

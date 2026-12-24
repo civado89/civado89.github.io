@@ -19,21 +19,22 @@ const CORTI = 12, PASSO = 40, PAGINA = 120;
 const AMBITI = ['Giochi da tavolo e di ruolo', 'Videogiochi', 'Fumetti', 'Libri', 'Cinema'];
 const ICONA = ['🎲', '🎮', '💬', '📚', '🎬'];
 const PRINCIPALE = ['il gioco dell’anno', 'il gioco dell’anno', 'la miglior opera', 'il libro premiato', 'il miglior film']; // che cos'è il premio principale in ogni ambito
-const LIVELLI = ['Massima', 'Alta', 'Media', 'Minore'], QUOTA = ['primo 10%', '20% successivo', '30% successivo', 'ultimo 40%'];
+const LIVELLI = ['Massima', 'Alta', 'Media', 'Minore'];
+const VOTO = ['Premi del pubblico', 'Premi di una giuria', 'Premi misti'];
 const CHI = { 3: 'Professionisti del settore', 2: 'Giuria o critica', 1: 'Lettori, giocatori e pubblico', 0: 'Redazione di una testata' };
 const RAZZIE = 'Razzie, i peggiori';
 const PERSONE = 'Persone, studi ed editori', ATTORI = new Set(['Attrici e attori', 'Regia']); // qui il premio va alla persona, il film è il motivo
 const COLORE = i => 'var(--l' + i + ')';
 
 // ---- dati: premi, vincitori, opere
-const premi = DATI.P.map((p, i) => ({ ...p, i, t: p.n, imp: LIVELLI[p.lv], pae: p.pa, chiv: CHI[p.cd], amb: new Set(), stato: p.f ? 'Fermi o senza edizioni recenti' : 'Ancora assegnati' }));
+const premi = DATI.P.map((p, i) => ({ ...p, i, t: p.n, imp: LIVELLI[p.lv], pae: p.pa, voto: VOTO[p.g], amb: new Set(), stato: p.f ? 'Fermi o senza edizioni recenti' : 'Ancora assegnati' }));
 const slug = x => semplice(x).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const opere = DATI.T.map(t => Array.isArray(t) ? { t: t[0], regia: t[1], r: [] } : { t, r: [] });
 const vincitori = DATI.R.map(([c, y, t, au, ed, n, o, z, l]) => {
-  const [pi, cat, a, ti, m] = DATI.C[c], p = premi[pi];
+  const [pi, cat, a, ti, m, g] = DATI.C[c], p = premi[pi];
   if (l && l.length === 3) l += t; // «en:» da solo: la pagina si chiama come l’opera
   p.amb.add(AMBITI[a]);
-  const v = { y, t, au, ed, n, z, l, cat, m, p, amb: AMBITI[a], a, imp: p.imp, pre: p.n, pae: p.pae, chiv: p.chiv, tipo: DATI.TIPI[ti], chi: z ? PERSONE : 'Opere', dec: 'Anni ' + (y - y % 10), o: null };
+  const v = { y, t, au, ed, n, z, l, cat, m, p, amb: AMBITI[a], a, imp: p.imp, pre: p.n, pae: p.pae, voto: VOTO[g], tipo: DATI.TIPI[ti], chi: z ? PERSONE : 'Opere', dec: 'Anni ' + (y - y % 10), o: null };
   if (o >= 0) { v.o = opere[o]; opere[o].r.push(v); opere[o].amb = v.amb; opere[o].a = v.a; }
   if (a === 4 && au) v.au = au = au.replace(/,? and /g, ' e ');
   if (a === 4) { // i film col titolo italiano; quello della fonte resta accanto
@@ -52,29 +53,29 @@ const operaDa = new Map(opere.map(o => [o.id, o])), premioDa = new Map(premi.map
 const F = {
   amb: { nome: 'Ambito', ordine: [AMBITI[1], AMBITI[0], AMBITI[2], AMBITI[3], AMBITI[4]] },
   imp: { nome: 'Importanza', ordine: LIVELLI, oro: true },
+  voto: { nome: 'Chi vota', ordine: [VOTO[1], VOTO[0], VOTO[2]] },
   dec: { nome: 'Decennio', anni: true },
   y: { nome: 'Anno', anni: true },
   pre: { nome: 'Premio', cerca: true, premi: true },
   tipo: { nome: 'Categoria', cerca: true },
   pae: { nome: 'Paese del premio' },
-  chiv: { nome: 'Chi decide', ordine: Object.keys(CHI).reverse().map(k => CHI[k]) },
   chi: { nome: 'Chi ha vinto', ordine: ['Opere', PERSONE] },
   stato: { nome: 'Stato', ordine: ['Ancora assegnati', 'Fermi o senza edizioni recenti'] }
 };
 const perAnno = (a, b) => b.y - a.y || a.p.lv - b.p.lv || a.p.i - b.p.i || b.m - a.m;
 const VISTE = {
   vincitori: {
-    nome: 'Vincitori', voci: vincitori, filtri: ['amb', 'imp', 'tipo', 'dec', 'y', 'pre', 'pae', 'chiv', 'chi'], principale: true, cerca: 'Cerca titolo, autore, editore, premio o categoria',
+    nome: 'Vincitori', voci: vincitori, filtri: ['amb', 'imp', 'voto', 'tipo', 'dec', 'y', 'pre', 'pae', 'chi'], principale: true, cerca: 'Cerca titolo, autore, editore, premio o categoria',
     nota: 'Scegli un ambito e restringi con i filtri. Per ogni anno vengono prima i premi più importanti.',
     ordini: { y: ['Più recenti', perAnno], v: ['Più antichi', (a, b) => a.y - b.y || perAnno(a, b)], i: ['Importanza del premio', (a, b) => a.p.i - b.p.i || b.y - a.y || b.m - a.m], t: ['Titolo A-Z', (a, b) => a.t.localeCompare(b.t, 'it')] }
   },
   opere: {
-    nome: 'Opere più premiate', voci: vincitori, filtri: ['amb', 'imp', 'tipo', 'dec', 'y', 'pre', 'pae', 'chiv'], principale: false, cerca: 'Cerca un’opera',
+    nome: 'Opere più premiate', voci: vincitori, filtri: ['amb', 'imp', 'voto', 'tipo', 'dec', 'y', 'pre', 'pae'], principale: false, cerca: 'Cerca un’opera',
     nota: 'La classifica conta i premi che passano i filtri. Il peso somma il punteggio di importanza di ogni premio vinto, una volta sola per premio: uno Spiel des Jahres (14 punti) vale più di quattro premi da 3. Un film può vincere decine di premi nello stesso anno, un romanzo quasi solo quelli del suo paese o della sua lingua: la classifica ha senso dentro un ambito, non tra ambiti diversi.',
     ordini: { p: ['Peso dei premi', (a, b) => b.peso - a.peso || b.pr - a.pr], d: ['Premi diversi', (a, b) => b.pr - a.pr || b.peso - a.peso], n: ['Vittorie totali', (a, b) => b.n - a.n || b.peso - a.peso] }
   },
   premi: {
-    nome: 'I premi', voci: premi, filtri: ['amb', 'imp', 'pae', 'chiv', 'stato'], cerca: 'Cerca un premio',
+    nome: 'I premi', voci: premi, filtri: ['amb', 'imp', 'voto', 'pae', 'stato'], cerca: 'Cerca un premio',
     nota: 'L’importanza è calcolata dentro ogni ambito: il 10% dei premi col punteggio più alto è «Massima», il 20% successivo «Alta», il 30% «Media», il resto «Minore». Apri una scheda per vedere il punteggio voce per voce e l’albo dei vincitori.',
     ordini: { i: ['Importanza', (a, b) => a.i - b.i], d: ['Più antichi', (a, b) => a.d - b.d], k: ['Più vincitori in archivio', (a, b) => b.k - a.k], t: ['Nome A-Z', (a, b) => a.n.localeCompare(b.n, 'it')] }
   },
@@ -145,7 +146,7 @@ function gruppo(k, ris) { // nello stesso gruppo basta un filtro, tra gruppi div
       if (i >= max && !sel[k].has(x)) return;
       const b = btn('chip' + (f.oro ? ' lista' : ''), null, () => scegli(x, k + x)); b.dataset.k = k + x; b.setAttribute('aria-pressed', sel[k].has(x));
       if (k === 'imp' || f.premi) { const p = el('i'); p.style.background = COLORE(f.premi ? livelloDi.get(x) : LIVELLI.indexOf(x)); metti(b, p); }
-      metti(b, k === 'imp' ? x + ', ' + QUOTA[LIVELLI.indexOf(x)] : String(x), el('small', '', num(n(x)))); metti(valori, b);
+      metti(b, String(x), el('small', '', num(n(x)))); metti(valori, b);
     });
     if (!trovati.length) metti(valori, el('span', 'niente', 'Nessun nome trovato.'));
     const piu = (t, m) => { const b = btn('piu', t, () => { limite[k] = m; disegna('piu' + k); }); b.dataset.k = 'piu' + k; metti(valori, b); };
@@ -245,7 +246,7 @@ function elenco() {
     r = [...r].sort(ord);
     metti(conta, r.length + ' premi' + (r.length < premi.length ? ' su ' + premi.length : ''));
     let g;
-    for (const p of r) { if (o === 'i' && p.lv !== g) { g = p.lv; const h = el('h2', '', 'Importanza ' + p.imp.toLowerCase()); h.style.color = COLORE(g); metti(h, el('small', '', r.filter(x => x.lv === g).length + ' premi · ' + QUOTA[g] + ' di ogni ambito')); metti(L, h); } metti(L, cartaPremio(p)); }
+    for (const p of r) { if (o === 'i' && p.lv !== g) { g = p.lv; const h = el('h2', '', 'Importanza ' + p.imp.toLowerCase()); h.style.color = COLORE(g); metti(h, el('small', '', r.filter(x => x.lv === g).length + ' premi')); metti(L, h); } metti(L, cartaPremio(p)); }
   } else {
     r = [...r].sort(ord);
     metti(conta, num(r.length) + (r.length === 1 ? ' vincitore' : ' vincitori') + (solo[vista] ? ' nella categoria principale' : ''));
@@ -275,7 +276,7 @@ const RIF = ['Locale o di nicchia', 'Conosciuto, ma laterale', 'Riferimento di u
 
 function schedaPremio(p) {
   const S = $('#scheda'), v = vincitori.filter(x => x.p === p), main = v.filter(x => x.m), tutte = { on: !main.length };
-  const d = el('div', 'dati'); metti(d, livello(p), el('span', '', p.pa), el('span', '', anni(p)), el('span', '', p.amb.join(', ')));
+  const d = el('div', 'dati'); metti(d, livello(p), el('span', '', p.voto), el('span', '', p.pa), el('span', '', anni(p)), el('span', '', p.amb.join(', ')));
   const link = el('p', 'dati'); metti(link, 'Fonti:');
   if (p.u) metti(link, fuori('', 'sito ufficiale', p.u));
   for (const w of p.w) metti(link, fuori('', 'Wikipedia (' + w.slice(0, w.indexOf(':')) + '), ' + w.slice(w.indexOf(':') + 1), wiki(w)));
@@ -303,7 +304,7 @@ function schedaOpera(o) {
 function schedaCriterio() {
   const S = $('#scheda'), T = document.createElement('template');
   T.innerHTML = CRITERIO; S.replaceChildren(T.content);
-  metti(S.querySelector('#livelli'), tabella(['Ambito', 'Premi', ...LIVELLI.map((x, i) => x + ', ' + QUOTA[i])], F.amb.ordine.map(x => {
+  metti(S.querySelector('#livelli'), tabella(['Ambito', 'Premi', ...LIVELLI], F.amb.ordine.map(x => {
     const a = AMBITI.indexOf(x), g = premi.filter(p => p.am === a);
     return riga(['', el('b', '', x)], ['p', String(g.length)], ...LIVELLI.map((_, l) => { const h = g.filter(p => p.lv === l), v = h.map(p => p.pt[4]); return ['', [h.length + ' premi', el('small', '', 'da ' + Math.max(...v) + ' a ' + Math.min(...v) + ' punti'), el('small', '', l < 2 ? h.slice(0, 2).map(p => p.n).join(', ') : '')]]; }));
   })));
@@ -342,13 +343,21 @@ const CRITERIO = `
 <ul>
 <li><b>Durata, fino a 3 punti.</b> 3 da trent’anni in su, 2 da quindici, 1 da cinque, 0 sotto. Conta dal primo anno all’ultima edizione.</li>
 <li><b>Portata, fino a 3 punti.</b> In quante lingue esiste la voce del premio su Wikipedia: 3 da quindici in su, 2 da sette, 1 da tre, 0 sotto. Misura quanto il premio è conosciuto fuori dal suo paese.</li>
-<li><b>Chi decide, fino a 3 punti.</b> 3 se votano i professionisti del settore, 2 se decide una giuria o la critica, 1 se decidono i lettori, i giocatori, il pubblico o la redazione di una sola testata. Il filtro «Chi decide» tiene separati i premi votati dai lettori (Goodreads, Goncourt des lycéens, Strega Giovani) da quelli scelti da una redazione, come i dieci libri dell’anno del New York Times.</li>
+<li><b>Chi decide, fino a 3 punti.</b> 3 se votano i professionisti del settore, 2 se decide una giuria o la critica, 1 se decidono i lettori, i giocatori, il pubblico o la redazione di una sola testata.</li>
 <li><b>Riferimento, fino a 3 punti che valgono doppio.</b> 3 se è il riferimento di tutto il settore o di una delle grandi scuole (Stati Uniti, area francese, Giappone, Germania, Italia), 2 se lo è per un paese o un genere, 1 se è conosciuto ma laterale, 0 se è locale o di nicchia.</li>
 </ul>
 <p>Il punteggio decide l’ordine, non la fascia. Dentro ogni ambito i premi vanno dal più alto al più basso: il primo 10% ha importanza massima, il 20% successivo alta, il 30% media, l’ultimo 40% minore. Il calcolo è separato per ambito perché i libri, con più di duecento premi, si prenderebbero altrimenti buona parte delle prime fasce. A pari punti passa avanti chi ha più punti alla voce Riferimento, poi a «Chi decide», poi chi ha la voce in più lingue, poi il premio che dura da più anni. Un premio che copre due ambiti conta in quello dove ha più vincitori.</p>
 <div id="livelli"></div>
 <p>La conseguenza da tenere presente: la fascia dice quanto un premio pesa nel suo ambito, non in assoluto. Con 12 punti si è in cima tra i videogiochi e un gradino sotto tra i film.</p>
 <p>Le prime tre voci si calcolano. La quarta è un giudizio, basato su quello che le fonti dicono del premio, ed è quella che pesa di più: è il punto debole del criterio. The Game Awards, per esempio, si ferma a 12 punti perché esiste solo dal 2014. La durata premia i premi vecchi, la portata quelli conosciuti all’estero: un premio nazionale serio come il Grand prix de la critique resta un gradino sotto anche per questo. Tra i libri il limite è lo stesso: la portata su Wikipedia favorisce i premi in inglese.</p>
+<h3>Giuria, pubblico o tutti e due</h3>
+<p>Il filtro «Chi vota» è separato dalla Categoria e dall’Importanza.</p>
+<ul>
+<li><b>Premi di una giuria:</b> decidono giurati, critici, accademie, associazioni di categoria o la redazione di una testata. Ci stanno Oscar, Cannes, Pulitzer, Spiel des Jahres.</li>
+<li><b>Premi del pubblico:</b> votano lettori, giocatori, spettatori, studenti o soci di un’associazione di appassionati, come per Goodreads, Goncourt des lycéens e Golden Joystick. Ci stanno anche i due premi assegnati contando i biglietti venduti, la Goldene Leinwand e il David dello spettatore.</li>
+<li><b>Premi misti:</b> gli uni e gli altri concorrono allo stesso premio. Al Campiello una giuria sceglie la cinquina e trecento lettori il vincitore; ai Game Awards il pubblico vale il 10%.</li>
+</ul>
+<p>La divisione vale per la singola categoria: il premio del pubblico del Sundance è tra quelli del pubblico, il resto del Sundance tra quelli di una giuria. Nella vista «I premi» conta invece come viene assegnato il premio nel suo insieme. Ci sono due limiti. Dove la fonte non dice quali categorie ha votato il pubblico, come per i Ciak d’oro, il premio è misto per intero. Inoltre ogni premio ha una sola regola per tutta la sua storia: se in passato votava qualcun altro, qui non si vede.</p>
 <h3>Come sono contati gli anni</h3>
 <ul>
 <li>L’anno è quello in cui il premio è stato assegnato: il GOTY dei D.I.C.E. del 2024 va a un gioco del 2023.</li>

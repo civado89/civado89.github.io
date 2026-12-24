@@ -33,7 +33,7 @@ def leggi():
     d = json.JSONDecoder().raw_decode(t, t.index('const DATI=') + len('const DATI='))[0]
     out = []
     for c, y, t, au, ed, n, o, *resto in d['R']:
-        pi, cat, a, _, m = d['C'][c]
+        pi, cat, a, _, m, *_ = d['C'][c]
         z, l = resto if len(resto) == 2 else ((resto + [0])[0], '')  # in coda alla riga gli zeri e i vuoti non si scrivono
         if len(l) == 3:  # «en:» da solo: la pagina ha lo stesso titolo dell'opera
             l += t

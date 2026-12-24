@@ -28,6 +28,7 @@ aggiorna i numeri nella scheda della home e scrive in `rapporto.md` che cosa è 
 | `estrattori/fix.py`, `libri.py`, `libri_fix.py` | pulizia e correzioni a mano |
 | `estrattori/meta*.txt` | scheda di ogni premio e punti di importanza |
 | `estrattori/collega.py` | domande a Wikidata |
+| `estrattori/voto.py` | filtro «Chi vota»: pubblico, giuria o misto, per premio e per singola categoria |
 | `estrattori/finale.py` | punteggi, fasce di importanza, tipi di categoria, stessa opera in lingue diverse, scrittura di `dati.js` |
 | `wikidata.json`, `wikidata_c.json` | voci di Wikidata già lette, per riconoscere le opere tradotte; per il cinema anche anno di uscita e registi |
 
