@@ -1306,7 +1306,7 @@ espiga|F|es|Espiga de Oro|Espiga de Oro|m=1
 efebo|L|it|Efebo d'oro|Efebo d'oro (film da un'opera letteraria)|m=1,prima=1
 fareast|L|it|Far East Film Festival|Miglior film (voto del pubblico)|m=1
 solinas|L|it|Premio Solinas|Premio Franco Solinas (sceneggiatura)|m=1,sez='Premio Franco Solinas'
-pasinetti|L|it|Premio Pasinetti|Premio Pasinetti (miglior film)|m=1,sez='Vincitori'
+pasinetti|P|it|Premio Pasinetti|
 trento|L|it|Trento Film Festival|Gran premio Città di Trento|m=1,sez='gran premio'
 torino|L|it|Torino Film Festival|Miglior film|m=1,sez='Miglior film'
 bnl|F|it|Premio del pubblico BNL|Premio del pubblico|m=1

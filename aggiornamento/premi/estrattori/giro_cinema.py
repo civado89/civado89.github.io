@@ -1,7 +1,7 @@
 """Vincitori dei premi del cinema -> r_cinema.json. Le pagine da leggere sono in pagine_cinema.txt, una per riga:
 
 premio|lettore|lingua|pagina di Wikipedia|categoria|opzioni
-I lettori (F, L, M, E, K, T, C, X, A) sono funzioni di cinema.py; le opzioni sono i loro argomenti.
+I lettori (F, L, M, E, K, T, C, X, A, P) sono funzioni di cinema.py; le opzioni sono i loro argomenti.
 Uso: python giro_cinema.py [sigle dei premi]
 """
 import json, re, sys

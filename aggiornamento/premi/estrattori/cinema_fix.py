@@ -19,7 +19,9 @@ def nomi(a):
     a=re.sub(r"\s+(?:won\b.*|for (?:his|her|their) (?:role|cinematograph|production|work|performance)\b.*)$",'',a) # «ha vinto per il ruolo di…»
     a=re.sub(r"\s*\[(?:also|with)[^\]]*\]|\s*\((?:actor|actress|\d{1,2})\)|^\(dir\. |^\((?=Independent)|^\|",'',a); a=re.sub(r"^(?:Golden|Silver|Bronze) Stallion: (?:by|of|de) ",'',a)
     a=re.sub(r"\s*(?:\d\s*º posto.*|a pari merito.*)$",'',a)
-    a=togli(a); return '' if re.match(r'^(?:n/a|\W*)$',a,re.I) else a
+    a=re.sub(r"[,\s]*\((?:nominated for the Academy Award|film director|film editor|Universal Pictures[^()]*)\)|\s*•.*$|\s+per (?:il film |tratto|adattamento).*$|^Cinema$|^(?:Cinema|Produktion):\s*(?:di\s+)?",'',a)
+    a=re.sub(r"\s*[–-]?\s+/\s+",', ',a); a=re.sub(r",\s*,",',',a); a=re.sub(r"(\be|\band|,) (?:di|by) (?=[A-Z])",r'\1 ',a)
+    a=togli(a); return '' if re.match(r'^(?:n/a|NC|\W*)$',a,re.I) else a
 def persone(t):
     """una riga con più premiati alla carriera diventa più righe"""
     v=[x for x in re.split(r'\s*[,;\n]\s*|\s+(?:e|ed|and|&|et|y|und|och|og)\s+',t) if x]
@@ -39,6 +41,8 @@ def sistema(R):
         if (r['p'],r['c'])==('globe','Miglior film commedia o musicale') and 1959<=r['y']<=1963 and (r['z'] or r['t'] not in GLOBI): continue
         r=dict(r)
         if (r['p'],r['c']) in FILMI: r['z']=0
+        r['t']=re.sub(r'\s*\((?:musica|testo) di .*$','',r['t'])
+        if r['p']=='efebo': r['n']='' # sono i titoli dei romanzi, non altri film
         if r['p']=='bodil' and r['c'] in ('Premio alla carriera','Premio speciale'):
             r['c']=r['c'].replace('alla carriera','onorario')
             if r['z']: r['t']=bodil(r['t'])

@@ -443,3 +443,48 @@ def A(p,lang,title,cat):
             m=re.match(r'^((?:19|20)\d\d)\s*[–—-]\s*([^–—]+)$',one(e))
             if m: add(p,int(m[1]),cat,pulisci(m[2]),'','',link(e),lang,0,'',1)
     riga(p,lang,title,'elenco',n0)
+
+PASC=[(re.compile(r'miglior[ie]?\s+(?:interpretazione\s+)?attore|migliore interpretazione maschile',re.I),'Migliore attore',1),(re.compile(r'miglior[ie]?\s+attrice',re.I),'Migliore attrice',1),(re.compile(r'migliore interpretazione',re.I),'Migliore interpretazione',1),(re.compile(r'miglior[ie]?\s+film(?: straniero)?',re.I),'Premio Pasinetti (miglior film)',0),(re.compile(r'(?:premio per il film più innovativo|premio speciale|pasinetti speciale|menzion[ei] special[ei])(?: al regista)?',re.I),'Premio speciale',0)]
+def P(p,lang,title):
+    """Premio Pasinetti: «anno - film, miglior attore, persona», «anno - Miglior film: film, regia di…», «Miglior attore: persona per film», con le altre categorie dell'anno sotto"""
+    r=page(lang,title); n0=len(lib.R); y=None; dopo=None
+    def esamina(t,e):
+        nonlocal y,dopo
+        z=re.match(r'^((?:19|20)\d\d)\s*[–—-]?\s*',t)
+        if z and e.name=='li': y=int(z[1]); t=t[z.end():]; dopo=None
+        t=re.sub(r"\s*\((?:regia di|del regista)[^()]*\)|\s*\(ex aequo\)",'',t).strip(' ,')
+        if not y or not t: return
+        def film(s): # titolo e, fra parentesi, l'originale
+            s=re.sub(r'\s*,?\s*\([^()]*\)\s*$','',s.strip(' ,.–-')).strip(' ,')
+            a=next((x for x in e.select('a[href]') if one(x) and (one(x)==s or s.startswith(one(x)) and len(one(x))>.6*len(s))),None)
+            return s,link(bs4.BeautifulSoup(str(a),'lxml')) if a else None
+        c=next(((m,cat,pers) for rx,cat,pers in PASC for m in [rx.search(t)] if m),None)
+        if c is None:
+            v=t.split(', ')
+            if len(v)>1: f,l=film(', '.join(v[:-1])); add(p,y,'Premio Pasinetti (miglior film)',f,v[-1],'',l,lang,1)
+            return
+        # la prima categoria nominata nella riga
+        c=min(((m,cat,pers) for rx,cat,pers in PASC for m in [rx.search(t)] if m),key=lambda x:x[0].start())
+        m,cat,pers=c; prima,resto=t[:m.start()].strip(' ,:'),t[m.end():].strip(' ,:')
+        if not prima and not resto: dopo=cat; return
+        if prima and pers and re.match('per ',resto): # «persona, miglior attrice per film di…»
+            f,l=film(re.split(r'\s+di\s+(?=[A-Z][a-z]+ [A-Z])',resto[4:])[0]); add(p,y,cat,f,prima,'',l,lang); return
+        if prima and not resto and ', ' in prima: prima,resto=prima.rsplit(', ',1) # «Wanda, Barbara Loden miglior film straniero»
+        if prima: # «film, categoria, persona», a volte seguita da una seconda categoria per lo stesso film
+            f,l=film(prima); altra=next((x for x in re.finditer(r',?\s+(?:e )?(?:menzione speciale come )?(miglior[ei]? (?:attore|attrice)),?\s*',resto)),None)
+            a=resto[:altra.start()] if altra else resto
+            add(p,y,cat,f,re.sub('^ex aequo ','',a).strip(' ,'),'',l,lang,int(cat.startswith('Premio Pas')))
+            if altra: add(p,y,'Migliore attore' if altra[1].endswith('attore') else 'Migliore attrice',f,resto[altra.end():].strip(' ,'),'',l,lang)
+            return
+        if pers:
+            v=re.split(r'\s+per\s+',resto,maxsplit=1)
+            if len(v)==2: f,l=film(re.split(r'\s+e Alba Rohrwacher per ',v[1])[0]); add(p,y,cat,f,v[0],'',l,lang)
+        elif cat.startswith('Premio Pas'):
+            v=re.split(r',?\s+(?:regia (?:di |dei )|di (?=[A-Z][a-z]+ [A-Z]))',resto,maxsplit=1); f,l=film(v[0]); add(p,y,cat,f,v[1] if len(v)>1 else '','',l,lang,1)
+    inizio=next(h for h in r.find_all('h2') if 'Vincitori' in h.get_text())
+    for e in inizio.find_all_next(['li','dd','h2']):
+        if e.name=='h2': break
+        if e.find_parent(['li','dd']): continue
+        for riga_ in [x for x in re.split(r'\s*\n\s*',txt(e)) if x.strip()]: esamina(re.sub(r'\s+([,:;)])',r'\1',riga_.strip()),e)
+    # i premi speciali scritti come frase restano fuori
+    return riga(p,lang,title,'elenco Pasinetti',n0)
