@@ -5,7 +5,9 @@ Uso: python3 costruisci.py database.html spotify.json esclusi.txt
 
 - database.html: il database personale completo, che sta solo sul computer di Stefano e NON va nel repo.
 - spotify.json: la libreria Spotify, lista di [uri senza "spotify:", titolo, sottotitolo] in ordine di libreria.
-- esclusi.txt: titoli da lasciare fuori dal sito, uno per riga. Nemmeno questo va nel repo.
+- esclusi.txt: titoli da lasciare fuori dal sito, uno per riga, anche nella forma "sezione: titolo". Nemmeno questo va nel repo, e i titoli non si nominano qui.
+
+Prima di pubblicare: python3 controlla.py, che confronta il risultato con la versione già sul sito.
 
 L'esportazione di WeTrakr non contiene registi e ideatori. Se ci sono film o serie nuovi: python3 wikidata.py database.html,
 poi questo script, poi node wetrakr.js, che legge le schede sul sito per i titoli ancora incompleti, poi di nuovo questo script.
@@ -23,7 +25,9 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-SEZIONI = ['film', 'serie', 'libri', 'giochi', 'videogiochi']  # più musica e podcast, da Spotify
+SEZIONI = ['film', 'serie', 'libri', 'giochi', 'videogiochi']  # più musica e podcast, da Spotify, e quelle di altre_sezioni()
+LISTE_PERSONE = {'Registi': 'Registi', 'Comedians': 'Comici'}  # solo queste: chi sta in altre liste non esce
+RUOLI = {'Directing': 'Regia', 'Acting': 'Recitazione', 'Writing': 'Sceneggiatura'}
 LISTE_PRIVATE = re.compile(r'famiglia', re.I)
 PLAYLIST_PERSONALIZZATE = {'Release Radar', 'Discover Weekly', 'I tuoi brani più ascoltati'}  # cambiano per chi le apre
 NOTE = {
@@ -32,6 +36,10 @@ NOTE = {
     'libri': 'Da Goodreads: scaffali come liste, genere e formato come filtri.',
     'giochi': 'Da BoardGameGeek: collezione e lista dei desideri.',
     'videogiochi': 'Da GameTrack: libreria e lista dei desideri.',
+    'persone': 'Da WeTrakr: registi e comici seguiti.',
+    'youtube': 'Da YouTube: canali seguiti. Il tema è assegnato in automatico da nome e descrizione.',
+    'substack': 'Da Substack: pubblicazioni seguite, con il tema assegnato in automatico.',
+    'newsletter': 'Newsletter ricevute via email: si parte dall\'editore, poi il tema.',
 }
 PAESI = {'AF': 'Afghanistan', 'BA': 'Bosnia ed Erzegovina', 'CL': 'Cile', 'DZ': 'Algeria', 'EE': 'Estonia', 'HR': 'Croazia',
          'IS': 'Islanda', 'JO': 'Giordania', 'LB': 'Libano', 'LU': 'Lussemburgo', 'LV': 'Lettonia', 'MA': 'Marocco',
@@ -53,7 +61,12 @@ FILTRI = {
     'videogiochi': [('l', 'Lista'), ('a', 'Studio'), ('g', 'Genere'), ('g2', 'Piattaforma'), ('dec', 'Decennio')],
     'musica': [('l', 'Tipo'), ('a', 'Artista'), ('g', 'Formato')],
     'podcast': [('a', 'Produzione')],
+    'persone': [('l', 'Lista'), ('g', 'Ruolo')],
+    'youtube': [('g', 'Tema'), ('g2', 'Iscritti al canale')],
+    'substack': [('g', 'Tema')],
+    'newsletter': [('a', 'Editore'), ('g', 'Tema')],
 }
+ISCRITTI = [(1e6, 'Oltre 1 milione'), (1e5, '100 mila - 1 milione'), (1e4, '10-100 mila'), (0, 'Meno di 10 mila')]
 ORDINE = {'n2': ['Solitario', 'In due', 'Party (6+)'], 'g2': ['fino a 30 min', '30-60 min', '1-2 ore', 'oltre 2 ore']}
 
 # Wikidata usa centinaia di etichette di genere quasi uguali: qui diventano una lista corta. Una voce può avere più generi
@@ -234,6 +247,37 @@ def sezione(ident, nome, icona, nota, voci, ordini):
     return {'id': ident, 'nome': nome, 'icona': icona, 'nota': nota, 'filtri': filtri, 'voci': voci}
 
 
+def fascia_iscritti(etichette):
+    """'19.2M iscritti' diventa 'Oltre 1 milione'. Alcuni canali non dicono quanti sono."""
+    m = re.match(r'([\d.]+)([KM]?) ', etichette[0]) if etichette else None
+    if not m:
+        return []
+    quanti = float(m[1]) * {'': 1, 'K': 1e3, 'M': 1e6}[m[2]]
+    return [next(nome for soglia, nome in ISCRITTI if quanti >= soglia)]
+
+
+def senza_parametri(indirizzo):
+    """Substack aggiunge ai link un codice dopo il '?'; le pubblicazioni in chiusura hanno un indirizzo provvisorio."""
+    return '' if '//pendingdeletion' in indirizzo else indirizzo.split('?')[0]
+
+
+def altre_sezioni(dati):
+    """Persone, YouTube, Substack e newsletter: qui si copiano solo i campi elencati, mai la voce intera, perché
+    nel database ci sono anche indirizzi email, conteggi della posta, etichette e descrizioni che non devono uscire."""
+    tutte = {s['id']: s for s in dati['sezioni']}
+    persone = [{'t': v['t'], 'l': [LISTE_PERSONE[x] for x in v['l'] if x in LISTE_PERSONE], 'g': [RUOLI.get(x, x) for x in v['g']],
+                'u': v['u']} for v in tutte['persone']['voci'] if any(x in LISTE_PERSONE for x in v['l'])]
+    youtube = [{'t': v['t'], 's': v['s'], 'g': v['g'], 'g2': fascia_iscritti(v['g2']), 'u': v['u']} for v in tutte['youtube']['voci']]
+    substack = [{'t': v['t'].strip(), 'g': v['g'], 'u': senza_parametri(v['u'])} for v in tutte['substack']['voci']]
+    newsletter = [{'t': v['t'], 'a': v['e'], 'g': v['g']} for v in tutte['gmail']['voci']]
+    for ident, nome, icona, voci, ordini in (
+            ('persone', 'Registi e comici', '🎭', persone, {'l': list(LISTE_PERSONE.values())}),
+            ('youtube', 'YouTube', '▶️', youtube, {'g2': [nome for _, nome in ISCRITTI]}),
+            ('substack', 'Substack', '✉️', substack, {}),
+            ('newsletter', 'Newsletter', '📨', newsletter, {})):
+        yield sezione(ident, nome, icona, NOTE[ident], [pulisci(v) for v in voci], ordini)
+
+
 def editore(nome):
     """'Chora Media - Cecilia Sala' e 'Chora' diventano 'Chora Media', cosi il filtro raggruppa."""
     for inizio, pulito in (('Chora', 'Chora Media'), ('Il Post', 'Il Post'), ('OnePodcast', 'OnePodcast'),
@@ -277,9 +321,9 @@ def main():
     dati = leggi_database(database)
     fuori = {r.strip() for r in Path(esclusi).read_text(encoding='utf-8').splitlines() if r.strip()}
     salvate = next(s for s in dati['sezioni'] if s['id'] == 'spotify')['voci']
-    sezioni = list(dal_database(dati)) + da_spotify(spotify, salvate)
+    sezioni = list(dal_database(dati)) + da_spotify(spotify, salvate) + list(altre_sezioni(dati))
     for s in sezioni:
-        s['voci'] = [v for v in s['voci'] if v['t'] not in fuori]
+        s['voci'] = [v for v in s['voci'] if v['t'] not in fuori and f'{s["id"]}: {v["t"]}' not in fuori]
     uscita = Path(__file__).resolve().parents[2] / 'database' / 'dati.js'
     uscita.write_text('window.DATA=' + json.dumps({'agg': dati['agg'], 'sezioni': sezioni}, ensure_ascii=False,
                                                   separators=(',', ':')) + ';\n', encoding='utf-8')
